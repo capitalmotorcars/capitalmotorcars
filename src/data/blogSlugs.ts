@@ -367,5 +367,6 @@ export const blogSlugs: string[] = [
   "how-interest-rate-cuts-affect-car-lease-payments",
   "car-rental-vs-lease-vs-subscription-comparison",
   "is-leasing-a-tesla-worth-it-no-buyout-analysis",
-  "leasing-a-car-with-cryptocurrency-bitcoin-guide"
+  "leasing-a-car-with-cryptocurrency-bitcoin-guide",
+  "lease-wear-and-tear-vs-excess-protection-packages"
 ];

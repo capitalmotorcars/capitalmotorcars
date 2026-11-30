@@ -146,7 +146,7 @@ This log tracks the daily publication of the 60 conquest articles from [CAPITAL_
 
 ---
 
-### Article 14 (Published: Nov 27, 2026 - Today)
+### Article 14 (Published: Nov 27, 2026)
 * **Title:** Can You Lease a Car with Bitcoin & Crypto? [2026 Rules & Guide]
 * **Slug:** `leasing-a-car-with-cryptocurrency-bitcoin-guide`
 * **Live URL:** [https://www.capitalmotorcars.com/leasing-a-car-with-cryptocurrency-bitcoin-guide](file:///Users/suresh/bricks/capitalmotorcars/dist/leasing-a-car-with-cryptocurrency-bitcoin-guide/index.html)
@@ -168,17 +168,30 @@ This log tracks the daily publication of the 60 conquest articles from [CAPITAL_
 
 ---
 
+---
+
+### Article 15 (Published: Nov 28, 2026 - Today)
+* **Title:** Excess Wear Protection vs Wheel & Tire Insurance [Is It Worth It?]
+* **Slug:** `lease-wear-and-tear-vs-excess-protection-packages`
+* **Live URL:** [https://www.capitalmotorcars.com/lease-wear-and-tear-vs-excess-protection-packages](file:///Users/suresh/bricks/capitalmotorcars/dist/lease-wear-and-tear-vs-excess-protection-packages/index.html)
+* **Supabase ID:** `a816ecfb-0ff0-4d1c-bab2-b0a99252d2f5`
+* **Competitor Benchmark:** [https://www.eautolease.com/wear-tear/](https://www.eautolease.com/wear-tear/)
+* **Key Topics:** Captive lease return inspections (SGS/AutoVIN guidelines), Credit Card Test for dings and scratches, minimum 4/32nds tire tread standards, wheel and tire road hazard coverage vs cumulative wear waivers, and pre-inspection reconditioning.
+* **Pricing Policy Compliance:** Zero specific dollar monthly lease pricing quoted. Focuses on package coverage comparisons and scheduling a call for personalized guidance.
+
+---
+
 ## Editorial Policy Update (November 2026)
 * **Zero Dollar Pricing Policy:** Per editorial direction, November blogs strictly avoid quoting specific dollar monthly payments ($/mo). Instead, articles highlight vehicle features, available factory bonus cash, zero down incentives, and guide readers to schedule a call or request a custom quote to ask about live terms.
 
 ---
 
 ## Upcoming Queue (Next 5 Days)
-* **Nov 28 - Article 15:** `lease-wear-and-tear-vs-excess-protection-packages` (*Excess Wear Protection vs Wheel & Tire Insurance [Is It Worth It?]*)
-* **Nov 29 - Article 16:** `what-is-a-good-car-lease-money-factor-2026` (*What Is a Good Car Lease Money Factor in 2026? [Interest Rate Conversion]*)
-* **Nov 30 - Article 17:** `multiple-security-deposits-msds-car-lease-savings` (*Multiple Security Deposits (MSDs) Explained [How to Cut Money Factors]*)
-* **Dec 01 - Article 18:** `high-mileage-car-leasing-guide-nj` (*High Mileage Car Leasing in NJ: 15k, 20k, 25k Mile Lease Economics*)
-* **Dec 02 - Article 19:** `how-long-does-it-take-to-lease-a-car-timeline` (*How Long Does It Take to Lease a Car? [Showroom Delays vs 24-Hr Delivery]*)
+* **Nov 29 - Article 16:** `pickup-truck-commercial-leasing-guide-nj` (*Commercial Pickup Truck Leasing Guide [F-150, Ram 1500 & Silverado]*)
+* **Nov 30 - Article 17:** `what-is-a-good-car-lease-money-factor-2026` (*What Is a Good Car Lease Money Factor in 2026? [Interest Rate Conversion]*)
+* **Dec 01 - Article 18:** `multiple-security-deposits-msds-car-lease-savings` (*Multiple Security Deposits (MSDs) Explained [How to Cut Money Factors]*)
+* **Dec 02 - Article 19:** `high-mileage-car-leasing-guide-nj` (*High Mileage Car Leasing in NJ: 15k, 20k, 25k Mile Lease Economics*)
+* **Dec 03 - Article 20:** `how-long-does-it-take-to-lease-a-car-timeline` (*How Long Does It Take to Lease a Car? [Showroom Delays vs 24-Hr Delivery]*)
 * **Nov 28 - Article 15:** `how-long-does-it-take-to-lease-a-car-timeline` (*How Long Does It Take to Lease a Car? [Showroom Delays vs 24-Hr Delivery]*)
 * **Nov 29 - Article 16:** `what-is-a-good-car-lease-money-factor-2026` (*What Is a Good Car Lease Money Factor in 2026? [Interest Rate Conversion]*)
 * **Nov 30 - Article 17:** `multiple-security-deposits-msds-car-lease-savings` (*Multiple Security Deposits (MSDs) Explained [How to Cut Money Factors]*)
