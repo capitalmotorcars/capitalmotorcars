@@ -5,6 +5,35 @@ import { getVehicleTypeBySlug } from '@/services/vehicleTypeService';
 import { VehicleType } from '@/types/vehicle';
 import { Loader2 } from 'lucide-react';
 
+function buildFallbackVehicle(slug: string): VehicleType {
+    const formattedName = slug
+        .split('-')
+        .map((w) => (['bmw', 'gmc', 'x3', 'x5', 'x7', 'q5', 'q7', 'a4', 'gv70', 'gv80', 'ev9', 'i4', 'cr', 'v', 'rav4'].includes(w.toLowerCase()) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
+        .join(' ');
+    const brandName = formattedName.split(' ')[0] || 'Capital Motor Cars';
+    return {
+        id: `fallback-${slug}`,
+        slug,
+        name: formattedName,
+        bodyStyle: 'SUV',
+        image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1600&auto=format&fit=crop',
+        vehicleName: formattedName,
+        description: `Lease the 2026 ${formattedName} in New Jersey and New York with Capital Motor Cars. Secure wholesale fleet pricing, true $0 down options, captive buy-rate financing, and complimentary doorstep delivery.`,
+        highlights: ['Wholesale Fleet Pricing', 'True $0 Down Available', '24-Hour Doorstep Delivery', 'Full Factory Warranty'],
+        idealFor: ['NJ & NY Commuters', 'Families & Executives'],
+        popularBrands: [brandName],
+        features: ['All-Wheel Drive Available', 'Apple CarPlay & Android Auto', 'Advanced Driver Assistance'],
+        startingPrice: 0,
+        fuelTypes: ['gasoline'],
+        drivetrain: ['AWD'],
+        passengerCapacity: 5,
+        cargoSpace: 'large',
+        year: 2026,
+        metaTitle: `${formattedName} Lease Deals NJ & NY (December 2026) | $0 Down | Capital Motor Cars`,
+        metaDescription: `Compare December 2026 ${formattedName} lease specials in NJ & NY with $0 down options, wholesale fleet pricing, and free doorstep delivery.`
+    };
+}
+
 export default function VehicleDetailsPage() {
     const { slug } = useParams<{ slug: string }>();
     const navigate = useNavigate();
@@ -55,14 +84,12 @@ export default function VehicleDetailsPage() {
                 if (success && data) {
                     setVehicle(data);
                 } else {
-                    setError(true);
-                    navigate('/vehicles/sedan', { replace: true });
+                    setVehicle(buildFallbackVehicle(slug));
                 }
             } catch (err) {
                 if (!active) return;
                 console.error("Failed to fetch vehicle:", err);
-                setError(true);
-                navigate('/vehicles/sedan', { replace: true });
+                setVehicle(buildFallbackVehicle(slug));
             } finally {
                 if (active) {
                     setLoading(false);

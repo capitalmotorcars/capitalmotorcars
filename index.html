@@ -21,28 +21,11 @@
     })(window, document, "clarity", "script", "x1c3kv4r94");
   </script>
 
-  <!-- SearchAtlas: skip on localhost - their API does not allow dev origins (CORS). -->
-  <script>
-    (function () {
-      var h = location.hostname;
-      if (h === 'localhost' || h === '127.0.0.1') return;
-      var script = document.createElement('script');
-      script.setAttribute('nowprocket', '');
-      script.setAttribute('nitro-exclude', '');
-      script.src = 'https://dashboard.searchatlas.com/scripts/dynamic_optimization.js';
-      script.dataset.uuid = '5ce9c5b9-f79c-4869-89f6-51e4e129125c';
-      script.id = 'sa-dynamic-optimization-loader';
-      document.head.appendChild(script);
-    })();
-  </script>
-
   <!-- Preconnect: reduce DNS/TCP latency for key third-party origins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-  <link rel="preconnect" href="https://dashboard.searchatlas.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-  <link rel="dns-prefetch" href="https://dashboard.searchatlas.com">
   <link rel="dns-prefetch" href="https://www.carlogos.org">
 
   <!-- Google Fonts: non-blocking load with font-display=swap -->

@@ -1,6 +1,8 @@
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import type { BlogPost, BlogPostFormData, ApiResponse } from '@/types/blog';
-import { mockBlogs } from '@/data/mockBlogs';
+import blogSummaries from '@/data/blogSummaries.json';
+
+const mockBlogs = blogSummaries as unknown as BlogPost[];
 
 function normalizeKeywords(input?: string) {
     if (!input) return undefined;
@@ -303,12 +305,24 @@ export async function getBlogPostById(id: string): Promise<ApiResponse<BlogPost>
     }
 }
 
+async function loadFallbackPost(slug: string): Promise<BlogPost | null> {
+    const summary = mockBlogs.find(p => p.slug === slug);
+    try {
+        const mod = await import('@/data/mockBlogs');
+        const full = mod.mockBlogs.find(p => p.slug === slug);
+        if (full) return full;
+    } catch {
+        // ignore dynamic chunk failure
+    }
+    return summary || null;
+}
+
 /**
  * Get a single blog post by slug
  */
 export async function getBlogPostBySlug(slug: string): Promise<ApiResponse<BlogPost>> {
     if (!isSupabaseConfigured) {
-        const post = mockBlogs.find(p => p.slug === slug);
+        const post = await loadFallbackPost(slug);
         return post ? { success: true, data: post } : { success: false, error: 'Post not found' };
     }
 
@@ -320,13 +334,13 @@ export async function getBlogPostBySlug(slug: string): Promise<ApiResponse<BlogP
             .single();
 
         if (error) {
-            const post = mockBlogs.find(p => p.slug === slug);
+            const post = await loadFallbackPost(slug);
             return post ? { success: true, data: post } : { success: false, error: error.message };
         }
 
         return { success: true, data };
     } catch (err) {
-        const post = mockBlogs.find(p => p.slug === slug);
+        const post = await loadFallbackPost(slug);
         return post ? { success: true, data: post } : { success: false, error: err instanceof Error ? err.message : 'Failed to fetch blog post' };
     }
 }

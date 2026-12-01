@@ -239,6 +239,34 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Brand & Popular Deals Directory (Hydration Link Graph Parity) */}
+        <div className="border-t border-section/60">
+          <div className="container mx-auto px-4 lg:px-8 py-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-section-muted mb-3">
+              Lease Specials by Brand
+            </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-section-muted">
+              {[
+                ['Acura', '/brand/acura'], ['Alfa Romeo', '/brand/alfa-romeo'], ['Audi', '/brand/audi'],
+                ['BMW', '/brand/bmw'], ['Buick', '/brand/buick'], ['Cadillac', '/brand/cadillac'],
+                ['Chevrolet', '/brand/chevrolet'], ['Chrysler', '/brand/chrysler'], ['Dodge', '/brand/dodge'],
+                ['Ford', '/brand/ford'], ['Genesis', '/brand/genesis'], ['GMC', '/brand/gmc'],
+                ['Honda', '/brand/honda'], ['Hyundai', '/brand/hyundai'], ['INFINITI', '/brand/infiniti'],
+                ['Jaguar', '/brand/jaguar'], ['Jeep', '/brand/jeep'], ['Kia', '/brand/kia'],
+                ['Land Rover', '/brand/land-rover'], ['Lexus', '/brand/lexus'], ['Lincoln', '/brand/lincoln'],
+                ['Maserati', '/brand/maserati'], ['Mazda', '/brand/mazda'], ['Mercedes-Benz', '/brand/mercedes-benz'],
+                ['MINI', '/brand/mini'], ['Mitsubishi', '/brand/mitsubishi'], ['Nissan', '/brand/nissan'],
+                ['Porsche', '/brand/porsche'], ['Ram', '/brand/ram'], ['Subaru', '/brand/subaru'],
+                ['Toyota', '/brand/toyota'], ['Volkswagen', '/brand/volkswagen'], ['Volvo', '/brand/volvo'],
+              ].map(([label, href]) => (
+                <Link key={href} to={href} className="hover:underline underline-offset-4 hover:text-section">
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+
         {/* Bottom Bar */}
         <div className="border-t border-section">
           <div className="container mx-auto px-4 lg:px-8 py-6">
