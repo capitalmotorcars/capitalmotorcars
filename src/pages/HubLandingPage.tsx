@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { JsonLd, createFaqSchema } from '@/components/JsonLd';
+import { getCityData } from '@/data/cityData';
 import { Phone, ArrowRight, CheckCircle2, Star, ShieldCheck, Truck } from 'lucide-react';
 
 export interface HubConfig {
@@ -236,8 +237,38 @@ export const HUB_CONFIGS: Record<string, HubConfig> = {
   }
 };
 
+function buildCityHubConfig(hubKey: string): HubConfig | null {
+  if (!hubKey.startsWith('car-leasing-')) return null;
+  const rawSlug = hubKey.replace(/^car-leasing-/, '');
+  const city = getCityData(rawSlug);
+  if (!city) return null;
+  const label = rawSlug.replace(/-(ny|ct|pa)$/, '').split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  return {
+    path: `/${hubKey}`,
+    title: `Car Leasing in ${label}`,
+    seoTitle: `Car Leasing in ${label} (${city.county}) | $0 Down | Capital Motor Cars`,
+    description: `${city.intro.slice(0, 145)}`,
+    h1: `Car Leasing & Auto Broker Concierge in ${label}`,
+    intro: city.intro,
+    highlights: [
+      { title: 'Local Commute & Fleet Fit', desc: city.driveContext },
+      { title: `${city.county} Tax & Delivery`, desc: city.marketNote },
+      { title: 'Surrounding Delivery Areas', desc: `Complimentary 24-hour doorstep delivery across ${city.nearbyCities.join(', ')} and nearby communities.` }
+    ],
+    faqs: [
+      { question: `Do you deliver leased cars directly to ${label}?`, answer: `Yes. Capital Motor Cars handles registration, insurance verification, and complimentary doorstep delivery across ${city.county}.` },
+      { question: `Can I lease with $0 down in ${label}?`, answer: `Yes. Every make and model can be structured with $0 capitalized cost reduction or Sign & Drive terms.` }
+    ],
+    relatedLinks: [
+      { label: 'December 2026 Lease Deals', href: '/car-lease-deals-new-jersey' },
+      { label: 'Browse All 37 Brands', href: '/brands' },
+      { label: 'Schedule a Call', href: '/contact' }
+    ]
+  };
+}
+
 export default function HubLandingPage({ hubKey }: { hubKey: string }) {
-  const cfg = HUB_CONFIGS[hubKey] || HUB_CONFIGS['faq'];
+  const cfg = HUB_CONFIGS[hubKey] || buildCityHubConfig(hubKey) || HUB_CONFIGS['faq'];
 
   return (
     <Layout>

@@ -728,6 +728,17 @@ const App = () => (
                 <Route path="/convertible-lease-deals" element={<HubLandingPage hubKey="convertible-lease-deals" />} />
                 <Route path="/sports-car-lease-deals" element={<HubLandingPage hubKey="sports-car-lease-deals" />} />
 
+                {/* Tri-State NY, PA, CT Geo Hubs (December 2026 Plan) */}
+                <Route path="/car-leasing-long-island-ny" element={<HubLandingPage hubKey="car-leasing-long-island-ny" />} />
+                <Route path="/car-leasing-westchester-ny" element={<HubLandingPage hubKey="car-leasing-westchester-ny" />} />
+                <Route path="/car-leasing-queens-ny" element={<HubLandingPage hubKey="car-leasing-queens-ny" />} />
+                <Route path="/car-leasing-bronx-ny" element={<HubLandingPage hubKey="car-leasing-bronx-ny" />} />
+                <Route path="/car-leasing-staten-island-ny" element={<HubLandingPage hubKey="car-leasing-staten-island-ny" />} />
+                <Route path="/car-leasing-connecticut" element={<HubLandingPage hubKey="car-leasing-connecticut" />} />
+                <Route path="/car-leasing-stamford-ct" element={<HubLandingPage hubKey="car-leasing-stamford-ct" />} />
+                <Route path="/car-leasing-pennsylvania" element={<HubLandingPage hubKey="car-leasing-pennsylvania" />} />
+                <Route path="/car-leasing-philadelphia-pa" element={<HubLandingPage hubKey="car-leasing-philadelphia-pa" />} />
+
                 {/* Admin Routes */}
                 <Route path="/admin/login" element={<LoginPage />} />
                 <Route path="/admin" element={

@@ -444,14 +444,18 @@ export function buildLocalPageContent({ routePath, cityDataMap, sitemapUrls }) {
   const cityName = citySlug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
   const brandName = brandSlug ? resolveBrandFromSlug(brandSlug) : null;
   const brandEntry = brandName ? getBrandEntry(brandName) : null;
-  const cityInfo = cityDataMap[citySlug] || cityDataMap[citySlug.replace(/-county$/, "")] || null;
+  const cityInfo = cityDataMap[citySlug] || cityDataMap[citySlug.replace(/-county$/, "")] || cityDataMap[routePath.replace(/^car-leasing-/, "")] || null;
+  const stateCode = routePath.endsWith("-ny") ? "NY" : routePath.endsWith("-ct") || routePath.includes("connecticut") ? "CT" : routePath.endsWith("-pa") || routePath.includes("pennsylvania") ? "PA" : "NJ";
+  const stateFull = stateCode === "NY" ? "New York" : stateCode === "CT" ? "Connecticut" : stateCode === "PA" ? "Pennsylvania" : "New Jersey";
+  const cleanCitySlug = citySlug.replace(/-(ny|ct|pa)$/, "");
+  const displayCity = cleanCitySlug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 
   const title = brandName
-    ? `${brandName} Lease Deals in ${cityName}, NJ (December 2026) | $0 Down | Capital Motor Cars`
-    : `Car Leasing in ${cityName}, NJ | Auto Broker Concierge | Capital Motor Cars`;
+    ? `${brandName} Lease Deals in ${displayCity}, ${stateCode} (December 2026) | $0 Down | Capital Motor Cars`
+    : `Car Leasing in ${displayCity}${displayCity.toLowerCase() === stateFull.toLowerCase() ? "" : ", " + stateCode} | Auto Broker Concierge | Capital Motor Cars`;
   const description = brandName
-    ? `Get wholesale December 2026 ${brandName} lease deals delivered straight to ${cityName}, NJ. True $0 down options, buy-rate financing, and zero dealership markups.`
-    : `Stress-free car leasing and wholesale auto broker concierge in ${cityName}, New Jersey. All makes and models with $0 down options and complimentary doorstep delivery.`;
+    ? `Get wholesale December 2026 ${brandName} lease deals delivered straight to ${displayCity}, ${stateCode}. True $0 down options, buy-rate financing, and zero dealership markups.`
+    : `Stress-free car leasing and wholesale auto broker concierge in ${displayCity}, ${stateFull}. All makes and models with $0 down options and complimentary doorstep delivery.`;
 
   const introText = cityInfo
     ? cleanDashes(cityInfo.intro)

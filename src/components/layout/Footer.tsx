@@ -283,6 +283,11 @@ export function Footer() {
                 ['How It Works', '/how-it-works'],
                 ['Client Reviews (5.0★)', '/reviews'],
                 ['Leasing FAQs', '/faq'],
+                ['Long Island NY', '/car-leasing-long-island-ny'],
+                ['Westchester NY', '/car-leasing-westchester-ny'],
+                ['Queens NY', '/car-leasing-queens-ny'],
+                ['Connecticut', '/car-leasing-connecticut'],
+                ['Pennsylvania', '/car-leasing-pennsylvania'],
               ].map(([label, href]) => (
                 <Link key={href} to={href} className="hover:underline underline-offset-4 hover:text-section">
                   {label}

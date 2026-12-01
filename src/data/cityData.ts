@@ -237,6 +237,105 @@ export const CITY_DATA: Record<string, CityData> = {
       'Haddonfield\'s historic downtown has narrow streets and limited parking - many residents here specifically request compact crossovers or sedans with excellent visibility and parking assistance technology, options we always highlight when presenting lease quotes.',
     county: 'Camden County',
   },
+
+  'long-island-ny': {
+    intro:
+      'Long Island drivers across Nassau and Suffolk Counties rely on personal vehicles for everything from LIE commutes to North Shore and Hamptons weekend trips. Capital Motor Cars delivers wholesale fleet lease specials straight to your Long Island driveway with zero dealership markups.',
+    driveContext:
+      'Commuting along the Long Island Expressway (I-495), Northern State Parkway, or Southern State Parkway makes AWD luxury crossovers, 3-row SUVs, and hybrid commuters top choices across Nassau and Suffolk.',
+    nearbyCities: ['Garden City', 'Manhasset', 'Great Neck', 'Huntington', 'Smithtown', 'Melville'],
+    marketNote:
+      'New York State assesses 8.625% sales tax on the total lease payment stream in Nassau and Suffolk Counties; our brokers structure zero-down or capitalized tax options to keep upfront cash minimal.',
+    county: 'Nassau & Suffolk Counties, NY',
+  },
+
+  'westchester-ny': {
+    intro:
+      'Westchester County executives and families in Scarsdale, White Plains, Rye, and Bedford demand luxury vehicles without spending hours at crowded Route 9 or Central Avenue dealerships. Capital Motor Cars handles everything remotely with 24-hour doorstep delivery.',
+    driveContext:
+      'Daily drives on I-95, the Hutchinson River Parkway, and the Taconic State Parkway favor refined AWD SUVs and executive sedans like the BMW X5, Mercedes GLE 350, and Audi Q7.',
+    nearbyCities: ['White Plains', 'Scarsdale', 'Rye', 'New Rochelle', 'Yonkers', 'Armonk'],
+    marketNote:
+      'Westchester County lessees can take advantage of captive Multiple Security Deposits (MSDs) and loyalty rebates to cut money factors significantly on 36-month contracts.',
+    county: 'Westchester County, NY',
+  },
+
+  'queens-ny': {
+    intro:
+      'Queens drivers from Astoria and Forest Hills to Bayside and Douglaston skip congested Northern Boulevard showrooms by leasing directly through Capital Motor Cars for transparent wholesale pricing and home delivery.',
+    driveContext:
+      'Navigating the Grand Central Parkway, LIE, and Cross Island Parkway requires responsive crossovers, compact luxury sedans, and fuel-efficient hybrids with modern driver assistance.',
+    nearbyCities: ['Astoria', 'Forest Hills', 'Bayside', 'Flushing', 'Long Island City', 'Douglaston'],
+    marketNote:
+      'NYC residents face an 8.875% combined sales tax rate on lease payments; we itemize every DMV, registration, and tax line upfront with zero surprise finance-office add-ons.',
+    county: 'Queens County, NY',
+  },
+
+  'bronx-ny': {
+    intro:
+      'Bronx residents in Riverdale, Pelham Bay, and Throgs Neck choose Capital Motor Cars for fast lease approvals, competitive $0 down terms, and complimentary vehicle delivery directly to your door.',
+    driveContext:
+      'Regular trips via the Major Deegan Expressway (I-87), Cross Bronx, and Henry Hudson Parkway make durable AWD SUVs and sedans with 360-degree cameras especially practical.',
+    nearbyCities: ['Riverdale', 'Pelham Bay', 'Throgs Neck', 'Yonkers', 'Mount Vernon', 'Manhattan'],
+    marketNote:
+      'We handle NY DMV registration, plate transfers, and insurance binder verification remotely so you never wait in line at a Bronx dealership.',
+    county: 'Bronx County, NY',
+  },
+
+  'staten-island-ny': {
+    intro:
+      'Staten Island is New York City’s most car-dependent borough, and drivers here know local dealership markups along Hylan Boulevard and Arthur Kill Road. Capital Motor Cars delivers wholesale NJ/NY fleet pricing straight across the Outerbridge and Goethals.',
+    driveContext:
+      'Daily commutes over the Verrazzano-Narrows Bridge and along the Staten Island Expressway (I-278) drive strong demand for 3-row family SUVs, pickup trucks, and AWD crossovers.',
+    nearbyCities: ['Tottenville', 'Great Kills', 'New Dorp', 'St. George', 'Bayonne', 'Woodbridge'],
+    marketNote:
+      'Located just minutes away in Springfield Township, NJ, our concierge desk provides ultra-fast same-day or next-day delivery to every Staten Island neighborhood.',
+    county: 'Richmond County, NY',
+  },
+
+  connecticut: {
+    intro:
+      'Connecticut drivers across Fairfield, New Haven, and Hartford Counties turn to Capital Motor Cars to access Tri-State fleet discounts and captive bank buy-rates rarely matched by local Connecticut showrooms.',
+    driveContext:
+      'Winter weather along I-95, the Merritt Parkway (Route 15), and I-84 makes all-wheel-drive luxury SUVs, hybrids, and electric vehicles top picks statewide.',
+    nearbyCities: ['Greenwich', 'Stamford', 'Darien', 'Westport', 'Fairfield', 'New Haven'],
+    marketNote:
+      'Connecticut assesses its 6.35% (or 7.75% luxury) sales tax monthly on each lease payment rather than upfront, keeping your due-at-signing cash lower.',
+    county: 'Connecticut',
+  },
+
+  'stamford-ct': {
+    intro:
+      'Stamford and Greenwich professionals rely on Capital Motor Cars for white-glove executive leasing, custom factory orders, and direct doorstep delivery to Harbor Point, Downtown Stamford, and North Stamford.',
+    driveContext:
+      'Commutes along I-95 and the Merritt Parkway favor performance sedans, plug-in hybrids, and flagship European SUVs with full factory warranty coverage.',
+    nearbyCities: ['Greenwich', 'Darien', 'New Canaan', 'Norwalk', 'Westport', 'Rye'],
+    marketNote:
+      'We coordinate Connecticut DMV registration, out-of-state title paperwork, and trade-in equity payoffs seamlessly from our Tri-State concierge desk.',
+    county: 'Fairfield County, CT',
+  },
+
+  pennsylvania: {
+    intro:
+      'Pennsylvania drivers across Greater Philadelphia, Bucks County, Montgomery County, and the Lehigh Valley use Capital Motor Cars to unlock wholesale Tri-State fleet pricing with direct home delivery.',
+    driveContext:
+      'Long highway stretches on the PA Turnpike (I-76/I-276), I-95, and Route 202 make comfortable SUVs, commercial pickup trucks, and 15k-mile lease tiers especially popular.',
+    nearbyCities: ['Philadelphia', 'King of Prussia', 'Bryn Mawr', 'Doylestown', 'Allentown', 'Cherry Hill'],
+    marketNote:
+      'Pennsylvania taxes monthly lease payments (6% statewide plus 3% PA lease tax, or local Philadelphia/Allegheny adjustments), avoiding large upfront tax outlays at signing.',
+    county: 'Pennsylvania',
+  },
+
+  'philadelphia-pa': {
+    intro:
+      'Philadelphia and Main Line drivers skip crowded Auto Mall negotiations by leasing through Capital Motor Cars, receiving itemized wholesale quotes and doorstep delivery across Center City, Chestnut Hill, and the Main Line.',
+    driveContext:
+      'Navigating I-76, I-95, and Main Line corridors makes compact luxury crossovers, EVs, and midsize sedans with parking assist top Philadelphia lease choices.',
+    nearbyCities: ['Bryn Mawr', 'Ardmore', 'Wayne', 'Cherry Hill', 'Haddonfield', 'King of Prussia'],
+    marketNote:
+      'We handle PA PennDOT registration, plate transfers, and lease-return appraisals directly so you never have to drive out of state to pick up your vehicle.',
+    county: 'Philadelphia & Main Line, PA',
+  },
 };
 
 /** Get city data by slug (e.g. "jersey-city"), returns undefined if not found */
