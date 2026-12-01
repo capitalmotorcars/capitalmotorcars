@@ -27,6 +27,18 @@ const LOW_INTENT_NOINDEX_SLUGS = new Set([
   'lexus-rx350-reliability-guide',
   'hyundai-sonata-reliability',
   'audi-a4-reliability-long-term-performance-and-durability',
+  'lemon-and-baking-soda-for-cleaning-headlights',
+  'can-you-put-turbo-in-any-car',
+  'choose-right-car-based-zodiac-sign',
+  'the-most-iconic-movie-cars-of-the-last-20-years',
+  '4x4-tyre-size-guide',
+  'are-fiats-good-cars',
+  'are-jaguars-good-cars',
+  'are-chevy-cruze-good-cars',
+  'are-ford-edge-good-cars',
+  'are-dodge-challengers-reliable',
+  'are-nissan-murano-good-cars',
+  'are-nissan-rogue-good-cars',
 ]);
 
 function formatDate(value?: string | null) {

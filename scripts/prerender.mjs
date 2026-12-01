@@ -2,6 +2,13 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { execSync } from "child_process";
+import {
+  loadCityData,
+  loadVehicleTypes,
+  buildHomepageContent,
+  buildBrandPageContent,
+  buildLocalPageContent
+} from "./prerender-templates.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -274,8 +281,23 @@ const LOW_INTENT_NOINDEX_SLUGS = new Set([
   "volvo-s60-reliability",
   "lexus-rx350-reliability-guide",
   "hyundai-sonata-reliability",
-  "audi-a4-reliability-long-term-performance-and-durability"
+  "audi-a4-reliability-long-term-performance-and-durability",
+  "lemon-and-baking-soda-for-cleaning-headlights",
+  "can-you-put-turbo-in-any-car",
+  "choose-right-car-based-zodiac-sign",
+  "the-most-iconic-movie-cars-of-the-last-20-years",
+  "4x4-tyre-size-guide",
+  "are-fiats-good-cars",
+  "are-jaguars-good-cars",
+  "are-chevy-cruze-good-cars",
+  "are-ford-edge-good-cars",
+  "are-dodge-challengers-reliable",
+  "are-nissan-murano-good-cars",
+  "are-nissan-rogue-good-cars"
 ]);
+
+const cityDataMap = loadCityData();
+const vehicleMap = await loadVehicleTypes(rootDir);
 
 const allRoutes = new Set(["", ...Object.keys(curatedMeta).filter(Boolean), ...sitemapUrls]);
 let generatedCount = 0;
@@ -289,22 +311,38 @@ for (const routePath of allRoutes) {
   let description = `Explore the best lease deals, zero-markup pricing, and free doorstep delivery on ${formatSlugToTitle(routePath)} with Capital Motor Cars.`;
   let isBlog = false;
   let blogData = null;
+  let precomputed = null;
 
-  if (curatedMeta[routePath]) {
+  if (routePath === "" || routePath === "car-lease-deals-new-jersey" || routePath === "auto-leasing-new-jersey" || routePath === "brands") {
+    precomputed = buildHomepageContent({ sitemapUrls, vehicleMap, allBlogList });
+    if (curatedMeta[routePath]) {
+      title = curatedMeta[routePath].title;
+      description = curatedMeta[routePath].description;
+    } else {
+      title = precomputed.title;
+      description = precomputed.description;
+    }
+  } else if (routePath.startsWith("brand/")) {
+    precomputed = buildBrandPageContent({ routePath, sitemapUrls, vehicleMap });
+    title = precomputed.title;
+    description = precomputed.description;
+  } else if (routePath.startsWith("car-leasing-") || routePath.includes("-lease-deals-")) {
+    precomputed = buildLocalPageContent({ routePath, cityDataMap, sitemapUrls });
+    title = precomputed.title;
+    description = precomputed.description;
+  } else if (curatedMeta[routePath]) {
     title = curatedMeta[routePath].title;
     description = curatedMeta[routePath].description;
     isBlog = Boolean(curatedMeta[routePath].isBlog);
     blogData = curatedMeta[routePath].blogData;
-  } else if (routePath.endsWith("-lease-deals-nj") || routePath.includes("-lease-deals-")) {
-    title = `${formatSlugToTitle(routePath)} Lease Deals NJ | Capital Motor Cars`;
-    description = `Compare best monthly lease specials and zero down terms on ${formatSlugToTitle(routePath)} in New Jersey. Free doorstep delivery.`;
-  } else if (routePath.startsWith("car-leasing-")) {
-    title = `Car Leasing in ${formatSlugToTitle(routePath)}, NJ | Capital Motor Cars Auto Broker`;
-    description = `Stress-free car leasing and auto broker concierge in ${formatSlugToTitle(routePath)}, New Jersey. Wholesale fleet pricing and home delivery.`;
   } else if (routePath.startsWith("vehicles/")) {
-    const modelName = formatSlugToTitle(routePath);
-    title = `${modelName} Lease Deals NJ | $0 Down Specials | Capital Motor Cars`;
-    description = `Compare 2026 ${modelName} lease specials in New Jersey with $0 down options, pre-negotiated wholesale fleet pricing, and doorstep delivery with Capital Motor Cars.`;
+    const slug = routePath.replace(/^vehicles\//, "");
+    const vData = vehicleMap.get(slug);
+    const modelName = vData?.name || formatSlugToTitle(routePath);
+    title = `${modelName} Lease Deals NJ & NY (December 2026) | $0 Down | Capital Motor Cars`;
+    description = vData?.description
+      ? `${vData.description.slice(0, 120)} Lease with $0 down in NJ & NY.`
+      : `Compare December 2026 ${modelName} lease specials in New Jersey with $0 down options, pre-negotiated wholesale fleet pricing, and doorstep delivery with Capital Motor Cars.`;
   }
 
   let pageHtml = baseIndexHtml;
@@ -326,7 +364,10 @@ for (const routePath of allRoutes) {
   // Build semantic pre-rendered body HTML & JSON-LD
   let semanticBody = "";
   let routeSchemaJson = null;
-  if (isBlog && blogData) {
+  if (precomputed) {
+    semanticBody = precomputed.semanticBody;
+    routeSchemaJson = precomputed.routeSchemaJson;
+  } else if (isBlog && blogData) {
     const renderedContent = renderMarkdownToHtml(blogData.content);
     const faqs = extractFaqsFromContent(blogData.content);
     const isProblemArticle = /reliability|squeak|problem|issue|repair|maintenance|broken|fault|noise|defect|key|lock|bearing|transmission|hybrid|battery|engine/i.test(blogData.slug + " " + blogData.title + " " + (blogData.seo_keywords || ""));

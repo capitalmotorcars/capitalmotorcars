@@ -309,6 +309,22 @@
       "status": 410
     },
     {
+      "src": "^/(.+)/feed/?$",
+      "status": 410
+    },
+    {
+      "src": "^/feed/?$",
+      "status": 410
+    },
+    {
+      "src": "^/page/[0-9]+/?$",
+      "status": 410
+    },
+    {
+      "src": "^/used-inventory/(.*)$",
+      "status": 410
+    },
+    {
       "handle": "filesystem"
     },
     {
