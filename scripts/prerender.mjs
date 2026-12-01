@@ -316,7 +316,14 @@ for (const routePath of allRoutes) {
   let blogData = null;
   let precomputed = null;
 
-  const categoryHubs = new Set(["suv-lease-deals", "luxury-car-lease-deals", "luxury-car-leasing-nj", "ev-lease-deals", "truck-lease-deals", "minivan-lease-deals", "locations", "blog"]);
+  const categoryHubs = new Set([
+    "suv-lease-deals", "luxury-car-lease-deals", "luxury-car-leasing-nj",
+    "ev-lease-deals", "truck-lease-deals", "minivan-lease-deals",
+    "hybrid-car-lease-deals", "sedan-lease-deals", "crossover-lease-deals",
+    "coupe-lease-deals", "convertible-lease-deals", "sports-car-lease-deals",
+    "reviews", "business-leasing", "how-it-works", "faq",
+    "locations", "blog"
+  ]);
 
   if (routePath === "" || routePath === "car-lease-deals-new-jersey" || routePath === "auto-leasing-new-jersey" || routePath === "brands") {
     precomputed = buildHomepageContent({ sitemapUrls, vehicleMap, allBlogList });

@@ -2,6 +2,26 @@ import { BlogPost } from '../types/blog';
 
 export const mockBlogs: BlogPost[] = [
   {
+  "id": "a26c4637-bf0f-4002-a715-7f19a9effcce",
+  "slug": "how-long-does-it-take-to-lease-a-car-timeline",
+  "title": "How Long Does It Take to Lease a Car? (Showroom Delays vs 24-Hr Delivery)",
+  "seo_title": "How Long Does It Take to Lease a Car? (Showroom vs 24-Hr Delivery)",
+  "seo_description": "Wondering how long it takes to lease a car in NJ or NY? Compare 5-hour dealership showroom delays against Capital Motor Cars 24-hour doorstep delivery.",
+  "seo_keywords": "how long does it take to lease a car, same day car lease delivery nj, fast car lease approval ny, auto broker delivery timeline",
+  "excerpt": "Traditional dealerships trap shoppers in the finance office for 4 to 6 hours. Learn the exact step-by-step timeline to lease a car through an auto broker and get 24-hour doorstep delivery in NJ & NY.",
+  "category": "Leasing Guides",
+  "author": "Christopher Amico",
+  "cover_image_url": "https://images.unsplash.com/photo-1560958089-b8a1929cea89?q=80&w=2071&auto=format&fit=crop",
+  "featured_image": "https://images.unsplash.com/photo-1560958089-b8a1929cea89?q=80&w=2071&auto=format&fit=crop",
+  "is_active": true,
+  "is_featured": false,
+  "display_order": 20,
+  "published_at": "2026-12-02T09:00:00.000Z",
+  "created_at": "2026-12-02T09:00:00.000Z",
+  "updated_at": "2026-12-02T09:00:00.000Z",
+  "content": "For most drivers in New Jersey and New York, the worst part of leasing a new vehicle is not choosing the car; it is losing an entire Saturday inside a retail dealership showroom. Between waiting for test drives, back-and-forth sales manager negotiations, and sitting in the finance office for add-on pitches, a standard dealership lease takes **4 to 6 hours** of your day and often still requires a return trip for registration.\n\nAt Capital Motor Cars, headquartered at 251 Morris Ave in Springfield Township, NJ, our digital concierge model compresses the entire process into minutes of phone or online coordination, followed by **24 to 48-hour doorstep delivery**.\n\n***\n\n## Key Takeaways: Dealership vs. Broker Lease Timeline\n\n* **Traditional Dealership (4 to 6+ Hours On-Site):** Includes lot browsing, multiple manager approvals, finance office upsells, and manual paperwork queues.\n* **Capital Motor Cars Concierge (15 Minutes Online + 24-Hr Delivery):** Credit approval, vehicle sourcing, and insurance verification happen remotely while you stay at work or home.\n* **Same-Day Approvals:** Tier 1 and Tier 2 captive bank approvals typically return within **15 to 60 minutes** of submitting your secure application.\n* **Free Tri-State Delivery:** Once contracts are verified, your vehicle is delivered straight to your driveway or office across NJ, NY, PA, and CT.\n\n***\n\n## Step-by-Step Car Leasing Timeline Comparison\n\n| Stage | Traditional Dealership | Capital Motor Cars Concierge |\n| :- | :- | :- |\n| **1. Vehicle & Trim Selection** | 60 to 90 minutes walking lots | 5 minutes via phone or online catalog |\n| **2. Price & Rate Negotiation** | 60 to 120 minutes back-and-forth | Instant itemized wholesale buy-rate quote |\n| **3. Credit Underwriting** | 45 to 90 minutes waiting in lobby | 15 to 60 minutes remotely online |\n| **4. Insurance & DMV Prep** | 45 minutes on-site phone calls | Handled in advance by concierge desk |\n| **5. Final Signing & Delivery** | 60 minutes in F&I office | 10-minute driveway or office handoff |\n\n***\n\n## How to Speed Up Your December 2026 Lease Approval\n\nHave three items ready before requesting your quote so your vehicle can be dispatched immediately:\n1. **Valid Driver's License:** Clear front-and-back photo matching your NJ, NY, PA, or CT address.\n2. **Active Auto Insurance Card:** Captive lenders require 100/300/50 liability limits on the binder before release.\n3. **Current Lease Payoff (If Trading In):** Share your VIN and mileage so our desk can appraise positive equity at the same time.\n\nCall **(201) 509-5555** or visit [/contact](/contact) to schedule a call and lock in 24-hour doorstep delivery on your next vehicle.\n\n***\n\n## Frequently Asked Questions\n\n### Can I really lease a car and get it delivered the next day?\nYes. For in-stock models across our NJ and NY dealer network, credit approval and insurance binding are completed the same day, with doorstep delivery scheduled within 24 to 48 hours.\n\n### How long does captive bank credit approval take?\nMost Tier 1 applications submitted through our secure portal receive automated captive lender approval within 15 to 60 minutes.\n\n### What if I want a custom factory-ordered BMW or Porsche?\nCustom factory builds typically take 6 to 12 weeks depending on manufacturer allocation, and our team tracks build slots and locks eligible incentives for you."
+},
+  {
   "id": "aca974f4-0035-464b-8719-209054a5bf4e",
   "slug": "high-mileage-car-leasing-guide-nj",
   "title": "High Mileage Car Leasing in NJ: 15k, 20k, 25k Mile Lease Economics",

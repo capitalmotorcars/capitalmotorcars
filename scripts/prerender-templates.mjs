@@ -735,6 +735,16 @@ export function buildCategoryHubContent({ routePath, sitemapUrls, vehicleMap, al
     "ev-lease-deals": "Electric Vehicle (EV) Lease Deals NJ & NY | $7,500 Lease Credit",
     "truck-lease-deals": "Pickup Truck Lease Deals NJ & NY | F-150, Ram 1500 & Silverado",
     "minivan-lease-deals": "Minivan & Family 3-Row Lease Deals NJ & NY (December 2026)",
+    "hybrid-car-lease-deals": "Best Hybrid & PHEV Lease Deals NJ & NY (December 2026) | $0 Down",
+    "sedan-lease-deals": "Best Sedan Lease Deals NJ & NY (December 2026) | $0 Down Specials",
+    "crossover-lease-deals": "Best Crossover Lease Deals NJ & NY (December 2026) | AWD $0 Down",
+    "coupe-lease-deals": "Luxury & Sport Coupe Lease Deals NJ & NY (December 2026)",
+    "convertible-lease-deals": "Convertible & Cabriolet Lease Deals NJ & NY (December 2026)",
+    "sports-car-lease-deals": "Best Sports Car Lease Deals NJ & NY (December 2026)",
+    "reviews": "Capital Motor Cars Reviews | 5.0 Stars Across 780+ Google Reviews",
+    "business-leasing": "Business & Commercial Fleet Leasing NJ & NY | LLC & EIN Deals",
+    "how-it-works": "How Car Leasing With a Broker Works | 24-Hr Delivery NJ & NY",
+    "faq": "Car Leasing FAQs NJ & NY | Money Factor, $0 Down & Buyouts",
     "locations": "New Jersey, New York, PA & CT Car Leasing Delivery Locations",
     "blog": "Capital Motor Cars Automotive Leasing Guides & Market Analysis"
   };

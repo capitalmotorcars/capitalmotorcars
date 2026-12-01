@@ -309,6 +309,7 @@ const DetailingPage = lazy(() => import("./pages/services/DetailingPage"));
 
 // Vehicle pages
 const VehicleDetailsPage = lazy(() => import("./pages/vehicles/VehicleDetailsPage"));
+const HubLandingPage = lazy(() => import("./pages/HubLandingPage"));
 
 // Admin pages
 const LoginPage = lazy(() => import("./pages/admin/LoginPage"));
@@ -714,6 +715,18 @@ const App = () => (
                 <Route path="/bmw-car-lease" element={<BmwCarLeasePage />} />
                 <Route path="/chevy-suburban-lease-deals" element={<ChevySuburbanLeasePage />} />
                 <Route path="/vehicles/:slug" element={<VehicleDetailsPage />} />
+
+                {/* Trust, Commercial & Body-Style Hubs (December 2026 Plan) */}
+                <Route path="/reviews" element={<HubLandingPage hubKey="reviews" />} />
+                <Route path="/business-leasing" element={<HubLandingPage hubKey="business-leasing" />} />
+                <Route path="/how-it-works" element={<HubLandingPage hubKey="how-it-works" />} />
+                <Route path="/faq" element={<HubLandingPage hubKey="faq" />} />
+                <Route path="/hybrid-car-lease-deals" element={<HubLandingPage hubKey="hybrid-car-lease-deals" />} />
+                <Route path="/sedan-lease-deals" element={<HubLandingPage hubKey="sedan-lease-deals" />} />
+                <Route path="/crossover-lease-deals" element={<HubLandingPage hubKey="crossover-lease-deals" />} />
+                <Route path="/coupe-lease-deals" element={<HubLandingPage hubKey="coupe-lease-deals" />} />
+                <Route path="/convertible-lease-deals" element={<HubLandingPage hubKey="convertible-lease-deals" />} />
+                <Route path="/sports-car-lease-deals" element={<HubLandingPage hubKey="sports-car-lease-deals" />} />
 
                 {/* Admin Routes */}
                 <Route path="/admin/login" element={<LoginPage />} />
