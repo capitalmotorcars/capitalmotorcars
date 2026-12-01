@@ -1,4 +1,7 @@
 export const blogSlugs: string[] = [
+  "high-mileage-car-leasing-guide-nj",
+  "multiple-security-deposits-msds-car-lease-savings",
+  "what-is-a-good-car-lease-money-factor-2026",
   "pickup-truck-commercial-leasing-guide-nj",
   "top-december-2026-car-lease-deals",
   "car-lease-residual-value-calculation-guide",
