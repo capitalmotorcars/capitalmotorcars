@@ -25,7 +25,7 @@ export function HeroBackgroundWrapper({ children }: HeroBackgroundWrapperProps) 
         style={{ transform: 'translateZ(0)', willChange: 'auto', position: 'absolute' }}
       >
         <img
-          src={heroBg}
+          src={mobileHeroBg1}
           alt="Capital Motor Cars Luxury Showroom and Vehicle Delivery"
           width={1920}
           height={1080}

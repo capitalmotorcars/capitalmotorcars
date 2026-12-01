@@ -264,6 +264,31 @@ export function Footer() {
                 </Link>
               ))}
             </div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-section-muted mt-4 mb-2">
+              Body Styles &amp; Resources
+            </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-section-muted">
+              {[
+                ['SUV Lease Deals', '/suv-lease-deals'],
+                ['Sedan Lease Deals', '/sedan-lease-deals'],
+                ['Crossover Lease Deals', '/crossover-lease-deals'],
+                ['Hybrid & PHEV Deals', '/hybrid-car-lease-deals'],
+                ['EV Lease Deals', '/ev-lease-deals'],
+                ['Truck Lease Deals', '/truck-lease-deals'],
+                ['Luxury Car Leasing', '/luxury-car-lease-deals'],
+                ['Sports Car Deals', '/sports-car-lease-deals'],
+                ['Coupe Deals', '/coupe-lease-deals'],
+                ['Convertible Deals', '/convertible-lease-deals'],
+                ['Business & Fleet Leasing', '/business-leasing'],
+                ['How It Works', '/how-it-works'],
+                ['Client Reviews (5.0★)', '/reviews'],
+                ['Leasing FAQs', '/faq'],
+              ].map(([label, href]) => (
+                <Link key={href} to={href} className="hover:underline underline-offset-4 hover:text-section">
+                  {label}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
 
