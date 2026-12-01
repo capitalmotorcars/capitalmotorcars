@@ -1,4 +1,6 @@
 export const blogSlugs: string[] = [
+  "pickup-truck-commercial-leasing-guide-nj",
+  "top-december-2026-car-lease-deals",
   "car-lease-residual-value-calculation-guide",
   "is-buying-out-your-car-lease-worth-it-2026",
   "selling-a-leased-car-third-party-buyout-rules",

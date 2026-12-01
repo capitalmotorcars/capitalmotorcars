@@ -7,7 +7,10 @@ import {
   loadVehicleTypes,
   buildHomepageContent,
   buildBrandPageContent,
-  buildLocalPageContent
+  buildLocalPageContent,
+  buildModelLeasePageContent,
+  buildCategoryHubContent,
+  buildComparisonPageContent
 } from "./prerender-templates.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -313,6 +316,8 @@ for (const routePath of allRoutes) {
   let blogData = null;
   let precomputed = null;
 
+  const categoryHubs = new Set(["suv-lease-deals", "luxury-car-lease-deals", "luxury-car-leasing-nj", "ev-lease-deals", "truck-lease-deals", "minivan-lease-deals", "locations", "blog"]);
+
   if (routePath === "" || routePath === "car-lease-deals-new-jersey" || routePath === "auto-leasing-new-jersey" || routePath === "brands") {
     precomputed = buildHomepageContent({ sitemapUrls, vehicleMap, allBlogList });
     if (curatedMeta[routePath]) {
@@ -330,19 +335,23 @@ for (const routePath of allRoutes) {
     precomputed = buildLocalPageContent({ routePath, cityDataMap, sitemapUrls });
     title = precomputed.title;
     description = precomputed.description;
+  } else if (categoryHubs.has(routePath)) {
+    precomputed = buildCategoryHubContent({ routePath, sitemapUrls, vehicleMap, allBlogList });
+    title = precomputed.title;
+    description = precomputed.description;
+  } else if (routePath.startsWith("comparisons/")) {
+    precomputed = buildComparisonPageContent({ routePath });
+    title = precomputed.title;
+    description = precomputed.description;
+  } else if (routePath.startsWith("vehicles/") || routePath.endsWith("-lease-nj") || routePath === "chevy-suburban-lease-deals" || routePath === "bmw-car-lease") {
+    precomputed = buildModelLeasePageContent({ routePath, vehicleMap, sitemapUrls });
+    title = precomputed.title;
+    description = precomputed.description;
   } else if (curatedMeta[routePath]) {
     title = curatedMeta[routePath].title;
     description = curatedMeta[routePath].description;
     isBlog = Boolean(curatedMeta[routePath].isBlog);
     blogData = curatedMeta[routePath].blogData;
-  } else if (routePath.startsWith("vehicles/")) {
-    const slug = routePath.replace(/^vehicles\//, "");
-    const vData = vehicleMap.get(slug);
-    const modelName = vData?.name || formatSlugToTitle(routePath);
-    title = `${modelName} Lease Deals NJ & NY (December 2026) | $0 Down | Capital Motor Cars`;
-    description = vData?.description
-      ? `${vData.description.slice(0, 120)} Lease with $0 down in NJ & NY.`
-      : `Compare December 2026 ${modelName} lease specials in New Jersey with $0 down options, pre-negotiated wholesale fleet pricing, and doorstep delivery with Capital Motor Cars.`;
   }
 
   let pageHtml = baseIndexHtml;

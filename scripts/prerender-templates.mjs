@@ -565,3 +565,320 @@ export function buildLocalPageContent({ routePath, cityDataMap, sitemapUrls }) {
 
   return { title, description, semanticBody, routeSchemaJson };
 }
+
+export function buildModelLeasePageContent({ routePath, vehicleMap, sitemapUrls }) {
+  const cleanSlug = routePath.replace(/^vehicles\//, "").replace(/-lease-nj$/, "").replace(/-lease-deals$/, "").replace(/-car-lease$/, "");
+  const vData = vehicleMap.get(cleanSlug) || vehicleMap.get(routePath.replace(/^vehicles\//, ""));
+  const modelName = vData?.name || cleanSlug.split("-").map(w => {
+    const u = w.toLowerCase();
+    if (u === "bmw" || u === "gmc") return u.toUpperCase();
+    if (u === "crv") return "CR-V";
+    if (u === "rav4") return "RAV4";
+    if (u === "gv70" || u === "gv80" || u === "q5" || u === "q7" || u === "x3" || u === "x5" || u === "x7" || u === "a4" || u === "rx" || u === "gle") return u.toUpperCase();
+    return w.charAt(0).toUpperCase() + w.slice(1);
+  }).join(" ");
+
+  const firstWord = cleanSlug.split("-")[0];
+  const brandSlugMap = { chevy: "chevrolet", land: "land-rover", alfa: "alfa-romeo", aston: "aston-martin", mercedes: "mercedes-benz" };
+  const brandSlug = brandSlugMap[firstWord] || firstWord;
+  const brandName = resolveBrandFromSlug(brandSlug);
+  const brandEntry = getBrandEntry(brandName);
+
+  const title = `${modelName} Lease Deals NJ & NY (December 2026) | $0 Down | Capital Motor Cars`;
+  const description = vData?.description
+    ? cleanDashes(`${vData.description.slice(0, 125)} Lease with $0 down in NJ & NY with Capital Motor Cars.`)
+    : `Compare December 2026 ${modelName} lease deals in New Jersey and New York. Wholesale fleet pricing, true $0 down options, and free doorstep delivery.`;
+
+  const overview = vData?.description
+    ? cleanDashes(vData.description)
+    : `The ${modelName} delivers standout capability, modern safety technology, and strong residual value for New Jersey and New York drivers. Through Capital Motor Cars, you access wholesale dealer fleet allocations and true captive buy-rate money factors without stepping into a showroom.`;
+
+  const faqs = [
+    {
+      q: `Can I lease a ${modelName} with $0 down in December 2026?`,
+      a: `Yes. Capital Motor Cars structures true $0 down ${modelName} leases across NJ, NY, PA, and CT, or Sign and Drive options where inception fees are rolled into your monthly payment.`
+    },
+    {
+      q: `How does New Jersey sales tax work on a ${modelName} lease?`,
+      a: `New Jersey assesses 6.625% sales tax only on your total lease payment stream rather than the full vehicle MSRP. You can pay the tax upfront at delivery or roll it into your monthly term.`
+    },
+    {
+      q: `Can I lower my ${modelName} money factor with Multiple Security Deposits (MSDs)?`,
+      a: `On eligible captive programs such as BMW Financial Services, Lexus Financial, and Audi Financial, refundable Multiple Security Deposits can reduce your money factor and save thousands over a 36-month term.`
+    },
+    {
+      q: `Can I trade in my current lease toward a new ${modelName}?`,
+      a: `Yes. We appraise your current vehicle, capture positive lease equity, and apply it directly to your new ${modelName} lease or issue a check, often waiving disposition fees.`
+    }
+  ];
+
+  const siblingModels = sitemapUrls
+    .filter(u => (u.startsWith(`vehicles/${brandSlug}`) || u.startsWith(`${firstWord}-`)) && u !== routePath)
+    .slice(0, 8);
+
+  const semanticBody = `
+<div id="root">
+  <main class="min-h-screen bg-background text-foreground">
+    <section class="max-w-5xl mx-auto px-4 py-12">
+      <nav aria-label="Breadcrumb" class="text-sm text-muted-foreground mb-4">
+        <a href="/" class="hover:underline">Home</a> &gt; <a href="/brand/${brandSlug}" class="hover:underline">${escapeHtml(brandName)}</a> &gt; <span>${escapeHtml(modelName)} Lease</span>
+      </nav>
+      <h1 class="text-3xl md:text-5xl font-black text-foreground tracking-tight mb-4">${escapeHtml(modelName)} Lease Deals &amp; December 2026 Specials in NJ &amp; NY</h1>
+      <p class="text-lg text-muted-foreground leading-relaxed mb-8">${escapeHtml(overview)}</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="p-6 rounded-2xl border border-accent/20 bg-card">
+          <h2 class="text-xl font-bold mb-3">Why Lease the ${escapeHtml(modelName)} via Capital Motor Cars</h2>
+          <ul class="list-disc pl-6 space-y-2 text-sm text-muted-foreground">
+            <li>Pre-negotiated wholesale fleet pricing across NJ, NY, PA, and CT</li>
+            <li>True captive bank buy-rate money factors with zero dealer markup</li>
+            <li>Flexible 24, 36, 39, and 48 month terms with 7,500 to 15,000 miles/year</li>
+            <li>True $0 down Sign and Drive structures with complimentary home delivery</li>
+          </ul>
+        </div>
+        <div class="p-6 rounded-2xl border border-border bg-card">
+          <h2 class="text-xl font-bold mb-3">2026 ${escapeHtml(modelName)} Lease Structure Options</h2>
+          <p class="text-sm text-muted-foreground mb-3">Every ${escapeHtml(modelName)} quote is itemized line-by-line showing MSRP, negotiated selling price, factory rebates, residual value percentage, and exact inception fees.</p>
+          <p class="text-sm text-muted-foreground">Call <strong>(201) 509-5555</strong> or request a custom proposal to compare 36-month vs 24-month terms and loyalty incentives.</p>
+        </div>
+      </div>
+
+      ${brandEntry ? `
+      <div class="p-6 rounded-2xl border border-border bg-card mb-8">
+        <h2 class="text-2xl font-bold mb-3">${escapeHtml(brandName)} Leasing Advantages</h2>
+        <p class="text-muted-foreground leading-relaxed mb-4">${escapeHtml(cleanDashes(brandEntry.leaseVsBuy))}</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          ${brandEntry.features.map(f => `
+            <div class="p-4 rounded-xl border border-border bg-background/50">
+              <h3 class="font-bold text-foreground mb-1">${escapeHtml(cleanDashes(f.title))}</h3>
+              <p class="text-xs text-muted-foreground">${escapeHtml(cleanDashes(f.desc))}</p>
+            </div>
+          `).join("")}
+        </div>
+      </div>` : ""}
+
+      ${siblingModels.length > 0 ? `
+      <div class="mb-8">
+        <h2 class="text-xl font-bold mb-3">Related ${escapeHtml(brandName)} Lease Models</h2>
+        <div class="flex flex-wrap gap-2">
+          ${siblingModels.map(u => `<a href="/${u}" class="px-3 py-1.5 rounded-lg border border-border bg-card text-xs font-semibold">${escapeHtml(u.replace(/^vehicles\//, "").replace(/-/g, " ").toUpperCase())}</a>`).join("\n          ")}
+        </div>
+      </div>` : ""}
+
+      <div class="p-6 rounded-2xl border border-border bg-card mb-8">
+        <h2 class="text-2xl font-bold mb-4">${escapeHtml(modelName)} Leasing FAQs</h2>
+        <div class="space-y-4 text-sm text-muted-foreground">
+          ${faqs.map(f => `
+            <div>
+              <h3 class="font-semibold text-foreground mb-1">${escapeHtml(f.q)}</h3>
+              <p>${escapeHtml(f.a)}</p>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-4">
+        <a href="/contact" class="inline-block px-6 py-3 rounded-xl bg-primary text-primary-foreground font-bold">Request a ${escapeHtml(modelName)} Quote</a>
+        <a href="/brand/${brandSlug}" class="inline-block px-6 py-3 rounded-xl border border-border font-bold">All ${escapeHtml(brandName)} Deals</a>
+        <a href="/car-lease-deals-new-jersey" class="inline-block px-6 py-3 rounded-xl border border-border font-bold">December 2026 NJ Specials</a>
+        <a href="tel:+12015095555" class="inline-block px-6 py-3 font-bold text-accent">Call (201) 509-5555</a>
+      </div>
+    </section>
+  </main>
+</div>`;
+
+  const routeSchemaJson = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "@id": `https://www.capitalmotorcars.com/${routePath}#product`,
+        "name": `${modelName} Lease`,
+        "description": description,
+        "brand": { "@type": "Brand", "name": brandName },
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "USD",
+          "price": "0",
+          "offerCount": "1",
+          "availability": "https://schema.org/InStock",
+          "url": `https://www.capitalmotorcars.com/${routePath}`
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqs.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.capitalmotorcars.com/" },
+          { "@type": "ListItem", "position": 2, "name": brandName, "item": `https://www.capitalmotorcars.com/brand/${brandSlug}` },
+          { "@type": "ListItem", "position": 3, "name": modelName, "item": `https://www.capitalmotorcars.com/${routePath}` }
+        ]
+      }
+    ]
+  };
+
+  return { title, description, semanticBody, routeSchemaJson };
+}
+
+export function buildCategoryHubContent({ routePath, sitemapUrls, vehicleMap, allBlogList }) {
+  const categoryTitles = {
+    "suv-lease-deals": "Best SUV Lease Deals NJ & NY (December 2026) | $0 Down Specials",
+    "luxury-car-lease-deals": "Luxury Car Lease Deals NJ & NY (December 2026) | Wholesale Broker",
+    "luxury-car-leasing-nj": "Luxury Car Leasing in New Jersey | BMW, Mercedes, Porsche & Audi",
+    "ev-lease-deals": "Electric Vehicle (EV) Lease Deals NJ & NY | $7,500 Lease Credit",
+    "truck-lease-deals": "Pickup Truck Lease Deals NJ & NY | F-150, Ram 1500 & Silverado",
+    "minivan-lease-deals": "Minivan & Family 3-Row Lease Deals NJ & NY (December 2026)",
+    "locations": "New Jersey, New York, PA & CT Car Leasing Delivery Locations",
+    "blog": "Capital Motor Cars Automotive Leasing Guides & Market Analysis"
+  };
+
+  const heading = categoryTitles[routePath] || `${routePath.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())} | Capital Motor Cars`;
+  const title = `${heading} | Capital Motor Cars`;
+  const description = `Explore ${heading} with Capital Motor Cars. True $0 down options, wholesale fleet pricing, and complimentary doorstep delivery across NJ, NY, PA, and CT.`;
+
+  const brandUrls = sitemapUrls.filter(u => u.startsWith("brand/"));
+  const vehicleUrls = sitemapUrls.filter(u => u.startsWith("vehicles/")).slice(0, 36);
+  const localUrls = sitemapUrls.filter(u => u.startsWith("car-leasing-"));
+  const topGuides = allBlogList
+    .filter(b => b && b.slug && !/wheel-squeak|ignition|skidding|bent-rim|maintenance-costs|reliability|headlight|zodiac|movie-cars/i.test(b.slug))
+    .slice(0, 20);
+
+  const semanticBody = `
+<div id="root">
+  <main class="min-h-screen bg-background text-foreground">
+    <section class="max-w-5xl mx-auto px-4 py-12">
+      <nav aria-label="Breadcrumb" class="text-sm text-muted-foreground mb-4">
+        <a href="/" class="hover:underline">Home</a> &gt; <span>${escapeHtml(heading)}</span>
+      </nav>
+      <h1 class="text-3xl md:text-5xl font-black text-foreground tracking-tight mb-4">${escapeHtml(heading)}</h1>
+      <p class="text-lg text-muted-foreground leading-relaxed mb-8">${escapeHtml(description)}</p>
+
+      <div class="p-6 rounded-2xl border border-accent/20 bg-card mb-8">
+        <h2 class="text-2xl font-bold mb-3">How Our Auto Broker Concierge Beats Retail Showrooms</h2>
+        <p class="text-muted-foreground leading-relaxed mb-4">For over 30 years, Capital Motor Cars has helped Tri-State drivers secure wholesale fleet pricing and true bank buy-rate money factors without dealership markups. Every vehicle includes transparent itemized quotes, flexible mileage allowances, and free doorstep delivery.</p>
+        <div class="flex flex-wrap gap-3 text-sm font-bold">
+          <a href="/car-lease-deals-new-jersey" class="text-accent hover:underline">December 2026 NJ Specials &rarr;</a>
+          <a href="/lease-calculator" class="text-accent hover:underline">Lease Calculator &rarr;</a>
+          <a href="/trade-in" class="text-accent hover:underline">Trade-In Valuation &rarr;</a>
+          <a href="/contact" class="text-accent hover:underline">Schedule a Call &rarr;</a>
+        </div>
+      </div>
+
+      ${routePath === "blog" ? `
+      <div class="mb-8">
+        <h2 class="text-2xl font-bold mb-4">Featured Car Leasing Guides &amp; Strategies</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${topGuides.map(b => `
+            <a href="/${b.slug}" class="p-4 rounded-xl border border-border bg-card">
+              <h3 class="font-bold text-foreground mb-1">${escapeHtml(b.title)}</h3>
+              <p class="text-xs text-muted-foreground">${escapeHtml((b.excerpt || b.seo_description || "").slice(0, 140))}</p>
+            </a>
+          `).join("\n          ")}
+        </div>
+      </div>` : ""}
+
+      ${routePath === "locations" ? `
+      <div class="mb-8">
+        <h2 class="text-2xl font-bold mb-4">New Jersey County &amp; City Delivery Hubs</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+          ${localUrls.map(u => `<a href="/${u}" class="p-3 rounded-xl border border-border bg-card text-sm font-semibold">${escapeHtml(u.replace(/^car-leasing-/, "").replace(/-nj$/, "").replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase()))}, NJ</a>`).join("\n          ")}
+        </div>
+      </div>` : ""}
+
+      <div class="mb-8">
+        <h2 class="text-2xl font-bold mb-4">Browse All 37 Automotive Brands</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2">
+          ${brandUrls.map(u => `<a href="/${u}" class="p-2.5 rounded-lg border border-border bg-card text-xs font-semibold">${escapeHtml(resolveBrandFromSlug(u))}</a>`).join("\n          ")}
+        </div>
+      </div>
+
+      <div class="mb-8">
+        <h2 class="text-2xl font-bold mb-4">Featured 2026 &amp; 2027 Lease Models</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+          ${vehicleUrls.map(u => {
+            const slug = u.replace(/^vehicles\//, "");
+            const v = vehicleMap.get(slug);
+            return `<a href="/${u}" class="p-3 rounded-xl border border-border bg-card text-xs font-semibold">${escapeHtml(v ? v.name : slug.replace(/-/g, " ").toUpperCase())}</a>`;
+          }).join("\n          ")}
+        </div>
+      </div>
+    </section>
+  </main>
+</div>`;
+
+  const routeSchemaJson = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `https://www.capitalmotorcars.com/${routePath}#collection`,
+        "name": heading,
+        "description": description,
+        "url": `https://www.capitalmotorcars.com/${routePath}`
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.capitalmotorcars.com/" },
+          { "@type": "ListItem", "position": 2, "name": heading, "item": `https://www.capitalmotorcars.com/${routePath}` }
+        ]
+      }
+    ]
+  };
+
+  return { title, description, semanticBody, routeSchemaJson };
+}
+
+export function buildComparisonPageContent({ routePath }) {
+  const clean = routePath.replace(/^comparisons\//, "").replace(/-lease$/, "");
+  const [leftRaw, rightRaw] = clean.split("-vs-");
+  const fmt = s => (s || "").split("-").map(w => ["bmw", "cr", "v", "q5", "q7", "x3", "x5", "gle", "rav4"].includes(w.toLowerCase()) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+  const leftName = fmt(leftRaw);
+  const rightName = fmt(rightRaw);
+
+  const title = `${leftName} vs ${rightName} Lease Comparison (December 2026) | Capital Motor Cars`;
+  const description = `Compare leasing the ${leftName} vs ${rightName} in NJ & NY. Review residual values, money factors, $0 down structures, and wholesale broker availability.`;
+
+  const semanticBody = `
+<div id="root">
+  <main class="min-h-screen bg-background text-foreground">
+    <section class="max-w-4xl mx-auto px-4 py-12">
+      <nav aria-label="Breadcrumb" class="text-sm text-muted-foreground mb-4">
+        <a href="/" class="hover:underline">Home</a> &gt; <span>${escapeHtml(leftName)} vs ${escapeHtml(rightName)}</span>
+      </nav>
+      <h1 class="text-3xl md:text-5xl font-black text-foreground tracking-tight mb-4">${escapeHtml(leftName)} vs ${escapeHtml(rightName)}: 2026 Lease Comparison</h1>
+      <p class="text-lg text-muted-foreground leading-relaxed mb-8">${escapeHtml(description)}</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="p-6 rounded-2xl border border-accent/20 bg-card">
+          <h2 class="text-xl font-bold mb-2">Leasing the ${escapeHtml(leftName)}</h2>
+          <p class="text-sm text-muted-foreground">Enjoy competitive captive residual percentages, loyalty rebates, and true buy-rate financing. Ideal for Tri-State drivers prioritizing balanced luxury, technology, and strong resale protection.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-accent/20 bg-card">
+          <h2 class="text-xl font-bold mb-2">Leasing the ${escapeHtml(rightName)}</h2>
+          <p class="text-sm text-muted-foreground">Benefit from aggressive manufacturer lease cash, flexible mileage tiers, and full factory warranty coverage throughout a 36-month term with zero surprise maintenance bills.</p>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl border border-border bg-card mb-8">
+        <h2 class="text-2xl font-bold mb-3">Compare Both Quotes Side-by-Side</h2>
+        <p class="text-muted-foreground mb-4">At Capital Motor Cars, our concierge desk pulls live December 2026 captive programs for both the ${escapeHtml(leftName)} and ${escapeHtml(rightName)} so you can compare exact $0 down numbers before committing.</p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/contact" class="inline-block px-6 py-3 rounded-xl bg-primary text-primary-foreground font-bold">Compare Live Quotes</a>
+          <a href="/car-lease-deals-new-jersey" class="inline-block px-6 py-3 rounded-xl border border-border font-bold">All NJ Lease Deals</a>
+          <a href="tel:+12015095555" class="inline-block px-6 py-3 font-bold text-accent">Call (201) 509-5555</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>`;
+
+  return { title, description, semanticBody, routeSchemaJson: null };
+}
