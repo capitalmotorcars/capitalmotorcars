@@ -128,8 +128,8 @@ export function buildHomepageContent({ sitemapUrls, vehicleMap, allBlogList }) {
     .filter(b => b && b.slug && !/wheel-squeak|ignition|skidding|bent-rim|maintenance-costs|reliability|headlight|zodiac|movie-cars/i.test(b.slug))
     .slice(0, 16);
 
-  const title = "Car Leasing & Auto Broker NJ & NY | December 2026 $0 Down Deals | Capital Motor Cars";
-  const description = "New Jersey and New York's top-rated auto broker (5.0 stars, 780+ Google reviews). Wholesale December 2026 lease deals across 37 brands with $0 down options and free doorstep delivery.";
+  const title = "Car Leasing & Auto Broker NJ | $0 Down Deals | Capital Motor Cars";
+  const description = "NJ & NY's 5.0-star auto broker (780+ Google reviews). Wholesale Dec 2026 lease deals across 37 brands with $0 down and free doorstep delivery.";
 
   const faqs = [
     {
@@ -293,10 +293,10 @@ export function buildBrandPageContent({ routePath, sitemapUrls, vehicleMap }) {
   const brandName = resolveBrandFromSlug(brandSlug);
   const entry = getBrandEntry(brandName);
 
-  const title = `Best ${brandName} Lease Deals NJ & NY (December 2026) | $0 Down | Capital Motor Cars`;
+  const title = `${brandName} Lease Deals NJ & NY (Dec 2026) | $0 Down`;
   const description = entry
-    ? cleanDashes(entry.metaDesc).replace(/2026/g, "December 2026").slice(0, 160)
-    : `Discover December 2026 ${brandName} lease deals in New Jersey and New York. Wholesale broker pricing, true $0 down specials, and free doorstep delivery with Capital Motor Cars.`;
+    ? cleanDashes(entry.metaDesc).replace(/2026/g, "Dec 2026").slice(0, 155)
+    : `Dec 2026 ${brandName} lease deals in NJ & NY. Wholesale broker pricing, $0 down options, and free doorstep delivery with Capital Motor Cars.`.slice(0, 155);
 
   const introHeadline = entry ? cleanDashes(entry.introHeadline) : `Wholesale ${brandName} Leasing in New Jersey & New York`;
   const introBody = entry
@@ -451,11 +451,11 @@ export function buildLocalPageContent({ routePath, cityDataMap, sitemapUrls }) {
   const displayCity = cleanCitySlug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 
   const title = brandName
-    ? `${brandName} Lease Deals in ${displayCity}, ${stateCode} (December 2026) | $0 Down | Capital Motor Cars`
-    : `Car Leasing in ${displayCity}${displayCity.toLowerCase() === stateFull.toLowerCase() ? "" : ", " + stateCode} | Auto Broker Concierge | Capital Motor Cars`;
+    ? `${brandName} Lease Deals ${displayCity}, ${stateCode} | $0 Down`
+    : `Car Leasing in ${displayCity}${displayCity.toLowerCase() === stateFull.toLowerCase() ? "" : ", " + stateCode} | Capital Motor Cars`;
   const description = brandName
-    ? `Get wholesale December 2026 ${brandName} lease deals delivered straight to ${displayCity}, ${stateCode}. True $0 down options, buy-rate financing, and zero dealership markups.`
-    : `Stress-free car leasing and wholesale auto broker concierge in ${displayCity}, ${stateFull}. All makes and models with $0 down options and complimentary doorstep delivery.`;
+    ? `Wholesale Dec 2026 ${brandName} lease deals delivered to ${displayCity}, ${stateCode}. True $0 down, buy-rate terms, zero dealer markup.`.slice(0, 155)
+    : `Stress-free car leasing and auto broker concierge in ${displayCity}, ${stateFull}. All brands with $0 down and free doorstep delivery.`.slice(0, 155);
 
   const introText = cityInfo
     ? cleanDashes(cityInfo.intro)
@@ -588,10 +588,10 @@ export function buildModelLeasePageContent({ routePath, vehicleMap, sitemapUrls 
   const brandName = resolveBrandFromSlug(brandSlug);
   const brandEntry = getBrandEntry(brandName);
 
-  const title = `${modelName} Lease Deals NJ & NY (December 2026) | $0 Down | Capital Motor Cars`;
+  const title = `${modelName} Lease Deals NJ & NY (Dec 2026) | $0 Down`;
   const description = vData?.description
-    ? cleanDashes(`${vData.description.slice(0, 125)} Lease with $0 down in NJ & NY with Capital Motor Cars.`)
-    : `Compare December 2026 ${modelName} lease deals in New Jersey and New York. Wholesale fleet pricing, true $0 down options, and free doorstep delivery.`;
+    ? cleanDashes(`${vData.description.slice(0, 110)} Lease with $0 down in NJ & NY.`).slice(0, 155)
+    : `Compare Dec 2026 ${modelName} lease deals in NJ & NY. Wholesale fleet pricing, $0 down options, and free doorstep delivery.`.slice(0, 155);
 
   const overview = vData?.description
     ? cleanDashes(vData.description)

@@ -1,4 +1,5 @@
 export const blogSlugs: string[] = [
+  "documents-you-need-when-leasing-a-car",
   "how-long-does-it-take-to-lease-a-car-timeline",
   "high-mileage-car-leasing-guide-nj",
   "multiple-security-deposits-msds-car-lease-savings",

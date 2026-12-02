@@ -2,6 +2,26 @@ import { BlogPost } from '../types/blog';
 
 export const mockBlogs: BlogPost[] = [
   {
+  "id": "fd9f3615-75fb-4afa-a90f-546664fbb678",
+  "slug": "documents-you-need-when-leasing-a-car",
+  "title": "Documents You Need to Lease a Car in NJ & NY (2026 Approval Checklist)",
+  "seo_title": "Documents Needed to Lease a Car in NJ & NY (2026 Checklist)",
+  "seo_description": "Preparing to lease a car in New Jersey or New York? Use this 2026 document checklist for fast Tier 1 captive approval and 24-hour doorstep delivery.",
+  "seo_keywords": "documents needed to lease a car, what documents do you need to lease a car nj, car lease approval checklist ny, lease car proof of income",
+  "excerpt": "Avoid dealership delays and get approved in 15 to 60 minutes. Here is the exact 2026 document checklist New Jersey and New York drivers need for personal, business, or expat car leases.",
+  "category": "Leasing Guides",
+  "author": "Christopher Amico",
+  "cover_image_url": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2070&auto=format&fit=crop",
+  "featured_image": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2070&auto=format&fit=crop",
+  "is_active": true,
+  "is_featured": false,
+  "display_order": 21,
+  "published_at": "2026-12-03T09:00:00.000Z",
+  "created_at": "2026-12-03T09:00:00.000Z",
+  "updated_at": "2026-12-03T09:00:00.000Z",
+  "content": "Once you lock in a wholesale lease quote, having the right paperwork ready is the difference between getting your new car delivered to your driveway tomorrow or waiting days for captive bank verification.\n\nAt Capital Motor Cars, headquartered at 251 Morris Ave in Springfield Township, NJ, our concierge desk pre-screens your file remotely so you never sit in a showroom finance office.\n\n***\n\n## Key Takeaways: 2026 Car Lease Document Checklist\n\n* **Tier 1 Prime Speed:** Strong credit profiles (700+ FICO Auto Score) often require only a valid driver's license, active auto insurance card, and credit application.\n* **NJ & NY Insurance Mandate:** Captive lenders require **100/300/50** liability coverage and a maximum $1,000 comprehensive/collision deductible before vehicle release.\n* **Business EIN Leases:** LLCs and S-Corps need Articles of Organization, an IRS EIN confirmation letter, and 3 months of corporate bank statements.\n* **Expat & Visa Approvals:** International executives without US credit can qualify with a passport, valid visa (L-1, H-1B, E-2, O-1), and US employer offer letter.\n\n***\n\n## Complete Document Matrix by Lessee Type\n\n| Lessee Type | Core Required Documents | Conditional Verification (If Requested) | Typical Approval Time |\n| :- | :- | :- | :- |\n| **Personal Tier 1 (700+ FICO)** | Driver's license, insurance card, credit app | Utility bill if address differs from license | 15 to 60 minutes |\n| **Personal Tier 2 / Tier 3** | Driver's license, insurance card, credit app | 2 recent paystubs & 2 months bank statements | 1 to 3 hours |\n| **Business / LLC (EIN)** | EIN letter, Articles of Org, corporate bank statements | Personal guarantor ID (if new LLC) | Same day |\n| **Expat / International** | Foreign passport, US Visa, I-94, employment letter | Proof of US housing & overseas bank reference | 24 hours |\n\n***\n\n## Don't Forget Trade-In & Loyalty Rebate Paperwork\n\nIf you are trading in an existing vehicle or claiming manufacturer loyalty/conquest cash, keep these ready:\n1. **Current Registration & Payoff Statement:** Unlocks loyalty rebates ($500 to $2,000+ depending on brand) even if you are leasing a different model.\n2. **Existing Lease Account Number & VIN:** Lets our desk pull your exact payoff and appraise positive equity in minutes.\n\nCall **(201) 509-5555** or submit your secure pre-approval at [/credit-application](/credit-application) to get your December 2026 lease delivered within 24 to 48 hours.\n\n***\n\n## Frequently Asked Questions\n\n### Do I always need paystubs to lease a car in New Jersey?\nNot always. Tier 1 applicants with established auto credit history frequently receive instant automated approval without uploading paystubs.\n\n### Can I use out-of-state insurance if I just moved to NJ or NY?\nYour insurance binder must match the state where the vehicle is being registered before the captive bank funds the lease.\n\n### How do I claim a manufacturer loyalty or conquest rebate?\nProvide a copy of your current vehicle registration or active lease statement showing a qualifying brand at the same household address."
+},
+  {
   "id": "a26c4637-bf0f-4002-a715-7f19a9effcce",
   "slug": "how-long-does-it-take-to-lease-a-car-timeline",
   "title": "How Long Does It Take to Lease a Car? (Showroom Delays vs 24-Hr Delivery)",
