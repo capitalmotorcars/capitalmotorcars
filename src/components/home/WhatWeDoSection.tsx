@@ -34,7 +34,7 @@ const services: ServiceItem[] = [
     title: 'Trade-In Services',
     description: 'We evaluate your current vehicle and manage the trade in process from start to finish.',
     href: '/services/trade-in',
-    ctaText: 'Learn More',
+    ctaText: 'Explore Trade-In',
     icon: RefreshCw,
   },
   {

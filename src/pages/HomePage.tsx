@@ -1,20 +1,22 @@
+import { lazy, Suspense } from 'react';
 import { HeroBackgroundWrapper } from '@/components/hero/HeroBackgroundWrapper';
 import { HeroSection } from '@/components/hero/HeroSection';
-import { FAQSection } from '@/components/home/FAQSection';
-import { FinalCTASection } from '@/components/home/FinalCTASection';
-import { HowItWorksSection } from '@/components/home/HowItWorksSection';
-import { LeaseDealsSection } from '@/components/home/LeaseDealsSection';
-import { PeopleSection } from '@/components/home/PeopleSection';
-import { ScrollTriggeredQuizDialog } from '@/components/home/ScrollTriggeredQuizDialog';
-import { SecurityTrustStrip } from '@/components/home/SecurityTrustStrip';
-import { TestimonialsSection } from '@/components/home/TestimonialsSection';
-import { VehicleTypesCarousel } from '@/components/home/VehicleTypesCarousel';
-import { WhatWeDoSection } from '@/components/home/WhatWeDoSection';
-import { WhyUsAndExperienceSection } from '@/components/home/WhyUsAndExperienceSection';
 import { JsonLd, createFaqSchema, createSiteNavigationSchema } from '@/components/JsonLd';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { SectionDividerCreative } from '@/components/ui/SectionDividerCreative';
+
+const FAQSection = lazy(() => import('@/components/home/FAQSection').then(m => ({ default: m.FAQSection })));
+const FinalCTASection = lazy(() => import('@/components/home/FinalCTASection').then(m => ({ default: m.FinalCTASection })));
+const HowItWorksSection = lazy(() => import('@/components/home/HowItWorksSection').then(m => ({ default: m.HowItWorksSection })));
+const LeaseDealsSection = lazy(() => import('@/components/home/LeaseDealsSection').then(m => ({ default: m.LeaseDealsSection })));
+const PeopleSection = lazy(() => import('@/components/home/PeopleSection').then(m => ({ default: m.PeopleSection })));
+const ScrollTriggeredQuizDialog = lazy(() => import('@/components/home/ScrollTriggeredQuizDialog').then(m => ({ default: m.ScrollTriggeredQuizDialog })));
+const SecurityTrustStrip = lazy(() => import('@/components/home/SecurityTrustStrip').then(m => ({ default: m.SecurityTrustStrip })));
+const TestimonialsSection = lazy(() => import('@/components/home/TestimonialsSection').then(m => ({ default: m.TestimonialsSection })));
+const VehicleTypesCarousel = lazy(() => import('@/components/home/VehicleTypesCarousel').then(m => ({ default: m.VehicleTypesCarousel })));
+const WhatWeDoSection = lazy(() => import('@/components/home/WhatWeDoSection').then(m => ({ default: m.WhatWeDoSection })));
+const WhyUsAndExperienceSection = lazy(() => import('@/components/home/WhyUsAndExperienceSection').then(m => ({ default: m.WhyUsAndExperienceSection })));
 
 
 const homepageFaqSchema = createFaqSchema([
@@ -62,41 +64,38 @@ export default function HomePage() {
         canonicalPath="/"
       />
       <JsonLd data={[homepageFaqSchema, ...primaryNavigationSchema]} />
-      <ScrollTriggeredQuizDialog />
       <HeroBackgroundWrapper>
         <HeroSection />
       </HeroBackgroundWrapper>
 
-      <LeaseDealsSection />
-      <SectionDividerCreative variant="dot" />
-      <HowItWorksSection transparentBackground />
+      <Suspense fallback={null}>
+        <ScrollTriggeredQuizDialog />
+        <LeaseDealsSection />
+        <SectionDividerCreative variant="dot" />
+        <HowItWorksSection transparentBackground />
 
-      <SectionDividerCreative variant="dot" />
-      <VehicleTypesCarousel title="Discover The Car Of Your Dreams"
-      />
+        <SectionDividerCreative variant="dot" />
+        <VehicleTypesCarousel title="Discover The Car Of Your Dreams" />
 
+        <SectionDividerCreative variant="dot" />
+        <PeopleSection homePageOnly={true} padding="px-4 sm:px-6 lg:px-8 py-10 md:py-16" />
 
+        <SectionDividerCreative variant="dot" />
+        <WhatWeDoSection />
 
-      <SectionDividerCreative variant="dot" />
-      <PeopleSection homePageOnly={true} padding="px-4 sm:px-6 lg:px-8 py-10 md:py-16" />
+        <SectionDividerCreative variant="dot" />
+        <WhyUsAndExperienceSection />
 
-      <SectionDividerCreative variant="dot" />
-      <WhatWeDoSection />
+        <SectionDividerCreative variant="dot" />
+        <FinalCTASection />
 
-      <SectionDividerCreative variant="dot" />
-      <WhyUsAndExperienceSection />
+        <SectionDividerCreative variant="dot" />
+        <TestimonialsSection />
+        <SectionDividerCreative variant="dot" />
+        <FAQSection />
 
-      <SectionDividerCreative variant="dot" />
-      <FinalCTASection />
-
-      <SectionDividerCreative variant="dot" />
-      <TestimonialsSection />
-      <SectionDividerCreative variant="dot" />
-      <FAQSection />
-      {/* <SectionDividerCreative variant="dot" /> */}
-      {/* <BlogSection /> */}
-
-      <SecurityTrustStrip />
+        <SecurityTrustStrip />
+      </Suspense>
     </Layout>
   );
 }
