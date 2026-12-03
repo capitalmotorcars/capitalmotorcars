@@ -253,27 +253,6 @@ export function buildHomepageContent({ sitemapUrls, vehicleMap, allBlogList }) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "AutoDealer",
-        "@id": "https://www.capitalmotorcars.com/#organization",
-        "name": "Capital Motor Cars",
-        "url": "https://www.capitalmotorcars.com/",
-        "telephone": "+1-201-509-5555",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "251 Morris Ave",
-          "addressLocality": "Springfield Township",
-          "addressRegion": "NJ",
-          "postalCode": "07081",
-          "addressCountry": "US"
-        },
-        "areaServed": ["New Jersey", "New York", "Pennsylvania", "Connecticut"],
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "5.0",
-          "reviewCount": "780"
-        }
-      },
-      {
         "@type": "FAQPage",
         "@id": "https://www.capitalmotorcars.com/#faq",
         "mainEntity": faqs.map(f => ({
