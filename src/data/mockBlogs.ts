@@ -2,6 +2,26 @@ import { BlogPost } from '../types/blog';
 
 export const mockBlogs: BlogPost[] = [
   {
+  "id": "988f2120-7b99-4275-8c02-8b84a7e741e4",
+  "slug": "how-do-auto-brokers-make-money",
+  "title": "How Do Auto Brokers Make Money Without Charging You Extra? (2026 Truth)",
+  "seo_title": "How Do Auto Brokers Make Money? (NJ & NY Car Leasing Guide)",
+  "seo_description": "Wondering how auto brokers make money while still beating dealership prices? Learn how wholesale fleet volume, captive buy-rates, and zero overhead save you thousands.",
+  "seo_keywords": "how do auto brokers make money, auto broker vs dealership nj, car broker fees explained, is using a car broker cheaper",
+  "excerpt": "Why can an independent auto broker beat a franchised dealership's lease quote on the exact same car? Discover how wholesale fleet allocation and zero showroom overhead keep your total cost lower.",
+  "category": "Leasing Guides",
+  "author": "Christopher Amico",
+  "cover_image_url": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=2070&auto=format&fit=crop",
+  "featured_image": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=2070&auto=format&fit=crop",
+  "is_active": true,
+  "is_featured": false,
+  "display_order": 23,
+  "published_at": "2026-12-05T09:00:00.000Z",
+  "created_at": "2026-12-05T09:00:00.000Z",
+  "updated_at": "2026-12-05T09:00:00.000Z",
+  "content": "One of the first questions smart car shoppers ask before calling Capital Motor Cars is simple: if a broker still sources cars from franchised dealerships, how do auto brokers make money while still getting you a lower lease payment than walking into the dealership yourself?\n\nUnderstanding how wholesale automotive distribution works reveals why independent brokers with 30+ years of fleet relationships consistently beat retail showroom quotes across New Jersey, New York, Pennsylvania, and Connecticut.\n\n***\n\n## Key Takeaways: How Auto Broker Economics Work\n\n* **Fleet Volume Pricing:** Franchised dealers reserve their deepest invoice discounts for high-volume commercial fleet partners who move dozens of units every month without taking up showroom sales hours.\n* **Zero Retail Overhead:** Unlike mega-dealerships paying millions in highway real estate, marble showrooms, and commissioned F&I managers, an auto broker operates lean and passes those savings to you.\n* **Dealer Fleet Commissions vs. Buyer Markups:** In most transactions, the supplying dealership pays a fleet origination fee out of its manufacturer volume bonus, or the broker charges a flat, transparent fee disclosed upfront.\n* **True Buy-Rate Money Factors:** Retail finance managers routinely mark up interest rates by 0.00040 to 0.00100; Capital Motor Cars quotes the captive bank's exact buy-rate.\n\n***\n\n## Retail Dealership vs. Capital Motor Cars Broker Model\n\n| Cost & Margin Layer | Retail Dealership Showroom | Capital Motor Cars Concierge |\n| :- | :- | :- |\n| **Selling Price** | Starts near MSRP; negotiated slowly | Pre-negotiated wholesale fleet discount |\n| **Money Factor (APR)** | Frequently marked up in F&I office | True captive bank buy-rate |\n| **Add-On Products** | Nitrogen, etching, paint protection pushed | Zero mandatory dealer add-ons |\n| **Showroom Time** | 4 to 6 hours on-site | 15 minutes online + 24-hr delivery |\n| **Trade-In Appraisal** | Often discounted below wholesale | Competitive multi-dealer equity bid |\n\n***\n\n## Why Franchised Dealers Love Working With Established Brokers\n\nDealerships incur massive marketing and staffing costs just to get one retail customer onto their lot. When Capital Motor Cars brings a pre-approved, insurance-verified client ready to sign immediately, the dealership's fleet department earns factory volume bonus targets with zero advertising expense.\n\nCall **(201) 509-5555** or visit [/contact](/contact) to schedule a call and compare an itemized wholesale quote against any dealership worksheet.\n\n***\n\n## Frequently Asked Questions\n\n### Is it actually cheaper to lease through an auto broker?\nYes. Because brokers combine wholesale fleet selling prices with un-marked-up captive buy-rate money factors and zero junk add-ons, the total 36-month lease cost is typically thousands lower than a retail showroom quote.\n\n### Are all fees disclosed upfront before I sign?\nYes. Every Capital Motor Cars worksheet itemizes MSRP, negotiated selling price, factory incentives, acquisition fee, MVC registration, and sales tax line-by-line.\n\n### Do I still get the full manufacturer warranty and local service?\nYes. Your vehicle is brand-new from an authorized franchised dealer and carries the exact same factory warranty and maintenance coverage at any dealership nationwide."
+},
+  {
   "id": "36c9e372-f317-40ed-9039-bac14c194951",
   "slug": "lease-a-car-for-the-first-time",
   "title": "First-Time Car Leasing Guide in NJ & NY (Rates, Credit & $0 Down Tips)",

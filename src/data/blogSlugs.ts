@@ -1,4 +1,5 @@
 export const blogSlugs: string[] = [
+  "how-do-auto-brokers-make-money",
   "lease-a-car-for-the-first-time",
   "documents-you-need-when-leasing-a-car",
   "how-long-does-it-take-to-lease-a-car-timeline",
