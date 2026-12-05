@@ -2,6 +2,26 @@ import { BlogPost } from '../types/blog';
 
 export const mockBlogs: BlogPost[] = [
   {
+  "id": "656d7dad-5de7-4f6d-ad8f-dabb0b473197",
+  "slug": "what-happens-at-the-end-of-a-car-lease",
+  "title": "What Happens at the End of a Car Lease? (4 Smart Options for NJ Drivers)",
+  "seo_title": "What Happens at the End of a Car Lease? (4 NJ & NY Options)",
+  "seo_description": "Lease ending soon in NJ or NY? Compare your 4 lease-end options: return, lease a new model, buy out the residual, or cash in positive trade-in equity.",
+  "seo_keywords": "what happens at the end of a car lease, car lease end options nj, lease return vs buyout, positive lease equity trade in",
+  "excerpt": "Your lease maturity date is an opportunity, not a dead end. Discover the 4 options New Jersey and New York drivers have at lease end and how to avoid disposition fees and turn-in penalties.",
+  "category": "Lease-End & Equity",
+  "author": "Christopher Amico",
+  "cover_image_url": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=2070&auto=format&fit=crop",
+  "featured_image": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=2070&auto=format&fit=crop",
+  "is_active": true,
+  "is_featured": false,
+  "display_order": 24,
+  "published_at": "2026-12-05T09:00:00.000Z",
+  "created_at": "2026-12-05T09:00:00.000Z",
+  "updated_at": "2026-12-05T09:00:00.000Z",
+  "content": "As your 24 or 36-month car lease approaches maturity, captive lenders begin sending turn-in notices and pre-inspection reminders 90 to 120 days before your final payment. Most drivers assume they only have one choice: hand back the keys at a franchised dealership and pay a disposition fee.\n\nIn reality, New Jersey and New York drivers have **four distinct financial paths** at lease end, and choosing the right one can save thousands of dollars or put equity cash in your pocket.\n\n***\n\n## Key Takeaways: Your 4 Lease-End Options\n\n* **Option 1 (Trade In for Positive Equity):** If your vehicle's live wholesale market value exceeds your contract residual payoff, Capital Motor Cars can buy out the lease, apply that equity toward a new $0 down lease, or issue you a check.\n* **Option 2 (Lease a Brand-New Model):** Upgrading to a new lease often waives your $350 to $495 disposition fee and unlocks manufacturer loyalty rebates.\n* **Option 3 (Buy Out Your Residual):** If you love your current car and its buyout price is well below used retail pricing, purchasing it can make strong financial sense.\n* **Option 4 (Standard Lease Return):** Simply turn in the vehicle after a pre-inspection; ideal if market value is below residual or you no longer need a car.\n\n***\n\n## 2026 Lease-End Decision Matrix\n\n| Lease-End Option | Disposition Fee? | Wear & Excess Mile Risk | Best Financial Situation |\n| :- | :- | :- | :- |\n| **Trade-In via Capital Motor Cars** | Waived on buyout | Eliminated on buyout | Vehicle has positive market equity |\n| **Upgrade to New Lease** | Usually waived | Often partially waived | Seeking new warranty + loyalty cash |\n| **Residual Lease Buyout** | Waived | Eliminated | Residual is far below retail value |\n| **Walk-Away Turn-In** | $350 to $495 | Billed per inspection | Vehicle is underwater vs. residual |\n\n***\n\n## Why You Should Appraise Your Lease 90 Days Early\n\nNever wait until the final week of your contract to explore your options. Supply shortages, trim demand, and brand-specific third-party buyout rules vary widely across BMW, Mercedes-Benz, Toyota, Honda, and Lexus.\n\nCall **(201) 509-5555** or visit [/trade-in](/trade-in) to request a complimentary lease-end equity appraisal and compare your best December 2026 upgrade options.\n\n***\n\n## Frequently Asked Questions\n\n### Do I have to return my leased car to the exact dealership I got it from?\nNo. You can return most captive leases through any authorized franchised dealer of that brand, or let Capital Motor Cars handle the entire return or trade-in remotely.\n\n### How do I avoid the $350 to $495 disposition fee?\nLeasing another vehicle from the same captive lender or trading out of your lease through Capital Motor Cars eliminates the disposition fee.\n\n### Can Capital Motor Cars buy out my lease even if I want to switch brands?\nYes. Our licensed brokerage network handles multi-brand payoffs and transfers so you can switch from BMW to Lexus, Audi, or any other make seamlessly."
+},
+  {
   "id": "988f2120-7b99-4275-8c02-8b84a7e741e4",
   "slug": "how-do-auto-brokers-make-money",
   "title": "How Do Auto Brokers Make Money Without Charging You Extra? (2026 Truth)",
