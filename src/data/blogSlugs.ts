@@ -1,4 +1,5 @@
 export const blogSlugs: string[] = [
+  "can-you-extend-a-car-lease-guide",
   "car-leasing-terms-glossary",
   "what-happens-at-the-end-of-a-car-lease",
   "how-do-auto-brokers-make-money",
