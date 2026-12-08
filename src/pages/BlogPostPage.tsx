@@ -670,7 +670,7 @@ export default function BlogPostPage() {
                       src={founderImage}
                       alt="Christopher Amico - President & CEO"
                       className="w-11 h-11 rounded-full object-cover ring-2 ring-accent/30 shrink-0"
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                     />
                     <div className="text-left">

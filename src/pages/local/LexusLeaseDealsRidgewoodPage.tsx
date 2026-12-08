@@ -6,7 +6,7 @@ export default function LexusLeaseDealsRidgewoodPage() {
       brand="Lexus"
       city="Ridgewood"
       slug="lexus-lease-deals-ridgewood"
-      heroImage="https://images.unsplash.com/photo-1627454820516-dc7671ce9e1e?q=80&w=2070&auto=format&fit=crop"
+      heroImage="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?q=80&w=2070&auto=format&fit=crop"
       seoKeywords={[
         'Lexus lease deals Ridgewood', 
         'Lexus auto broker Ridgewood', 

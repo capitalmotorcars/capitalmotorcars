@@ -6,7 +6,7 @@ export default function LexusLeaseDealsCherryHillPage() {
       brand="Lexus"
       city="Cherry Hill"
       slug="lexus-lease-deals-cherry-hill"
-      heroImage="https://images.unsplash.com/photo-1627454820516-dc7671ce9e1e?q=80&w=2070&auto=format&fit=crop"
+      heroImage="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?q=80&w=2070&auto=format&fit=crop"
       seoKeywords={[
         'Lexus lease deals Cherry Hill', 
         'Lexus auto broker Cherry Hill', 

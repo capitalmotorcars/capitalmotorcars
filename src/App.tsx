@@ -687,6 +687,7 @@ const App = () => (
                 <Route path="/genesis-gv70-lease-nj" element={<GenesisGv70LeasePage />} />
                 <Route path="/genesis-gv80-lease-nj" element={<GenesisGv80LeasePage />} />
                 <Route path="/cadillac-escalade-lease-nj" element={<CadillacEscaladeLeasePage />} />
+                <Route path="/deals" element={<Navigate to="/car-lease-deals-new-jersey" replace />} />
                 <Route path="/car-lease-deals-new-jersey" element={<CarLeaseDealsNewJerseyPage />} />
                 <Route path="/auto-leasing-new-jersey" element={<AutoLeasingNewJerseyPage />} />
                 <Route path="/luxury-car-leasing-nj" element={<LuxuryCarLeasingNJPage />} />

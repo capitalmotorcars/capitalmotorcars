@@ -15,7 +15,7 @@ export default function InfinitiBrandPage() {
         title="2026 Infiniti Lease Deals NJ & NY | Zero Down Specials"
         description="Lease a 2026 Infiniti in NJ & NY - QX50, QX60, and Q50 zero down specials. Japanese luxury performance at broker pricing."
         seoKeywords={['2026 Infiniti lease deals NJ', 'Infiniti lease specials NY', 'zero down Infiniti lease', 'Infiniti broker NJ']}
-        ogImage="https://images.unsplash.com/photo-1503376712394-6f921ea6247d?auto=format&fit=crop&w=1600&q=80"
+        ogImage="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?q=80&w=1600&auto=format&fit=crop"
         canonicalPath="/brand/infiniti"
       />
       <JsonLd data={[
@@ -32,7 +32,7 @@ export default function InfinitiBrandPage() {
         title="2026 Infiniti Lease Deals"
         highlightedTitle=""
         subtitle="Lease a 2026 Infiniti in NJ & NY - QX50, QX60, and Q50 zero down specials. Japanese luxury performance at broker pricing."
-        heroImage="https://images.unsplash.com/photo-1503376712394-6f921ea6247d?auto=format&fit=crop&w=1600&q=80"
+        heroImage="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?q=80&w=1600&auto=format&fit=crop"
         primaryAction={{ label: "View SUVs", href: "/vehicles/suv" }}
         secondaryAction={{ label: "Call Us", href: "tel:+12015095555", icon: Phone }}
       />
@@ -73,7 +73,7 @@ export default function InfinitiBrandPage() {
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
             <div className="md:w-1/2">
               <div className="aspect-video rounded-3xl overflow-hidden bg-muted">
-                <img src="https://images.unsplash.com/photo-1503376712394-6f921ea6247d?auto=format&fit=crop&w=1600&q=80" alt="Infiniti Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
+                <img src="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?q=80&w=1600&auto=format&fit=crop" alt="Infiniti Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
               </div>
             </div>
             <div className="md:w-1/2">

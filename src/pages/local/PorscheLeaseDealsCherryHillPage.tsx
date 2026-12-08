@@ -6,7 +6,7 @@ export default function PorscheLeaseDealsCherryHillPage() {
       brand="Porsche"
       city="Cherry Hill"
       slug="porsche-lease-deals-cherry-hill"
-      heroImage="https://images.unsplash.com/photo-1503376713356-20d6ca40b37c?q=80&w=2073&auto=format&fit=crop"
+      heroImage="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2073&auto=format&fit=crop"
       seoKeywords={[
         'Porsche lease deals Cherry Hill', 
         'Porsche auto broker Cherry Hill', 

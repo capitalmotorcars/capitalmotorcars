@@ -81,7 +81,7 @@ export default function BMWBrandPage() {
                 <Landmark className="w-4 h-4" />
                 Brand Heritage
               </div>
-              <h2 className="text-3xl font-black uppercase mb-6">The <span className="text-accent italic">BMW</span> Legacy</h2>
+              <h2 className="text-3xl font-black uppercase mb-6">The <span className="text-accent italic mr-1">BMW</span> Legacy</h2>
               <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
                 Founded in Bavaria in 1916, BMW has spent over a century perfecting engine dynamics and weight distribution. Their philosophy of 'The Ultimate Driving Machine' is evident in every model, from the rear-wheel-drive 2 Series to the electrifying i4. BMW pioneered the concept of the sports sedan and continues to define the benchmark for driver-focused engineering worldwide.
               </p>

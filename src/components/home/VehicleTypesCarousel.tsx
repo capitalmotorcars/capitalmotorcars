@@ -439,7 +439,13 @@ export function VehicleTypesCarousel({
                         <div className={cn('text-center', specCount > 0 && 'border-x border-border dark:border-gray-600')}>
                           <p className="text-[10px] sm:text-xs md:text-sm text-muted-foreground mb-1 sm:mb-1.5 md:mb-2">STARTING AT</p>
                           <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold text-foreground">
-                            ${specs.startingPrice.toLocaleString()}/mo<sup className="text-[10px] sm:text-xs md:text-sm ml-0.5 sm:ml-1">¹</sup>
+                            {specs.startingPrice > 0 ? (
+                              <>
+                                ${Math.round(specs.startingPrice).toLocaleString()}/mo<sup className="text-[10px] sm:text-xs md:text-sm ml-0.5 sm:ml-1">¹</sup>
+                              </>
+                            ) : (
+                              'Call for Quote'
+                            )}
                           </p>
                         </div>
                         {hasRange && (

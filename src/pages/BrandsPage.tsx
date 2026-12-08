@@ -34,7 +34,7 @@ const brands = [
   { name: 'Bentley', logo: 'https://www.carlogos.org/car-logos/bentley-logo.png', category: 'luxury' as BrandCategory },
   { name: 'Cadillac', logo: 'https://www.carlogos.org/car-logos/cadillac-logo.png', category: 'luxury' as BrandCategory },
   { name: 'Infiniti', logo: 'https://www.carlogos.org/car-logos/infiniti-logo.png', category: 'luxury' as BrandCategory },
-  { name: 'Jaguar', logo: 'https://www.carlogos.org/car-logos/jaguar-logo-2012-download.png', category: 'luxury' as BrandCategory },
+  { name: 'Jaguar', logo: 'https://www.carlogos.org/car-logos/jaguar-logo.png', category: 'luxury' as BrandCategory },
   { name: 'Lamborghini', logo: 'https://www.carlogos.org/car-logos/lamborghini-logo.png', category: 'luxury' as BrandCategory },
   { name: 'Land Rover', logo: 'https://www.carlogos.org/car-logos/land-rover-logo.png', category: 'luxury' as BrandCategory },
   { name: 'Lincoln', logo: 'https://www.carlogos.org/car-logos/lincoln-logo.png', category: 'luxury' as BrandCategory },
@@ -188,7 +188,7 @@ export default function BrandsPage() {
               >
                 <div className="flex flex-col items-center">
                   <span className="text-xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white">
-                    12+
+                    37+
                   </span>
                   <span className="text-xs sm:text-sm md:text-base xl:text-lg text-white/80">
                     Brands
@@ -275,7 +275,7 @@ export default function BrandsPage() {
                         to={`/brand/${brand.name.toLowerCase().replace(/[-\s]/g, '-')}`}
                         className="group flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 xl:p-10 rounded-xl border-2 border-border dark:border-white/10 bg-card dark:bg-white/[0.04] hover:border-accent hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.4)] transition-all duration-500 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       >
-                        <div className="flex items-center justify-center p-4 sm:p-6 mb-3 sm:mb-4 rounded-lg bg-muted dark:bg-white/10 w-full max-w-[160px] sm:max-w-[180px] md:max-w-[200px] xl:max-w-[220px] min-h-[100px] sm:min-h-[120px] md:min-h-[140px] xl:min-h-[160px] group-hover:bg-accent/10 transition-colors">
+                        <div className="flex items-center justify-center p-4 sm:p-6 mb-3 sm:mb-4 rounded-lg bg-muted dark:bg-white/90 w-full max-w-[160px] sm:max-w-[180px] md:max-w-[200px] xl:max-w-[220px] min-h-[100px] sm:min-h-[120px] md:min-h-[140px] xl:min-h-[160px] group-hover:bg-accent/10 dark:group-hover:bg-white transition-colors">
                           <img
                             src={brand.logo}
                             alt={brand.name}

@@ -30,14 +30,16 @@ export function BrandCard({ name, logo, variant = 'default' }: BrandCardProps) {
   if (variant === 'card') {
     return (
       <div className="group/card relative flex h-full w-28 sm:w-32 p-2 shrink-0 cursor-grab active:cursor-grabbing overflow-hidden flex-col items-center justify-center text-center transition-all duration-300 rounded-2xl border border-white/15  shadow-md shadow-black/5 dark:shadow-black/20 backdrop-blur-sm hover:border-white/25 hover:bg-white/10 dark:hover:bg-white/10 hover:shadow-lg hover:shadow-black/10 dark:hover:shadow-black/30 pointer-events-auto">
-        <div className="flex flex-col items-center justify-center gap-1">
-          <img
-            src={logo}
-            alt={name}
-            loading="lazy"
-            decoding="async"
-            className="h-10 w-10 sm:h-14 sm:w-14 object-contain grayscale transition-[filter] duration-300 group-hover/card:grayscale-0"
-          />
+        <div className="flex flex-col items-center justify-center gap-1.5">
+          <div className="flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-xl bg-white/90 p-1.5 shadow-sm">
+            <img
+              src={logo}
+              alt={name}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-contain transition-transform duration-300 group-hover/card:scale-105"
+            />
+          </div>
           <span className="text-[10px] sm:text-xs font-medium text-white/90 dark:text-white/90">
             {name}
           </span>
@@ -49,13 +51,15 @@ export function BrandCard({ name, logo, variant = 'default' }: BrandCardProps) {
   return (
     <div className="group/card relative flex h-full w-44 shrink-0 cursor-default overflow-hidden p-4 flex-col items-center justify-center text-center transition-all duration-300">
       <div className="flex flex-col items-center justify-center gap-2">
-        <img
-          src={logo}
-          alt={name}
-          loading="lazy"
-          decoding="async"
-          className="h-12 w-12 md:h-14 md:w-14 object-contain grayscale transition-[filter] duration-300 group-hover/card:grayscale-0"
-        />
+        <div className="flex h-14 w-14 md:h-16 md:w-16 items-center justify-center rounded-xl bg-white/90 p-2 shadow-sm">
+          <img
+            src={logo}
+            alt={name}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-contain transition-transform duration-300 group-hover/card:scale-105"
+          />
+        </div>
         <span className="text-xs font-medium text-foreground dark:text-white/90">
           {name}
         </span>

@@ -6,7 +6,7 @@ export default function ToyotaLeaseDealsHaddonfieldPage() {
       brand="Toyota"
       city="Haddonfield"
       slug="toyota-lease-deals-haddonfield"
-      heroImage="https://images.unsplash.com/photo-1629897048514-3dd74143ce3c?q=80&w=2070&auto=format&fit=crop"
+      heroImage="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=2070&auto=format&fit=crop"
       seoKeywords={[
         'Toyota lease deals Haddonfield', 
         'Toyota auto broker Haddonfield', 

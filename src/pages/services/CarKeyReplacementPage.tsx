@@ -287,7 +287,7 @@ export default function CarKeyReplacementPage() {
           "Programming for smart fobs and remotes",
           "Save hundreds compared to dealership pricing"
         ]}
-        imageSrc="https://images.unsplash.com/photo-1503376712394-6f921ea6247d?auto=format&fit=crop&w=2000&q=80"
+        imageSrc="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=2000&q=80"
         imageAlt="Programming smart car key fob"
         testimonialQuote="I lost the only key to my Honda Accord. The dealership wanted $450 and told me I had to tow it there. Capital came to my driveway and made me two new keys for way less. Incredible service!"
       />

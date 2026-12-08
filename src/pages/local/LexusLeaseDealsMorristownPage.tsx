@@ -6,7 +6,7 @@ export default function LexusLeaseDealsMorristownPage() {
       brand="Lexus"
       city="Morristown"
       slug="lexus-lease-deals-morristown"
-      heroImage="https://images.unsplash.com/photo-1627454820516-dc7671ce9e1e?q=80&w=2070&auto=format&fit=crop"
+      heroImage="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?q=80&w=2070&auto=format&fit=crop"
       seoKeywords={[
         'Lexus lease deals Morristown', 
         'Lexus auto broker Morristown', 

@@ -6,7 +6,7 @@ export default function ToyotaLeaseDealsCherryHillPage() {
       brand="Toyota"
       city="Cherry Hill"
       slug="toyota-lease-deals-cherry-hill"
-      heroImage="https://images.unsplash.com/photo-1629897048514-3dd74143ce3c?q=80&w=2070&auto=format&fit=crop"
+      heroImage="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=2070&auto=format&fit=crop"
       seoKeywords={[
         'Toyota lease deals Cherry Hill', 
         'Toyota auto broker Cherry Hill', 

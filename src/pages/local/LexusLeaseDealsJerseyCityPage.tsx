@@ -6,7 +6,7 @@ export default function LexusLeaseDealsJerseyCityPage() {
       brand="Lexus"
       city="Jersey City"
       slug="lexus-lease-deals-jersey-city"
-      heroImage="https://images.unsplash.com/photo-1627454820516-dc7671ce9e1e?q=80&w=2070&auto=format&fit=crop"
+      heroImage="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?q=80&w=2070&auto=format&fit=crop"
       seoKeywords={[
         'Lexus lease deals Jersey City', 
         'Lexus auto broker Jersey City', 

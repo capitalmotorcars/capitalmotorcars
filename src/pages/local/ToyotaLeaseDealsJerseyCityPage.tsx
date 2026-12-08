@@ -6,7 +6,7 @@ export default function ToyotaLeaseDealsJerseyCityPage() {
       brand="Toyota"
       city="Jersey City"
       slug="toyota-lease-deals-jersey-city"
-      heroImage="https://images.unsplash.com/photo-1629897048514-3dd74143ce3c?q=80&w=2070&auto=format&fit=crop"
+      heroImage="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=2070&auto=format&fit=crop"
       seoKeywords={[
         'Toyota lease deals Jersey City', 
         'Toyota auto broker Jersey City', 
