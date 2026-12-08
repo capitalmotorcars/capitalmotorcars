@@ -52,6 +52,7 @@ export async function getActiveBlogPosts(options?: number | GetActiveBlogPostsOp
             .eq('is_active', true)
             .or(`published_at.is.null,published_at.lte.${nowIso}`)
             .order('is_featured', { ascending: false, nullsFirst: false })
+            .order('published_at', { ascending: false, nullsFirst: false })
             .order('created_at', { ascending: false });
 
         if (limitCount && limitCount > 0) {
@@ -210,6 +211,7 @@ export async function getPaginatedBlogPosts({
 
         query = query
             .order('is_featured', { ascending: false, nullsFirst: false })
+            .order('published_at', { ascending: false, nullsFirst: false })
             .order('created_at', { ascending: false })
             .order('id', { ascending: true })
             .range(from, to);
@@ -266,6 +268,7 @@ export async function getAllBlogPosts(): Promise<ApiResponse<BlogPost[]>> {
             .from('blog_posts')
             .select('*')
             .order('is_featured', { ascending: false, nullsFirst: false })
+            .order('published_at', { ascending: false, nullsFirst: false })
             .order('created_at', { ascending: false });
 
         if (error) {
