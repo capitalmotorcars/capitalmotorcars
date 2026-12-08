@@ -2,6 +2,26 @@ import { BlogPost } from '../types/blog';
 
 export const mockBlogs: BlogPost[] = [
   {
+  "id": "81620d1a-76cd-4b7d-8fe1-d0cfd91c01cd",
+  "slug": "car-lease-disposition-fee-waiver-guide",
+  "title": "How to Waive Your Car Lease Disposition Fee (Legitimate Broker Methods)",
+  "seo_title": "How to Waive Your Car Lease Disposition Fee (NJ & NY Guide)",
+  "seo_description": "Dreading the $350 to $595 car lease disposition fee at turn-in? Learn the legitimate ways NJ & NY drivers waive disposition fees via loyalty or broker buyouts.",
+  "seo_keywords": "car lease disposition fee waiver, how to avoid disposition fee, waive bmw disposition fee, lease turn in fee nj",
+  "excerpt": "Returning a leased car often triggers a surprise $350 to $595 disposition fee invoice. Discover the legitimate ways New Jersey and New York drivers waive this fee completely.",
+  "category": "Lease-End & Equity",
+  "author": "Christopher Amico",
+  "cover_image_url": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2070&auto=format&fit=crop",
+  "featured_image": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2070&auto=format&fit=crop",
+  "is_active": true,
+  "is_featured": false,
+  "display_order": 27,
+  "published_at": "2026-12-08T09:00:00.000Z",
+  "created_at": "2026-12-08T09:00:00.000Z",
+  "updated_at": "2026-12-08T09:00:00.000Z",
+  "content": "When you return a leased vehicle at maturity, most captive auto lenders mail a final invoice containing a **$350 to $595 disposition fee** to cover vehicle inspection, transport, and auction remarketing costs. Because this charge is buried in the fine print of the original contract, many New Jersey and New York drivers are caught off guard.\n\nAt Capital Motor Cars, headquartered at 251 Morris Ave in Springfield Township, NJ, our lease-end desk helps clients eliminate disposition fees legally every week.\n\n***\n\n## Key Takeaways: 4 Ways to Waive a Lease Disposition Fee\n\n* **Same-Brand Loyalty Upgrade:** Leasing or financing another vehicle through the same captive lender (such as BMW Financial, Mercedes-Benz Financial, or Toyota Financial) automatically waives the disposition fee.\n* **Broker Equity Trade-Out:** When Capital Motor Cars buys out your lease for trade-in equity, the contract is satisfied as a purchase rather than a turn-in, eliminating the disposition fee even if you switch brands.\n* **Residual Buyout:** If you buy out your own leased vehicle at maturity, the disposition fee is waived.\n* **Military & Loyalty Exceptions:** Active-duty military personnel and select returning loyalty customers qualify for automatic fee waivers across several captive lenders.\n\n***\n\n## 2026 Captive Lender Disposition Fee & Waiver Matrix\n\n| Captive Lender | Typical Disposition Fee | Waived on Same-Brand Re-Lease? | Waived on Broker Equity Buyout? |\n| :- | :- | :- | :- |\n| **BMW Financial Services** | $495 | Yes | Yes |\n| **Mercedes-Benz Financial** | $595 | Yes | Yes |\n| **Audi Financial Services** | $495 | Yes | Yes |\n| **Toyota / Lexus Financial** | $350 | Yes | Yes |\n| **Honda / Acura Financial** | $350 to $395 | Yes | Yes |\n\n***\n\n## Switch Brands Without Paying a Disposition Penalty\n\nEven if you are moving from an Audi to a BMW, or from a Honda to a Lexus, you do not have to accept a turn-in penalty. Contact Capital Motor Cars 60 to 90 days before maturity so we can appraise your vehicle's live wholesale value against your payoff and handle a clean buyout.\n\nCall **(201) 509-5555** or visit [/trade-in](/trade-in) to get a complimentary equity appraisal and lock in a December 2026 $0 down upgrade.\n\n***\n\n## Frequently Asked Questions\n\n### Can a dealership manually waive a disposition fee?\nNo. Disposition fees are billed directly by the captive finance bank unless triggered by a qualifying loyalty upgrade, buyout, or broker trade-off.\n\n### Does leasing through Capital Motor Cars still qualify for same-brand loyalty waivers?\nYes. Because your new lease is funded through the same authorized captive lender, loyalty disposition waivers and loyalty rebates apply automatically.\n\n### What if my leased car also has minor wear or excess miles?\nWhen Capital Motor Cars buys out your lease for trade-in equity, both the disposition fee and turn-in wear/mileage charges are bypassed completely."
+},
+  {
   "id": "c12b6d19-1c2d-4f4f-86a0-3f3fa5e9faa3",
   "slug": "can-you-extend-a-car-lease-guide",
   "title": "Can You Extend a Car Lease in 2026? (Captive Lender Rules & Month-to-Month)",

@@ -1,4 +1,5 @@
 export const blogSlugs: string[] = [
+  "car-lease-disposition-fee-waiver-guide",
   "can-you-extend-a-car-lease-guide",
   "car-leasing-terms-glossary",
   "what-happens-at-the-end-of-a-car-lease",
