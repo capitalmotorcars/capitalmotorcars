@@ -1,4 +1,7 @@
 export const blogSlugs: string[] = [
+  "car-lease-equity-vs-trade-in-guide-nj",
+  "zero-down-sign-and-drive-car-lease-explained",
+  "best-3-row-suv-lease-options-families-nj",
   "car-lease-disposition-fee-waiver-guide",
   "can-you-extend-a-car-lease-guide",
   "car-leasing-terms-glossary",
