@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParallax } from '@/hooks/useParallax';
 import heroBg from '@/assets/bg-dealer.jpg';
-import mobileHeroBg1 from '@/assets/cayenne-mobile.jpg';
 
 import { HeroSpotlight } from '@/components/hero/HeroSpotlight';
 
@@ -35,7 +34,7 @@ export function HeroBackgroundWrapper({ children }: HeroBackgroundWrapperProps) 
           style={{ transform: 'translateZ(0)', willChange: 'auto', position: 'absolute' }}
         >
           <img
-            src={mobileHeroBg1}
+            src={heroBg}
             alt="Capital Motor Cars Luxury Showroom and Vehicle Delivery"
             width={1920}
             height={1080}
