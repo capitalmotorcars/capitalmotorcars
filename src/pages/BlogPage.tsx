@@ -103,13 +103,7 @@ export default function BlogPage() {
       nextParams.set('page', String(targetPage));
     }
     setSearchParams(nextParams);
-
-    const gridEl = document.getElementById('blog-grid');
-    if (gridEl) {
-      gridEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleCategorySelect = (cat: BlogCategory) => {
@@ -248,7 +242,7 @@ export default function BlogPage() {
               )}
 
               {/* Grid Header Info */}
-              <div id="blog-grid" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+              <div id="blog-grid" className="scroll-mt-24 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                 <div className="text-sm text-muted-foreground font-medium">
                   Showing <strong className="text-foreground">{totalCount > 0 ? startIndex + 1 : 0}</strong> to <strong className="text-foreground">{Math.min(startIndex + POSTS_PER_PAGE, totalCount)}</strong> of{' '}
                   <strong className="text-foreground">{totalCount}</strong> articles
