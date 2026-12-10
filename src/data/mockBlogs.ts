@@ -2,6 +2,26 @@ import { BlogPost } from '../types/blog';
 
 export const mockBlogs: BlogPost[] = [
   {
+  "id": "8e9841a7-b1af-4060-90e9-4537b913f701",
+  "slug": "how-to-lease-a-car-through-your-business",
+  "title": "How to Lease a Car Through Your LLC or S-Corp (2026 Section 179 & EIN Guide)",
+  "seo_title": "How to Lease a Car Through Your Business in NJ & NY (2026 Guide)",
+  "seo_description": "Learn how to lease a car, SUV, or commercial truck through your LLC or S-Corp in NJ & NY. Compare EIN corporate approvals, tax write-offs, and $0 down fleet terms.",
+  "seo_keywords": "how to lease a car through your business, llc car lease nj, corporate ein auto lease, business car lease tax deduction 2026",
+  "excerpt": "Leasing a vehicle under your LLC, S-Corp, or business EIN preserves personal credit and unlocks clean operating expense deductions. Learn the exact 2026 requirements in NJ & NY.",
+  "category": "Commercial & Fleet",
+  "author": "Christopher Amico",
+  "cover_image_url": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=2070&auto=format&fit=crop",
+  "featured_image": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=2070&auto=format&fit=crop",
+  "is_active": true,
+  "is_featured": false,
+  "display_order": 29,
+  "published_at": "2026-12-10T09:00:00.000Z",
+  "created_at": "2026-12-10T09:00:00.000Z",
+  "updated_at": "2026-12-10T09:00:00.000Z",
+  "content": "For New Jersey and New York business owners, medical professionals, contractors, and corporate executives, leasing a vehicle through an LLC, S-Corp, or C-Corp is one of the cleanest ways to upgrade your daily driver while protecting personal credit utilization and capturing legitimate business tax deductions.\n\nAt Capital Motor Cars, headquartered at 251 Morris Ave in Springfield Township, NJ, our commercial fleet desk structures corporate EIN leases across 37 luxury and mainstream brands with direct delivery to your office or home.\n\n***\n\n## Key Takeaways: 2026 Business & LLC Car Leasing\n\n* **Corporate EIN Approvals:** Established businesses (typically 2+ years in operation with verifiable corporate revenue) can qualify under the company's EIN, often keeping the lease off personal credit reports.\n* **Proportional Lease Write-Offs:** Business-use percentages of your monthly lease payments, commercial insurance, and maintenance are generally deductible operating expenses (consult your CPA for exact filing treatment).\n* **Commercial Insurance Requirement:** Vehicles titled to an LLC or corporation require a commercial auto policy listing the captive lender as loss payee and additional insured.\n* **Fleet Volume Pricing:** Capital Motor Cars secures fleet-level discounts and true captive buy-rates on executive SUVs, sedans, and commercial pickup trucks.\n\n***\n\n## Business Lease Structure Comparison (EIN vs. Personal Guarantor)\n\n| Structure Type | Credit & Underwriting | Personal Credit Impact | Best Fit For |\n| :- | :- | :- | :- |\n| **Pure Corporate EIN Lease** | Business EIN, 3 mo corporate bank statements, Articles of Org | Typically not reported on personal credit | Established LLCs & S-Corps (2+ yrs) |\n| **Business Lease w/ Personal Guarantee** | Business docs + owner FICO Auto Score | Backed by owner; commercial title | Newer LLCs or single-member firms |\n| **Multi-Vehicle Commercial Fleet** | Master fleet line across 2+ vehicles | Consolidated corporate billing | Contractors, sales teams & medical groups |\n\n***\n\n## Required Documents for an NJ / NY Business Lease\n\nHave these documents ready for same-day commercial review:\n1. **IRS EIN Confirmation Letter (CP 575)** and **Certificate of Formation / Articles of Organization**.\n2. **Last 3 Months of Business Bank Statements** showing healthy operating cash flow.\n3. **Commercial Auto Insurance Binder** meeting captive 100/300/50 or commercial liability limits.\n\nCall **(201) 509-5555** or visit [/business-leasing](/business-leasing) to schedule a call with our corporate fleet desk and lock in year-end December 2026 incentives.\n\n***\n\n## Frequently Asked Questions\n\n### Can a brand-new LLC lease a car without a personal guarantor?\nMost captive lenders require at least 2 years of business history and corporate financials for a non-guaranteed EIN lease. Newer LLCs can easily qualify with the owner acting as a personal guarantor.\n\n### Is it better for my business to lease or buy a heavy SUV or truck?\nLeasing preserves working capital with $0 down and predictable monthly deductions, while buying a 6,000+ lb GVWR vehicle can accelerate depreciation under Section 179. Our desk helps you compare both numbers for your CPA.\n\n### Can Capital Motor Cars deliver multiple fleet vehicles across NJ, NY, PA, and CT?\nYes. We coordinate multi-vehicle commercial deliveries and lease-return equity appraisals across the entire Tri-State region."
+},
+  {
     "id": "c1a51fd2-5e21-4de2-8a22-e154cda9da9d",
     "slug": "how-to-negotiate-car-lease-buyout-price",
     "title": "Can You Negotiate a Car Lease Buyout Price? (Captive Rules & Equity Tips)",

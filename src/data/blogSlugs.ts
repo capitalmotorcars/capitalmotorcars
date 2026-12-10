@@ -1,4 +1,5 @@
 export const blogSlugs: string[] = [
+  "how-to-lease-a-car-through-your-business",
   "how-to-negotiate-car-lease-buyout-price",
   "car-lease-equity-vs-trade-in-guide-nj",
   "zero-down-sign-and-drive-car-lease-explained",
