@@ -2,6 +2,26 @@ import { BlogPost } from '../types/blog';
 
 export const mockBlogs: BlogPost[] = [
   {
+  "id": "891ab2f6-61d0-4ab8-b909-67ba0a8026e7",
+  "slug": "lexus-vs-acura-vs-genesis-lease-value",
+  "title": "Lexus vs Acura vs Genesis Lease Value (Best Luxury SUV Residuals in 2026)",
+  "seo_title": "Lexus vs Acura vs Genesis Lease Value (2026 NJ & NY Residuals)",
+  "seo_description": "Comparing Lexus, Acura, and Genesis SUV leases in NJ & NY? Compare 2026 residual values, MSD rate drops, loyalty cash, and $0 down specials across RX, MDX, and GV70.",
+  "seo_keywords": "lexus vs acura lease deals nj, genesis gv70 lease value, best luxury suv lease residuals 2026, lexus rx vs acura mdx lease",
+  "excerpt": "Want luxury SUV comfort without German maintenance or steep depreciation? Compare 2026 captive lease residuals, MSD savings, and incentives across Lexus, Acura, and Genesis.",
+  "category": "Luxury Leasing",
+  "author": "Christopher Amico",
+  "cover_image_url": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=2070&auto=format&fit=crop",
+  "featured_image": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=2070&auto=format&fit=crop",
+  "is_active": true,
+  "is_featured": false,
+  "display_order": 31,
+  "published_at": "2026-12-14T09:00:00.000Z",
+  "created_at": "2026-12-14T09:00:00.000Z",
+  "updated_at": "2026-12-14T09:00:00.000Z",
+  "content": "For New Jersey and New York drivers shopping for a luxury SUV or executive sedan with strong resale protection, **Lexus, Acura, and Genesis** consistently deliver some of the sharpest lease value in the Tri-State market. Unlike high-depreciation rivals, these three brands pair upscale interiors with exceptional 36-month residual values and generous year-end captive support.\n\nAt Capital Motor Cars, headquartered at 251 Morris Ave in Springfield Township, NJ, our concierge desk compares live Lexus Financial, Acura Financial, and Genesis Finance bulletins side-by-side so you capture the strongest wholesale structure.\n\n***\n\n## Key Takeaways: Lexus vs. Acura vs. Genesis in 2026\n\n* **Lexus Financial Services (Residual & MSD Champion):** The Lexus NX 350, RX 350, and 3-row TX 500h hold top-tier ALG residuals and allow up to **9 refundable Multiple Security Deposits (MSDs)** to cut money factors dramatically.\n* **Acura Financial Services (3-Row & SH-AWD Value):** The Acura RDX and 3-row MDX deliver standard Super Handling AWD performance and strong loyalty/conquest rebates for current Honda and Acura households.\n* **Genesis Finance (Luxury Spec & EV Credits):** The GV70, GV80, and Electrified GV70 include extensive standard tech, complimentary scheduled maintenance, and aggressive commercial EV lease credits.\n* **True $0 Down Delivery:** Every model across all three brands can be structured with $0 capitalized cost reduction and 24 to 48-hour Tri-State doorstep delivery.\n\n***\n\n## 2026 Lexus vs. Acura vs. Genesis Lease Comparison\n\n| Lease Factor | Lexus Financial Services | Acura Financial Services | Genesis Finance |\n| :- | :- | :- | :- |\n| **Top NJ/NY Lease Models** | NX 350, RX 350, TX 500h, ES 350 | RDX, MDX, Integra, TLX | GV70, GV80, Electrified GV70 |\n| **36-Mo Residual Strength** | Industry-leading (especially Hybrid) | Strong across RDX & MDX | Competitive + high standard equipment |\n| **MSDs Allowed?** | Yes (Up to 9 MSDs) | Standard rates / loyalty cash | Focus on lease cash & EV credits |\n| **Included Maintenance** | 2yr / 25k Complimentary | 2yr / 24k Acura Maintenance | 3yr / 36k Complimentary + Valet |\n\n***\n\n## Which Luxury Brand Gives You More for Your Money?\n\nIf you plan to use **Multiple Security Deposits** or want a hybrid luxury SUV with top equity potential at lease end, **Lexus** is hard to beat. If you want athletic SH-AWD handling in a 3-row family SUV with Honda loyalty perks, **Acura MDX** stands out. If you want flagship interior craftsmanship and 3 years of complimentary maintenance, **Genesis GV70 or GV80** delivers tremendous value.\n\nCall **(201) 509-5555** or visit [/contact](/contact) to schedule a call and compare itemized December 2026 quotes across all three brands.\n\n***\n\n## Frequently Asked Questions\n\n### Can I use Multiple Security Deposits (MSDs) on a Lexus lease?\nYes. Lexus Financial Services allows up to 9 refundable security deposits, reducing your money factor by roughly 0.00008 per deposit while returning 100% of your deposit cash at lease maturity.\n\n### Does Acura offer loyalty rebates for current Honda owners?\nYes. Acura Financial frequently extends conquest and loyalty bonus cash to current Honda and Acura lessees or owners in the same household.\n\n### Is Genesis reliable to lease for 36 months?\nYes. Every Genesis lease is fully covered by a 5-year/60,000-mile bumper-to-bumper warranty plus 3 years/36,000 miles of complimentary scheduled maintenance."
+},
+  {
   "id": "27c1d1a1-48ff-423b-bf7f-9118cf4e0dbd",
   "slug": "bmw-vs-mercedes-vs-audi-lease-comparison-nj",
   "title": "BMW vs Mercedes-Benz vs Audi Leasing in NJ (Which Holds Best Residuals?)",

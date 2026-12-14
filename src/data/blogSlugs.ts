@@ -1,4 +1,5 @@
 export const blogSlugs: string[] = [
+  "lexus-vs-acura-vs-genesis-lease-value",
   "bmw-vs-mercedes-vs-audi-lease-comparison-nj",
   "how-to-lease-a-car-through-your-business",
   "how-to-negotiate-car-lease-buyout-price",
