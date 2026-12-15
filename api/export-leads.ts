@@ -34,7 +34,7 @@ export default async function handler(req: Req, res: Res) {
   const apiKey = headerKey || queryKey;
   const expectedKey = process.env.CMC_API_KEY;
 
-  if (expectedKey && apiKey !== expectedKey) {
+  if (!expectedKey || apiKey !== expectedKey) {
     return res.status(401).json({ success: false, error: 'Unauthorized' });
   }
 
