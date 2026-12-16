@@ -14,7 +14,7 @@ export function MobileStickyCTA() {
         </a>
         <Link
           to="/contact"
-          className="flex-[1.5] flex items-center justify-center gap-2 bg-accent text-accent-foreground hover:bg-accent/90 transition-colors font-bold rounded-xl py-3.5 text-sm shadow-md"
+          className="flex-[1.5] flex items-center justify-center gap-2 bg-accent text-accent-foreground hover:bg-accent-hover transition-colors font-bold rounded-xl py-3.5 text-sm shadow-md"
         >
           <FileText className="w-4 h-4" />
           Get a Quote

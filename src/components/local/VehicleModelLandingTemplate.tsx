@@ -130,7 +130,7 @@ export function VehicleModelLandingTemplate({ data }: { data: VehicleModelData }
       />
 
       {/* ── Hero ── */}
-      <section className="relative min-h-[65vh] flex items-center py-20 overflow-hidden">
+      <section className="on-dark relative min-h-[65vh] flex items-center py-20 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-black/90 via-black/70 to-black/50 z-10" />
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${heroImage})` }} />
         <div className="container mx-auto px-4 lg:px-8 relative z-20">
@@ -159,7 +159,7 @@ export function VehicleModelLandingTemplate({ data }: { data: VehicleModelData }
             <p className="text-white/70 text-xl mb-2">
               From <span className="text-white font-black">${leaseStart}/mo</span> to <span className="text-white font-black">${leaseEnd}/mo</span> depending on trim and term.
             </p>
-            <p className="text-white/50 text-sm mb-8">MSRP from {fmtK(msrpStart)} &bull; All trims available &bull; NJ delivery</p>
+            <p className="text-white/75 text-sm mb-8">MSRP from {fmtK(msrpStart)} &bull; All trims available &bull; NJ delivery</p>
             <div className="flex flex-wrap gap-4">
               <Link to="/contact" className="inline-flex items-center gap-2 bg-accent text-white font-black uppercase tracking-wider px-8 py-4 rounded-full hover:bg-accent/80 transition-colors">
                 Get {fullName} Quote <ArrowRight className="w-5 h-5" />
@@ -221,7 +221,7 @@ export function VehicleModelLandingTemplate({ data }: { data: VehicleModelData }
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">NJ sales tax</span>
-                    <span className={`font-black ${isEV ? 'text-green-500' : 'text-foreground'}`}>{isEV ? '0% (EV exemption)' : '6.625%'}</span>
+                    <span className={`font-black ${isEV ? 'text-green-700 dark:text-green-400' : 'text-foreground'}`}>{isEV ? '0% (EV exemption)' : '6.625%'}</span>
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground mt-4 pt-4 border-t border-border/40">Estimates only. Exact payment depends on trim, credit tier, and current manufacturer support.</p>
@@ -470,7 +470,7 @@ export function VehicleModelLandingTemplate({ data }: { data: VehicleModelData }
               ].map((item, i) => (
                 <motion.div key={i} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
                   className="p-7 rounded-[2rem] border-2 border-border/60 bg-muted/5 hover:border-accent/40 transition-all">
-                  <div className="w-12 h-12 rounded-xl bg-green-500/10 text-green-500 flex items-center justify-center mb-5">
+                  <div className="w-12 h-12 rounded-xl bg-green-500/10 text-green-700 dark:text-green-400 flex items-center justify-center mb-5">
                     <item.icon className="w-6 h-6" />
                   </div>
                   <h3 className="font-black text-xl text-black dark:text-white mb-3">{item.title}</h3>

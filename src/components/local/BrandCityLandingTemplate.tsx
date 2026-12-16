@@ -92,15 +92,14 @@ export function BrandCityLandingTemplate({ brand, city, slug, heroImage, seoKeyw
       <JsonLd data={schemas} />
 
       {/* Hero Section (Premium Full-Bleed) */}
-      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+      <section className="on-dark relative min-h-[85vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
             src={heroImage} 
             alt={`${brand} driving in ${city}`} 
             className="w-full h-full object-cover"
            loading="lazy" decoding="async" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/30" />
-          <div className="absolute inset-0 bg-black/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/75 to-black/60" />
         </div>
 
         <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 text-center mt-20">
@@ -117,7 +116,7 @@ export function BrandCityLandingTemplate({ brand, city, slug, heroImage, seoKeyw
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
             <MagneticButton strength={0.4}>
-              <Button size="lg" className="h-14 px-8 bg-accent text-accent-foreground hover:bg-accent/90 glow-blue text-base font-bold w-full sm:w-auto" asChild>
+              <Button size="lg" className="h-14 px-8 bg-accent text-accent-foreground hover:bg-accent-hover glow-blue text-base font-bold w-full sm:w-auto" asChild>
                 <a href="#quote">Get a {brand} Quote</a>
               </Button>
             </MagneticButton>

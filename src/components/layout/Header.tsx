@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -32,6 +32,7 @@ const mobileNavLinks = [
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -46,6 +47,17 @@ export function Header() {
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const closeOnEscape = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setIsMobileMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [isMobileMenuOpen]);
 
   const isActive = (href: string) => {
     if (href === '/') return location.pathname === '/';
@@ -83,6 +95,7 @@ export function Header() {
                 <Link
                   key={link.href}
                   to={link.href}
+                  aria-current={active ? 'page' : undefined}
                   className={cn(
                     'group relative px-4 py-2.5 text-sm font-medium rounded-md transition-colors duration-200',
                     'text-primary hover:text-accent dark:text-white/90 dark:hover:text-white',
@@ -112,7 +125,7 @@ export function Header() {
                 Start Quiz
               </Link>
             </Button>
-            <Button asChild size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground font-medium shadow-sm">
+            <Button asChild size="sm" className="bg-accent hover:bg-accent-hover text-accent-foreground font-medium shadow-sm">
               <Link to="/contact">Schedule a Call</Link>
             </Button>
           </div>
@@ -121,7 +134,9 @@ export function Header() {
           <div className="lg:hidden flex items-center gap-2">
             <ThemeToggle />
             <button
+              ref={menuButtonRef}
               type="button"
+              aria-controls="mobile-menu"
               className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-primary dark:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
@@ -134,9 +149,10 @@ export function Header() {
 
         {/* Mobile Menu */}
         <div
+          id="mobile-menu"
           className={cn(
             'lg:hidden overflow-hidden transition-all duration-300 ease-out',
-            isMobileMenuOpen ? 'max-h-[calc(100vh-5rem)] overflow-y-auto opacity-100' : 'max-h-0 opacity-0'
+            isMobileMenuOpen ? 'max-h-[calc(100vh-5rem)] overflow-y-auto opacity-100' : 'invisible max-h-0 opacity-0'
           )}
         >
           <div className="mt-4 pt-4 pb-2 border-t border-border dark:border-white/10 bg-background dark:bg-black">
@@ -147,6 +163,7 @@ export function Header() {
                   <Link
                     key={link.href}
                     to={link.href}
+                  aria-current={active ? 'page' : undefined}
                     onClick={() => setIsMobileMenuOpen(false)}
                     className={cn(
                       'flex items-center min-h-[48px] px-4 py-3 text-sm font-medium rounded-lg transition-colors border-l-2 border-transparent -ml-0.5 pl-[18px]',
@@ -167,7 +184,7 @@ export function Header() {
                   Start Quiz
                 </Link>
               </Button>
-              <Button asChild className="w-full min-h-[48px] bg-accent hover:bg-accent/90 text-accent-foreground font-medium">
+              <Button asChild className="w-full min-h-[48px] bg-accent hover:bg-accent-hover text-accent-foreground font-medium">
                 <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)}>Schedule a Call</Link>
               </Button>
             </div>

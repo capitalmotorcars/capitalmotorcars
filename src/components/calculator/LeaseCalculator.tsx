@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { createContext, useContext, useId, useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Calculator, DollarSign, Zap, Info, Car } from 'lucide-react';
 import { Input } from '@/components/ui/input';
@@ -24,6 +24,19 @@ const MILEAGE_OPTIONS = [
   { value: 12000, label: '12k' },
   { value: 15000, label: '15k' },
 ];
+
+/** Ties each field's visible label and hint to the control inside it. */
+const FieldContext = createContext<{ id: string; labelId: string; hintId?: string } | null>(null);
+
+function FieldInput(props: React.ComponentProps<typeof Input>) {
+  const field = useContext(FieldContext);
+  return <Input id={field?.id} aria-describedby={field?.hintId} {...props} />;
+}
+
+function FieldSlider(props: React.ComponentProps<typeof Slider>) {
+  const field = useContext(FieldContext);
+  return <Slider aria-labelledby={field?.labelId} {...props} />;
+}
 
 function fmtDollar(n: number) {
   return '$' + Math.round(n).toLocaleString('en-US');
@@ -167,11 +180,13 @@ export function LeaseCalculator() {
             <InputSection title="Lease Terms">
               <div className="space-y-4">
                 <div>
-                  <Label className="text-xs text-muted-foreground mb-2.5 block">Term (months)</Label>
-                  <div className="flex flex-wrap gap-2">
+                  <p id="lease-term-label" className="text-xs font-medium text-muted-foreground mb-2.5">Term (months)</p>
+                  <div role="group" aria-labelledby="lease-term-label" className="flex flex-wrap gap-2">
                     {TERM_OPTIONS.map(t => (
                       <button
                         key={t}
+                        type="button"
+                        aria-pressed={months === t}
                         onClick={() => setMonths(t)}
                         className={cn(
                           'px-3.5 py-1.5 rounded-lg text-sm font-semibold border transition-all',
@@ -186,11 +201,13 @@ export function LeaseCalculator() {
                   </div>
                 </div>
                 <div>
-                  <Label className="text-xs text-muted-foreground mb-2.5 block">Annual Mileage</Label>
-                  <div className="flex flex-wrap gap-2">
+                  <p id="annual-mileage-label" className="text-xs font-medium text-muted-foreground mb-2.5">Annual Mileage</p>
+                  <div role="group" aria-labelledby="annual-mileage-label" className="flex flex-wrap gap-2">
                     {MILEAGE_OPTIONS.map(m => (
                       <button
                         key={m.value}
+                        type="button"
+                        aria-pressed={annualMiles === m.value}
                         onClick={() => setAnnualMiles(m.value)}
                         className={cn(
                           'px-3.5 py-1.5 rounded-lg text-sm font-semibold border transition-all',
@@ -215,7 +232,7 @@ export function LeaseCalculator() {
                   hint={`APR equivalent: ${fmtDecimal(calc.aprEquivalent, 2)}%`}
                   tooltip="The interest rate expressed as a small decimal. Multiply by 2,400 to get the equivalent APR. A lower number is better."
                 >
-                  <Input
+                  <FieldInput
                     type="number"
                     step="0.00001"
                     value={mfInput}
@@ -232,7 +249,7 @@ export function LeaseCalculator() {
                   tooltip="The percentage of MSRP the car is worth at lease end. Higher = lower monthly payment. Set by the bank, not negotiable."
                 >
                   <div className="pt-2.5">
-                    <Slider
+                    <FieldSlider
                       value={[residualPercent]}
                       min={30}
                       max={75}
@@ -290,7 +307,7 @@ export function LeaseCalculator() {
                   tooltip="NJ charges 6.625% on monthly lease payments. Fully electric vehicles are exempt from NJ sales tax, saving you hundreds over the lease term."
                 >
                   <div className="relative">
-                    <Input
+                    <FieldInput
                       type="number"
                       step="0.001"
                       value={isEV ? 0 : taxRate}
@@ -302,7 +319,7 @@ export function LeaseCalculator() {
                   </div>
                   <label className="flex items-center gap-2 mt-2 cursor-pointer select-none">
                     <Switch checked={isEV} onCheckedChange={setIsEV} />
-                    <span className={cn('text-xs flex items-center gap-1', isEV ? 'text-green-500 font-semibold' : 'text-muted-foreground')}>
+                    <span className={cn('text-xs flex items-center gap-1', isEV ? 'text-green-700 dark:text-green-400 font-semibold' : 'text-muted-foreground')}>
                       <Zap className="w-3 h-3" />
                       Electric vehicle (NJ 0% tax)
                     </span>
@@ -318,7 +335,7 @@ export function LeaseCalculator() {
             {/* Main number */}
             <div className="text-center pb-5 border-b border-accent/10">
               <p className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground mb-1">Monthly Payment</p>
-              <p className="text-5xl font-black text-accent tracking-tight">{fmtDollar(calc.totalMonthly)}</p>
+              <p className="text-5xl font-black text-accent tracking-tight" aria-live="polite" aria-atomic="true">{fmtDollar(calc.totalMonthly)}</p>
               <p className="text-xs text-muted-foreground mt-1.5">{months} months &bull; {(annualMiles / 1000).toFixed(1)}k mi/yr</p>
             </div>
 
@@ -364,7 +381,7 @@ export function LeaseCalculator() {
             <div className="pt-4">
               <Button
                 onClick={() => setIsModalOpen(true)}
-                className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-black uppercase tracking-widest h-14 rounded-xl shadow-[0_10px_40px_-10px_rgba(59,130,246,0.5)]"
+                className="w-full bg-accent hover:bg-accent-hover text-accent-foreground font-black uppercase tracking-widest h-14 rounded-xl shadow-[0_10px_40px_-10px_rgba(59,130,246,0.5)]"
               >
                 <Mail className="w-5 h-5 mr-2" />
                 Send Me This Quote
@@ -392,7 +409,7 @@ export function LeaseCalculator() {
                     }}
                     hideServiceField={true}
                     showVehicleField={false}
-                    autoCloseAfterMs={3000}
+                    autoCloseAfterMs={20000}
                     onAutoClose={() => setIsModalOpen(false)}
                   />
                 </div>
@@ -449,21 +466,26 @@ function FieldGroup({
   tooltip?: string;
   children: React.ReactNode;
 }) {
+  const id = useId();
+  const labelId = `${id}-label`;
+  const hintId = hint ? `${id}-hint` : undefined;
   return (
+    <FieldContext.Provider value={{ id, labelId, hintId }}>
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <Label className="flex items-center gap-1.5 text-sm font-medium">
-          {label}
+        <div className="flex items-center gap-1.5">
+          <Label id={labelId} htmlFor={id} className="text-sm font-medium">{label}</Label>
           {tooltip && <HintIcon text={tooltip} />}
-        </Label>
+        </div>
         {hint && (
-          <span className={cn('text-xs font-semibold', hintGreen ? 'text-green-500' : hintRed ? 'text-red-500' : 'text-muted-foreground')}>
+          <span id={hintId} className={cn('text-xs font-semibold', hintGreen ? 'text-green-700 dark:text-green-400' : hintRed ? 'text-red-700 dark:text-red-400' : 'text-muted-foreground')}>
             {hint}
           </span>
         )}
       </div>
       {children}
     </div>
+    </FieldContext.Provider>
   );
 }
 
@@ -471,7 +493,7 @@ function MoneyInput({ value, onChange }: { value: number; onChange: (v: number) 
   return (
     <div className="relative">
       <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-      <Input
+      <FieldInput
         type="number"
         value={value}
         onChange={e => onChange(Number(e.target.value))}
@@ -500,7 +522,7 @@ function ResultRow({
         {label}
         {tooltip && <HintIcon text={tooltip} small />}
       </span>
-      <span className={cn('font-mono', bold ? 'text-base text-foreground' : green ? 'text-green-500' : 'text-foreground')}>
+      <span className={cn('font-mono', bold ? 'text-base text-foreground' : green ? 'text-green-700 dark:text-green-400' : 'text-foreground')}>
         {value}
       </span>
     </div>
@@ -515,7 +537,13 @@ function HintIcon({ text, small }: { text: string; small?: boolean }) {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Info className={cn('text-muted-foreground/50 cursor-help hover:text-muted-foreground transition-colors', small ? 'w-3 h-3' : 'w-3.5 h-3.5')} />
+        <button
+          type="button"
+          aria-label="More information"
+          className="-my-1 inline-flex h-6 w-6 items-center justify-center rounded-full cursor-help text-muted-foreground hover:text-foreground transition-colors"
+        >
+          <Info className={small ? 'w-3 h-3' : 'w-3.5 h-3.5'} aria-hidden />
+        </button>
       </TooltipTrigger>
       <TooltipContent className="max-w-[220px] text-xs leading-relaxed">{text}</TooltipContent>
     </Tooltip>

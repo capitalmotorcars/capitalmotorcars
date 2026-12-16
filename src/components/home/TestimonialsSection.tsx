@@ -3,7 +3,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { motion } from 'motion/react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
-import { Marquee } from '@/components/ui/Marquee';
+import { Marquee, useIsMarqueeCopy } from '@/components/ui/Marquee';
 import { Star, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -65,20 +65,20 @@ function TestimonialCard({
   quote,
   author,
   stars,
-  open,
-  onOpenChange,
 }: {
   quote: string;
   author: string;
   stars: number;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
 }) {
+  // Kept per card: the marquee repeats each card, and shared state would open every copy at once.
+  const [open, setOpen] = React.useState(false);
+  const isCopy = useIsMarqueeCopy();
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+    <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>
         <button
           type="button"
+          tabIndex={isCopy ? -1 : undefined}
           className={cn(
             'relative flex w-[340px] shrink-0 cursor-pointer flex-col rounded-xl border p-5 md:p-6 text-left',
             'bg-white/90 border-border/80 shadow-black/5',
@@ -86,15 +86,15 @@ function TestimonialCard({
             'backdrop-blur-sm transition-all duration-300 hover:shadow-md hover:border-accent/30',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2'
           )}
-          aria-label={`Read full review by ${author}`}
         >
-          <div className="flex gap-0.5 mb-3 text-amber-500" aria-label={`${stars} out of 5 stars`}>
+          <div className="flex gap-0.5 mb-3 text-amber-500" role="img" aria-label={`${stars} out of 5 stars`}>
             {Array.from({ length: stars }).map((_, i) => (
               <Star key={i} className="h-4 w-4 fill-current" aria-hidden />
             ))}
           </div>
           <p className="text-sm text-muted-foreground leading-relaxed line-clamp-4 flex-1">{quote}</p>
           <p className="mt-4 text-xs font-semibold text-foreground">{author}</p>
+          <span className="sr-only">Read full review</span>
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>
@@ -106,23 +106,23 @@ function TestimonialCard({
             transition={dialogFadeTransition}
           />
         </Dialog.Overlay>
-        <Dialog.Content asChild>
+        <Dialog.Content asChild aria-describedby={undefined}>
           <motion.div
             className="fixed inset-0 z-50 flex items-center justify-center p-4"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={dialogFadeTransition}
-            onClick={(e) => e.target === e.currentTarget && onOpenChange(false)}
+            onClick={(e) => e.target === e.currentTarget && setOpen(false)}
           >
             <div className={cn(dialogPanelClass, 'w-full max-w-lg p-6 md:p-8 max-h-[85vh] overflow-y-auto')}>
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0 flex-1">
-                  <div className="flex gap-0.5 mb-3 text-amber-500" aria-label={`${stars} out of 5 stars`}>
+                  <div className="flex gap-0.5 mb-3 text-amber-500" role="img" aria-label={`${stars} out of 5 stars`}>
                     {Array.from({ length: stars }).map((_, i) => (
                       <Star key={i} className="h-4 w-4 fill-current" aria-hidden />
                     ))}
                   </div>
-                  <p className="text-xl font-semibold text-foreground">{author}</p>
+                  <Dialog.Title className="text-xl font-semibold text-foreground">{author}</Dialog.Title>
                 </div>
                 <Dialog.Close asChild>
                   <button type="button" className="shrink-0 rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground" aria-label="Close">
@@ -158,7 +158,6 @@ function TestimonialCard({
 
 export function TestimonialsSection() {
   const { ref, isRevealed } = useScrollReveal();
-  const [openIndex, setOpenIndex] = React.useState<number | null>(null);
 
   return (
     <section id="what-our-clients-say" className="py-16 lg:py-20 scroll-mt-24">
@@ -171,15 +170,13 @@ export function TestimonialsSection() {
         </div>
 
         <div className="relative flex w-full max-w-[100rem] items-center justify-center overflow-hidden mx-auto px-4 lg:px-8">
-          <Marquee pauseOnHover className="[--duration:60s] [--gap:1.5rem]">
+          <Marquee label="client reviews" pauseOnHover className="[--duration:60s] [--gap:1.5rem]">
             {testimonials.map((t, i) => (
               <TestimonialCard
                 key={i}
                 quote={t.quote}
                 author={t.author}
                 stars={t.stars}
-                open={openIndex === i}
-                onOpenChange={(open) => setOpenIndex(open ? i : null)}
               />
             ))}
           </Marquee>

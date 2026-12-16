@@ -1,3 +1,4 @@
+import { PauseButton } from '@/components/ui/PauseButton';
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
@@ -48,7 +49,7 @@ function DealCard({ deal, onClaim }: { deal: any; onClaim: (deal: any) => void }
 
                 {/* Floating Badge */}
                 <div className="absolute top-4 right-4 z-20">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white text-[10px] font-bold uppercase tracking-widest shadow-xl">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-white text-[10px] font-bold uppercase tracking-widest shadow-xl">
                         <Star className="w-3 h-3 fill-accent text-accent" />
                         Special Offer
                     </span>
@@ -87,16 +88,16 @@ function DealCard({ deal, onClaim }: { deal: any; onClaim: (deal: any) => void }
 
                     <div className="grid grid-cols-2 gap-y-2 gap-x-4 pt-3 border-t border-border/50">
                         <div className="flex items-center gap-2">
-                            <CreditCard className="w-4 h-4 text-accent/70" />
+                            <CreditCard className="w-4 h-4 text-accent" />
                             <div className="flex flex-col">
-                                <span className="text-[10px] uppercase font-bold text-muted-foreground/70">Down</span>
+                                <span className="text-[10px] uppercase font-bold text-muted-foreground">Down</span>
                                 <span className="text-sm font-bold text-foreground">${deal.down_payment}</span>
                             </div>
                         </div>
                         <div className="flex items-center gap-2">
-                            <Calendar className="w-4 h-4 text-accent/70" />
+                            <Calendar className="w-4 h-4 text-accent" />
                             <div className="flex flex-col">
-                                <span className="text-[10px] uppercase font-bold text-muted-foreground/70">Term</span>
+                                <span className="text-[10px] uppercase font-bold text-muted-foreground">Term</span>
                                 <span className="text-sm font-bold text-foreground">{deal.lease_term} Mos</span>
                             </div>
                         </div>
@@ -114,7 +115,7 @@ function DealCard({ deal, onClaim }: { deal: any; onClaim: (deal: any) => void }
 
                 {/* CTA Button */}
                 <Button
-                    className="w-full h-12 rounded-xl bg-accent hover:bg-accent/90 text-accent-foreground font-black tracking-wide uppercase text-xs shadow-lg shadow-accent/20 hover:shadow-accent/40 transition-all hover:-translate-y-0.5"
+                    className="w-full h-12 rounded-xl bg-accent hover:bg-accent-hover text-accent-foreground font-black tracking-wide uppercase text-xs shadow-lg shadow-accent/20 hover:shadow-accent/40 transition-all hover:-translate-y-0.5"
                     onClick={() => onClaim(deal)}
                 >
                     Claim Offer <ArrowRight className="ml-2 w-4 h-4" />
@@ -129,6 +130,9 @@ export function LeaseDealsSection() {
     const [api, setApi] = useState<CarouselApi>();
     const [current, setCurrent] = useState(0);
     const [count, setCount] = useState(0);
+    const [paused, setPaused] = useState(() =>
+        typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    );
     const [selectedDeal, setSelectedDeal] = useState<any>(null);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
 
@@ -145,15 +149,16 @@ export function LeaseDealsSection() {
 
         api.on("select", onSelect);
 
-        const intervalId = setInterval(() => {
-            api.scrollNext();
-        }, 5000);
-
         return () => {
-            clearInterval(intervalId);
             api.off("select", onSelect);
         };
     }, [api, onSelect]);
+
+    useEffect(() => {
+        if (!api || paused) return;
+        const intervalId = setInterval(() => api.scrollNext(), 5000);
+        return () => clearInterval(intervalId);
+    }, [api, paused]);
 
     const handleClaimClick = (deal: any) => {
         setSelectedDeal(deal);
@@ -188,7 +193,9 @@ export function LeaseDealsSection() {
                 </div>
 
                 {/* Deals Display */}
-                <div className="max-w-7xl mx-auto relative group/carousel">
+                <div className="max-w-7xl mx-auto relative group/carousel" onFocusCapture={(e) => {
+                    if (e.target.matches(':focus-visible')) setPaused(true);
+                }}>
                     <Carousel
                         setApi={setApi}
                         opts={{
@@ -215,17 +222,24 @@ export function LeaseDealsSection() {
                     </Carousel>
 
                     {/* Dots Indicator */}
-                    <div className="flex justify-center gap-2 mt-6">
+                    <div className="flex justify-center items-center gap-1 mt-6">
+                        <PauseButton paused={paused} onToggle={() => setPaused((p) => !p)} label="deals carousel" className="mr-2" />
                         {Array.from({ length: count }).map((_, i) => (
                             <button
                                 key={i}
                                 onClick={() => api?.scrollTo(i)}
-                                className={cn(
-                                    "h-2 transition-all rounded-full bg-border",
-                                    current === i ? "w-8 bg-accent" : "w-2 hover:bg-border/80"
-                                )}
+                                type="button"
+                                className="flex h-6 min-w-6 items-center justify-center rounded-full"
                                 aria-label={`Go to slide ${i + 1}`}
-                            />
+                                aria-current={current === i || undefined}
+                            >
+                                <span
+                                    className={cn(
+                                        "block h-2 transition-all rounded-full",
+                                        current === i ? "w-8 bg-accent" : "w-2 bg-input"
+                                    )}
+                                />
+                            </button>
                         ))}
                     </div>
 

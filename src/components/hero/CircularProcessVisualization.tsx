@@ -8,6 +8,7 @@ import {
   Car,
   type LucideIcon,
 } from 'lucide-react';
+import { PauseButton } from '@/components/ui/PauseButton';
 import { useProcessAnimation } from '@/hooks/useProcessAnimation';
 import { cn } from '@/lib/utils';
 
@@ -69,7 +70,7 @@ export function CircularProcessVisualization({
   hideMobileTitle = false,
 }: CircularProcessVisualizationProps) {
   const [hoveredStep, setHoveredStep] = useState<number | null>(null);
-  const { activeStep, setActiveStep, pauseAutoAdvance, prefersReducedMotion } =
+  const { activeStep, setActiveStep, pauseAutoAdvance, isStopped, toggleStopped, prefersReducedMotion } =
     useProcessAnimation({
       totalSteps: STEPS.length,
       intervalMs: 3500,
@@ -258,7 +259,6 @@ export function CircularProcessVisualization({
               onMouseEnter={() => !isMobile && handleStepEnter(i)}
               onMouseLeave={() => !isMobile && handleStepLeave(i)}
               aria-pressed={activeStep === i}
-              aria-label={`Step ${i + 1}: ${step.title}`}
             >
               <div className="flex flex-col items-center gap-1">
                 <div
@@ -362,19 +362,12 @@ export function CircularProcessVisualization({
       <div className="hidden md:flex flex-col items-center">
         {renderDiagram(600, false)}
         <div className="w-full max-w-sm md:max-w-lg mt-6">{renderPanel(false)}</div>
-        <div
-          className="flex items-center gap-2 mt-4"
-          role="tablist"
-          aria-label="Process steps"
-        >
+        <div className="flex items-center gap-2 mt-4">
+          <PauseButton paused={isStopped} onToggle={toggleStopped} label="process animation" className="mr-2" />
           {STEPS.map((_, i) => (
-            <button
+            <span
               key={i}
-              type="button"
-              role="tab"
-              aria-selected={activeStep === i}
-              aria-label={`Step ${i + 1}: ${STEPS[i].title}`}
-              onClick={() => handleStepClick(i)}
+              aria-hidden
               className={cn(
                 'rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background',
                 'transition-all duration-300 ease-out',
@@ -396,19 +389,12 @@ export function CircularProcessVisualization({
         )}
         {renderDiagram(mobileSize, true)}
         <div className="w-full max-w-xs mt-2 sm:mt-4">{renderPanel(true)}</div>
-        <div
-          className="flex items-center gap-1.5 mt-3"
-          role="tablist"
-          aria-label="Process steps"
-        >
+        <div className="flex items-center gap-1.5 mt-3">
+          <PauseButton paused={isStopped} onToggle={toggleStopped} label="process animation" className="mr-2" />
           {STEPS.map((_, i) => (
-            <button
+            <span
               key={i}
-              type="button"
-              role="tab"
-              aria-selected={activeStep === i}
-              aria-label={`Step ${i + 1}`}
-              onClick={() => handleStepClick(i)}
+              aria-hidden
               className={cn(
                 'rounded-full transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2',
                 activeStep === i ? 'w-4 h-1 bg-accent' : 'w-1 h-1 bg-muted-foreground/40 dark:bg-white/30'

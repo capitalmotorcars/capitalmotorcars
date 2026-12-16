@@ -47,9 +47,15 @@ export default function CreditApplicationPage() {
 
       <section className="pt-16 lg:pt-20">
         <div id="credit-application" className="relative h-full flex flex-col">
-          {/* Top half: Blurred background */}
-          <div className="absolute top-0 left-0 right-0 h-[30vh] md:h-[45vh] overflow-hidden">
-            <motion.img
+          <div className="absolute inset-0 bg-white dark:bg-[hsl(0,0%,4%)]" aria-hidden />
+
+          {/* Content */}
+          <div ref={ref} className={cn('relative z-10 flex-1 flex flex-col', 'scroll-reveal', isRevealed && 'revealed')}>
+            {/* Title Section */}
+            <div className="relative z-50 w-full min-h-[30vh] md:min-h-[45vh] pt-24 md:pt-32 pb-8 px-4 lg:px-8 flex flex-col items-center justify-center text-center">
+              {/* Photo band: sized by the text it sits behind, so white text never runs past it */}
+              <div className="absolute inset-0 -z-10 overflow-hidden bg-black" aria-hidden>
+                <motion.img
               initial={{ scale: 1.1, opacity: 0 }}
               animate={{ scale: 1.05, opacity: 1 }}
               transition={{ duration: 1.2, ease: "easeOut" }}
@@ -58,32 +64,10 @@ export default function CreditApplicationPage() {
               className="w-full h-full object-cover object-center blur-[1.5px]"
               aria-hidden
             />
-          </div>
-          {/* Dark overlay on top half for text readability */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            className="absolute top-0 left-0 right-0 h-[30vh] md:h-[45vh] bg-gradient-to-b from-black/40 via-black/20 to-transparent"
-            aria-hidden
-          />
-
-          {/* Gradient fade to bottom content */}
-          <div
-            className="absolute top-[17vh] md:top-[22.5vh] left-0 right-0 h-[17vh] md:h-[22.5vh] bg-gradient-to-b from-transparent via-white/20 to-white dark:to-[hsl(0,0%,4%)]"
-            aria-hidden
-          />
-
-          {/* Bottom half: White background */}
-          <div
-            className="absolute top-[30vh] md:top-[45vh] left-0 right-0 bottom-0 bg-white dark:bg-[hsl(0,0%,4%)]"
-            aria-hidden
-          />
-
-          {/* Content */}
-          <div ref={ref} className={cn('relative z-10 flex-1 flex flex-col', 'scroll-reveal', isRevealed && 'revealed')}>
-            {/* Title Section */}
-            <div className="relative z-50 mx-auto min-h-[30vh] md:min-h-[45vh] pt-24 md:pt-32 pb-8 px-4 lg:px-8 flex flex-col items-center justify-center text-center">
+                <div className="absolute inset-0 bg-black/60" />
+                {/* Soft fade, kept inside the bottom padding so it never sits behind text */}
+                <div className="absolute inset-x-0 bottom-0 h-7 bg-gradient-to-b from-transparent to-white dark:to-[hsl(0,0%,4%)]" />
+              </div>
               <motion.h1
                 {...fadeInUp}
                 transition={{ ...fadeInUp.transition, delay: 0.1 }}
@@ -128,11 +112,11 @@ export default function CreditApplicationPage() {
                         onClick={() => setApplicationType('personal')}
                         className="flex-1 glass-card-theme form-card-theme p-10 sm:p-12 rounded-3xl flex flex-col items-center justify-center gap-6 border-2 border-transparent hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group cursor-pointer"
                       >
-                        <div className="w-24 h-24 rounded-full bg-blue-50 dark:bg-blue-900/20 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white group-hover:scale-110 shadow-sm transition-all duration-300">
+                        <div className="w-24 h-24 rounded-full bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white group-hover:scale-110 shadow-sm transition-all duration-300">
                           <User className="w-12 h-12" />
                         </div>
                         <div className="text-center space-y-3">
-                          <h3 className="text-2xl sm:text-3xl font-bold text-foreground dark:text-white">Personal Use</h3>
+                          <h2 className="text-2xl sm:text-3xl font-bold text-foreground dark:text-white">Personal Use</h2>
                           <p className="text-sm sm:text-base text-muted-foreground dark:text-white/70 max-w-xs mx-auto">Apply for a personal auto lease.</p>
                         </div>
                       </button>
@@ -141,11 +125,11 @@ export default function CreditApplicationPage() {
                         onClick={() => setApplicationType('business')}
                         className="flex-1 glass-card-theme form-card-theme p-10 sm:p-12 rounded-3xl flex flex-col items-center justify-center gap-6 border-2 border-transparent hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group cursor-pointer"
                       >
-                        <div className="w-24 h-24 rounded-full bg-blue-50 dark:bg-blue-900/20 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white group-hover:scale-110 shadow-sm transition-all duration-300">
+                        <div className="w-24 h-24 rounded-full bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white group-hover:scale-110 shadow-sm transition-all duration-300">
                           <Building className="w-12 h-12" />
                         </div>
                         <div className="text-center space-y-3">
-                          <h3 className="text-2xl sm:text-3xl font-bold text-foreground dark:text-white">Business Use</h3>
+                          <h2 className="text-2xl sm:text-3xl font-bold text-foreground dark:text-white">Business Use</h2>
                           <p className="text-sm sm:text-base text-muted-foreground dark:text-white/70 max-w-xs mx-auto">Apply for commercial auto leasing.</p>
                         </div>
                       </button>

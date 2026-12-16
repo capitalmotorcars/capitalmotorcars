@@ -204,7 +204,7 @@ export function VehicleTypesCarousel({
         <div
           className=" absolute  top-0 left-0 right-0 h-[38vh] md:h-[52vh] bg-no-repeat transition-opacity duration-1000 overflow-hidden"
           style={{
-            backgroundImage: `url(${currentBackground})`,
+            backgroundImage: `linear-gradient(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.55)), url(${currentBackground})`,
             backgroundPosition: 'center bottom ',
             backgroundSize: 'cover',
             filter: 'blur(3px)',
@@ -246,12 +246,14 @@ export function VehicleTypesCarousel({
                   return (
                     <button
                       key={filter.id}
+                      type="button"
+                      aria-pressed={isActive}
                       onClick={() => setActiveFilter(filter.id)}
                       className={cn(
                         'relative px-2 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm md:text-base font-bold transition-colors',
                         isActive
                           ? 'text-white'
-                          : 'text-white/70 hover:text-white'
+                          : 'text-white/90 hover:text-white'
                       )}
                     >
                       {filter.label}
@@ -284,8 +286,7 @@ export function VehicleTypesCarousel({
               {/* Slot 0 - prev car */}
               <div
                 onClick={prevVehicle}
-                role="button"
-                tabIndex={0}
+                aria-hidden
                 style={{
                   flex: '0 0 60%',
                   display: 'flex',
@@ -296,7 +297,6 @@ export function VehicleTypesCarousel({
                   cursor: 'pointer',
                   pointerEvents: 'auto',
                 }}
-                aria-label={prevVehicleData ? `Previous: ${prevVehicleData.name}` : 'Previous'}
               >
                 {prevVehicleData && (
                   <img
@@ -336,8 +336,7 @@ export function VehicleTypesCarousel({
               {/* Slot 2 - next car */}
               <div
                 onClick={nextVehicle}
-                role="button"
-                tabIndex={0}
+                aria-hidden
                 style={{
                   flex: '0 0 60%',
                   display: 'flex',
@@ -348,7 +347,6 @@ export function VehicleTypesCarousel({
                   cursor: 'pointer',
                   pointerEvents: 'auto',
                 }}
-                aria-label={nextVehicleData ? `Next: ${nextVehicleData.name}` : 'Next'}
               >
                 {nextVehicleData && (
                   <img
@@ -385,6 +383,10 @@ export function VehicleTypesCarousel({
             <span className="absolute inset-0 rounded-full" aria-hidden="true" />
             <ChevronRight className="relative w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 pointer-events-none" />
           </button>
+
+          <p className="sr-only" aria-live="polite">
+            {currentVehicle ? `Showing ${currentVehicle.name}, ${currentIndex + 1} of ${filteredVehicles.length}` : ''}
+          </p>
 
           {/* Car Details - positioned below vehicles */}
           {currentVehicle && specs && (
@@ -588,7 +590,7 @@ export function VehicleTypesCarousel({
                       <Button
                         asChild
                         size="lg"
-                        className="h-12 sm:h-14 rounded-xl border-2 border-accent/40 bg-accent hover:bg-accent/90 hover:border-accent text-accent-foreground font-bold px-8 sm:px-10 text-base sm:text-lg glow-blue shadow-[0_4px_16px_hsl(214_77%_50%_/_0.3)] hover:shadow-[0_6px_24px_hsl(214_77%_55%_/_0.5)] transition-all duration-300"
+                        className="h-12 sm:h-14 rounded-xl border-2 border-accent/40 bg-accent hover:bg-accent-hover hover:border-accent text-accent-foreground font-bold px-8 sm:px-10 text-base sm:text-lg glow-blue shadow-[0_4px_16px_hsl(214_77%_50%_/_0.3)] hover:shadow-[0_6px_24px_hsl(214_77%_55%_/_0.5)] transition-all duration-300"
                       >
                         <Link to="/quiz" className="flex items-center justify-center gap-2.5">
                           Start Quiz

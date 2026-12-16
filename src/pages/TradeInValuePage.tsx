@@ -36,9 +36,14 @@ export default function TradeInValuePage() {
 
       <section className="pt-16 lg:pt-20">
         <div id="trade-in-value" className="relative h-full flex flex-col">
-          {/* Hero background */}
-          <div className="absolute top-0 left-0 right-0 h-[30vh] md:h-[45vh] overflow-hidden">
-            <motion.img
+          <div className="absolute inset-0 bg-white dark:bg-[hsl(0,0%,4%)]" aria-hidden />
+
+          {/* Content */}
+          <div ref={ref} className={cn('relative z-10 flex-1 flex flex-col', 'scroll-reveal', isRevealed && 'revealed')}>
+            <div className="relative z-50 w-full min-h-[30vh] md:min-h-[45vh] pt-24 md:pt-32 pb-8 px-4 lg:px-8 flex flex-col items-center justify-center text-center">
+              {/* Photo band: sized by the text it sits behind, so white text never runs past it */}
+              <div className="absolute inset-0 -z-10 overflow-hidden bg-black" aria-hidden>
+                <motion.img
               initial={{ scale: 1.1, opacity: 0 }}
               animate={{ scale: 1.05, opacity: 1 }}
               transition={{ duration: 1.2, ease: "easeOut" }}
@@ -47,26 +52,10 @@ export default function TradeInValuePage() {
               className="w-full h-full object-cover object-center blur-[1.5px]"
               aria-hidden
             />
-          </div>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            className="absolute top-0 left-0 right-0 h-[30vh] md:h-[45vh] bg-gradient-to-b from-black/40 via-black/20 to-transparent"
-            aria-hidden
-          />
-          <div
-            className="absolute top-[17vh] md:top-[22.5vh] left-0 right-0 h-[17vh] md:h-[22.5vh] bg-gradient-to-b from-transparent via-white/20 to-white dark:to-[hsl(0,0%,4%)]"
-            aria-hidden
-          />
-          <div
-            className="absolute top-[30vh] md:top-[45vh] left-0 right-0 bottom-0 bg-white dark:bg-[hsl(0,0%,4%)]"
-            aria-hidden
-          />
-
-          {/* Content */}
-          <div ref={ref} className={cn('relative z-10 flex-1 flex flex-col', 'scroll-reveal', isRevealed && 'revealed')}>
-            <div className="relative z-50 mx-auto min-h-[30vh] md:min-h-[45vh] pt-24 md:pt-32 pb-8 px-4 lg:px-8 flex flex-col items-center justify-center text-center">
+                <div className="absolute inset-0 bg-black/60" />
+                {/* Soft fade, kept inside the bottom padding so it never sits behind text */}
+                <div className="absolute inset-x-0 bottom-0 h-7 bg-gradient-to-b from-transparent to-white dark:to-[hsl(0,0%,4%)]" />
+              </div>
               <motion.h1
                 {...fadeInUp}
                 transition={{ ...fadeInUp.transition, delay: 0.1 }}

@@ -114,7 +114,7 @@ export default function ThanksForVisitingPage() {
               <Button
                 onClick={handleOpenGeneralModal}
                 size="lg"
-                className="w-full sm:w-auto h-14 px-8 rounded-2xl bg-accent hover:bg-accent/90 text-white font-bold text-base uppercase tracking-wider shadow-xl shadow-accent/25 flex items-center justify-center gap-2 group transform active:scale-95 transition-all"
+                className="w-full sm:w-auto h-14 px-8 rounded-2xl bg-accent hover:bg-accent-hover text-white font-bold text-base uppercase tracking-wider shadow-xl shadow-accent/25 flex items-center justify-center gap-2 group transform active:scale-95 transition-all"
               >
                 <Gift className="w-5 h-5 group-hover:rotate-12 transition-transform" />
                 <span>Claim Your $500</span>
@@ -126,7 +126,7 @@ export default function ThanksForVisitingPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-xl mx-auto">
             <Button
               onClick={handleOpenGeneralModal}
-              className="w-full sm:w-auto h-12 px-6 rounded-xl bg-accent hover:bg-accent/90 text-white font-bold text-sm uppercase tracking-wider shadow-md"
+              className="w-full sm:w-auto h-12 px-6 rounded-xl bg-accent hover:bg-accent-hover text-white font-bold text-sm uppercase tracking-wider shadow-md"
             >
               Fill Out Voucher Form
             </Button>
@@ -254,7 +254,7 @@ export default function ThanksForVisitingPage() {
                         setSelectedVehicle(vehicleName);
                         setIsModalOpen(true);
                       }}
-                      className="w-full h-11 rounded-xl bg-accent hover:bg-accent/90 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5"
+                      className="w-full h-11 rounded-xl bg-accent hover:bg-accent-hover text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5"
                     >
                       <Gift className="w-3.5 h-3.5" />
                       <span>Apply $500 To This Car</span>
@@ -305,7 +305,7 @@ export default function ThanksForVisitingPage() {
           <div className="pt-2">
             <a
               href="tel:+12015095555"
-              className="inline-flex items-center justify-center gap-2.5 h-14 px-8 rounded-2xl bg-accent hover:bg-accent/90 text-white font-bold text-base shadow-lg shadow-accent/25 transition-all uppercase tracking-wider"
+              className="inline-flex items-center justify-center gap-2.5 h-14 px-8 rounded-2xl bg-accent hover:bg-accent-hover text-white font-bold text-base shadow-lg shadow-accent/25 transition-all uppercase tracking-wider"
             >
               <Phone className="w-5 h-5" />
               <span>Call (201) 509-5555</span>

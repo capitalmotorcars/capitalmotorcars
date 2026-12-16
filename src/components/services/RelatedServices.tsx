@@ -100,13 +100,13 @@ export function RelatedServices({ excludeId }: RelatedServicesProps) {
                                             <h3 className="font-black text-2xl tracking-tighter uppercase leading-none mb-3 transition-colors duration-300 group-hover:text-accent">
                                                 {service.title}
                                             </h3>
-                                            <p className="text-sm font-bold text-muted-foreground/80 leading-relaxed group-hover:text-foreground/90 transition-colors uppercase tracking-tight">
+                                            <p className="text-sm font-bold text-muted-foreground leading-relaxed group-hover:text-foreground/90 transition-colors uppercase tracking-tight">
                                                 {service.description}
                                             </p>
                                         </div>
 
                                         {/* Action */}
-                                        <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em] text-accent/60 group-hover:text-accent transition-all duration-300 pt-4 border-t border-border/40 dark:border-white/5">
+                                        <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em] text-accent group-hover:text-accent transition-all duration-300 pt-4 border-t border-border/40 dark:border-white/5">
                                             Explore {service.id.split('-').join(' ')}
                                             <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
                                         </div>

@@ -442,8 +442,12 @@ export function CreditApplicationForm({
 
   const coApplicantEnabled = watch("coApplicantEnabled");
 
+  const isFirstStepRender = useRef(true);
   useEffect(() => {
+    const isFirstRender = isFirstStepRender.current;
+    isFirstStepRender.current = false;
     const timeoutId = window.setTimeout(() => {
+      if (!isFirstRender) formTopRef.current?.focus({ preventScroll: true });
       const cardElement = document.getElementById("credit-application-card");
       if (cardElement) {
         cardElement.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1093,7 +1097,9 @@ export function CreditApplicationForm({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-      <div ref={formTopRef} />
+      <div ref={formTopRef} tabIndex={-1} className="sr-only">
+        Step {currentStep} of {STEPS.length}: {STEPS[currentStep - 1]?.label}
+      </div>
       {/* Step Indicator */}
       <nav aria-label="Application steps" className="flex flex-col gap-4 mb-6">
         <div className="flex items-center justify-center gap-0 md:gap-2">
@@ -1106,18 +1112,16 @@ export function CreditApplicationForm({
 
             return (
               <div key={step.id} className="flex items-center ">
-                <Button
-                  asChild // This is the magic key - it prevents the Button from rendering its own HTML/CSS
+                <button
+                  type="button"
+                  data-quick-action
                   onClick={() => goToStep(step.id)}
-                  className="p-0 h-auto bg-transparent hover:bg-transparent border-none shadow-none ring-0 focus-visible:ring-0"
-                >
-                  <div // Now this div handles the layout, completely ignoring Shadcn's "ghost" styles
+                  aria-current={isCurrent ? "step" : undefined}
                     className={cn(
-                      "flex flex-col items-center gap-2 transition-all duration-300 cursor-pointer group",
+                      "rounded-lg flex flex-col items-center gap-2 transition-all duration-300 cursor-pointer group",
                       !isCurrent && "hover:scale-105",
                     )}
-                    role="button"
-                    aria-label={`Go to step ${step.id}: ${step.label}`}
+                                        aria-label={`Go to step ${step.id}: ${step.label}`}
                   >
                     <div
                       className={cn(
@@ -1125,13 +1129,13 @@ export function CreditApplicationForm({
                         isCurrent
                           ? "bg-blue-600 text-white shadow-[0_0_15px_rgba(37,99,235,0.4)] scale-110"
                           : isCompleted
-                            ? "bg-blue-100 text-blue-600"
+                            ? "bg-blue-100 text-blue-700 dark:text-blue-400"
                             : "bg-muted text-muted-foreground dark:bg-slate-800",
                       )}
                     >
                       <Icon
                         className={cn(
-                          "w-2 h-2 sm:w-6 sm:h-6 transition-all",
+                          "w-4 h-4 sm:w-6 sm:h-6 transition-all",
                           isCurrent ? "scale-110" : "",
                         )}
                       />
@@ -1141,14 +1145,13 @@ export function CreditApplicationForm({
                       className={cn(
                         "text-[12px] md:text-lg font-medium transition-colors hidden md:block",
                         isCurrent
-                          ? "text-blue-600 font-bold"
+                          ? "text-blue-700 dark:text-blue-400 font-bold"
                           : "text-muted-foreground",
                       )}
                     >
                       {step.label}
                     </span>
-                  </div>
-                </Button>
+                  </button>
                 {index < STEPS.length - 1 && (
                   <div
                     className={cn(
@@ -1212,7 +1215,7 @@ export function CreditApplicationForm({
                 "flex-1 rounded-full py-3 text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2",
                 applicationType !== "business"
                   ? "bg-blue-600 text-white shadow-sm"
-                  : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white",
+                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white",
               )}
             >
               <User className="w-4 h-4" /> Personal Use
@@ -1225,7 +1228,7 @@ export function CreditApplicationForm({
                 "flex-1 rounded-full py-3 text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2",
                 applicationType === "business"
                   ? "bg-blue-600 text-white shadow-sm"
-                  : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white",
+                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white",
               )}
             >
               <Building className="w-4 h-4" /> Business Use
@@ -1245,10 +1248,10 @@ export function CreditApplicationForm({
             className="space-y-6"
           >
             <div>
-              <h3 className="text-lg font-semibold text-foreground dark:text-white mb-2 flex items-center gap-2">
+              <h2 className="text-lg font-semibold text-foreground dark:text-white mb-2 flex items-center gap-2">
                 <User className="w-5 h-5 text-accent" />
                 Personal Information
-              </h3>
+              </h2>
               <p className="text-sm text-muted-foreground dark:text-white/70">
                 Let's start with your basic information
               </p>
@@ -1261,11 +1264,11 @@ export function CreditApplicationForm({
                 >
                   First Name <span className="text-destructive">*</span>
                   {isFieldValid("firstName") && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                   )}
                 </Label>
                 <div className="relative">
-                  <Input
+                  <Input aria-required aria-invalid={!!errors.firstName} aria-describedby={errors.firstName ? "firstName-error" : undefined} autoComplete="given-name"
                     id="firstName"
                     {...register("firstName", {
                       onChange: () => trigger("firstName"),
@@ -1281,11 +1284,11 @@ export function CreditApplicationForm({
                     )}
                   />
                   {isFieldValid("firstName") && !errors.firstName && (
-                    <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                    <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                   )}
                 </div>
                 {errors.firstName && (
-                  <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                  <p id="firstName-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                     <X className="w-3 h-3" /> {errors.firstName.message}
                   </p>
                 )}
@@ -1297,11 +1300,11 @@ export function CreditApplicationForm({
                 >
                   Last Name <span className="text-destructive">*</span>
                   {isFieldValid("lastName") && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                   )}
                 </Label>
                 <div className="relative">
-                  <Input
+                  <Input aria-required aria-invalid={!!errors.lastName} aria-describedby={errors.lastName ? "lastName-error" : undefined} autoComplete="family-name"
                     id="lastName"
                     {...register("lastName", {
                       onChange: () => trigger("lastName"),
@@ -1317,11 +1320,11 @@ export function CreditApplicationForm({
                     )}
                   />
                   {isFieldValid("lastName") && !errors.lastName && (
-                    <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                    <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                   )}
                 </div>
                 {errors.lastName && (
-                  <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                  <p id="lastName-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                     <X className="w-3 h-3" /> {errors.lastName.message}
                   </p>
                 )}
@@ -1335,11 +1338,11 @@ export function CreditApplicationForm({
                   Social Security Number{" "}
                   <span className="text-destructive">*</span>
                   {isFieldValid("ssn") && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                   )}
                 </Label>
                 <div className="relative">
-                  <Input
+                  <Input aria-required aria-invalid={!!errors.ssn} aria-describedby={errors.ssn ? "ssn-error" : undefined}
                     id="ssn"
                     type="text"
                     maxLength={9}
@@ -1363,14 +1366,14 @@ export function CreditApplicationForm({
                     )}
                   />
                   {isFieldValid("ssn") && !errors.ssn && (
-                    <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                    <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                   )}
                 </div>
                 <p className="text-xs text-muted-foreground dark:text-white/60">
                   End-to-end encrypted in transit to our servers.
                 </p>
                 {errors.ssn && (
-                  <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                  <p id="ssn-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                     <X className="w-3 h-3" /> {errors.ssn.message}
                   </p>
                 )}
@@ -1383,11 +1386,11 @@ export function CreditApplicationForm({
                   <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
                   Date of Birth <span className="text-destructive">*</span>
                   {isFieldValid("dob") && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                   )}
                 </Label>
                 <div className="relative">
-                  <Input
+                  <Input aria-required aria-invalid={!!errors.dob} aria-describedby={errors.dob ? "dob-error" : undefined} autoComplete="bday"
                     id="dob"
                     type="text"
                     maxLength={10}
@@ -1408,22 +1411,22 @@ export function CreditApplicationForm({
                     )}
                   />
                   {isFieldValid("dob") && !errors.dob && (
-                    <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                    <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                   )}
                 </div>
                 {errors.dob && (
-                  <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                  <p id="dob-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                     <X className="w-3 h-3" /> {errors.dob.message}
                   </p>
                 )}
               </div>
               <div className="space-y-1.5 md:col-span-2">
-                <Label className="text-sm font-medium flex items-center gap-1.5">
+                <Label htmlFor="housing" className="text-sm font-medium flex items-center gap-1.5">
                   <Home className="w-3.5 h-3.5 text-muted-foreground" />
                   Current Housing Status{" "}
                   <span className="text-destructive">*</span>
                   {isFieldValid("housing") && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                   )}
                 </Label>
                 <Select
@@ -1436,7 +1439,7 @@ export function CreditApplicationForm({
                     await trigger("housing");
                   }}
                 >
-                  <SelectTrigger
+                  <SelectTrigger id="housing" aria-required aria-invalid={!!errors.housing} aria-describedby={errors.housing ? "housing-error" : undefined}
                     className={cn(
                       errors.housing
                         ? "border-destructive"
@@ -1456,7 +1459,7 @@ export function CreditApplicationForm({
                   </SelectContent>
                 </Select>
                 {errors.housing && (
-                  <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                  <p id="housing-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                     <X className="w-3 h-3" /> {errors.housing.message}
                   </p>
                 )}
@@ -1464,10 +1467,10 @@ export function CreditApplicationForm({
             </div>
 
             <div className="pt-4 border-t border-border dark:border-white/10">
-              <h4 className="text-base font-semibold text-foreground dark:text-white mb-4 flex items-center gap-2">
+              <h3 className="text-base font-semibold text-foreground dark:text-white mb-4 flex items-center gap-2">
                 <Phone className="w-4 h-4 text-accent" />
                 Contact Information
-              </h4>
+              </h3>
               <div className="grid md:grid-cols-2 gap-5">
                 <div className="space-y-1.5">
                   <Label
@@ -1476,11 +1479,11 @@ export function CreditApplicationForm({
                   >
                     Phone Number <span className="text-destructive">*</span>
                     {isFieldValid("phone") && (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                     )}
                   </Label>
                   <div className="relative">
-                    <Input
+                    <Input aria-required aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-error" : undefined} autoComplete="tel"
                       id="phone"
                       type="tel"
                       {...register("phone", {
@@ -1501,10 +1504,10 @@ export function CreditApplicationForm({
                       )}
                     />
                     {isFieldValid("phone") && !errors.phone && (
-                      <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                      <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                     )}
                     {errors.phone && (
-                      <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                      <p id="phone-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                         <X className="w-3 h-3" /> {errors.phone.message}
                       </p>
                     )}
@@ -1517,11 +1520,11 @@ export function CreditApplicationForm({
                   >
                     Email <span className="text-destructive">*</span>
                     {isFieldValid("email") && (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                     )}
                   </Label>
                   <div className="relative">
-                    <Input
+                    <Input aria-required aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} autoComplete="email"
                       id="email"
                       type="email"
                       {...register("email", {
@@ -1538,10 +1541,10 @@ export function CreditApplicationForm({
                       )}
                     />
                     {isFieldValid("email") && !errors.email && (
-                      <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                      <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                     )}
                     {errors.email && (
-                      <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                      <p id="email-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                         <X className="w-3 h-3" /> {errors.email.message}
                       </p>
                     )}
@@ -1551,10 +1554,10 @@ export function CreditApplicationForm({
             </div>
 
             <div className="pt-4 border-t border-border dark:border-white/10">
-              <h4 className="text-base font-semibold text-foreground dark:text-white mb-4 flex items-center gap-2">
+              <h3 className="text-base font-semibold text-foreground dark:text-white mb-4 flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-accent" />
                 Residential Address
-              </h4>
+              </h3>
               <div className="grid md:grid-cols-2 gap-5">
                 <div className="space-y-1.5 md:col-span-2">
                   <Label
@@ -1563,11 +1566,11 @@ export function CreditApplicationForm({
                   >
                     Street Address <span className="text-destructive">*</span>
                     {isFieldValid("street") && (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                     )}
                   </Label>
                   <div className="relative">
-                    <Input
+                    <Input aria-required aria-invalid={!!errors.street} aria-describedby={errors.street ? "street-error" : undefined} autoComplete="street-address"
                       id="street"
                       {...register("street", {
                         onChange: () => trigger("street"),
@@ -1583,11 +1586,11 @@ export function CreditApplicationForm({
                       )}
                     />
                     {isFieldValid("street") && !errors.street && (
-                      <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                      <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                     )}
                   </div>
                   {errors.street && (
-                    <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                    <p id="street-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                       <X className="w-3 h-3" /> {errors.street.message}
                     </p>
                   )}
@@ -1599,11 +1602,11 @@ export function CreditApplicationForm({
                   >
                     City <span className="text-destructive">*</span>
                     {isFieldValid("city") && (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                     )}
                   </Label>
                   <div className="relative">
-                    <Input
+                    <Input aria-required aria-invalid={!!errors.city} aria-describedby={errors.city ? "city-error" : undefined} autoComplete="address-level2"
                       id="city"
                       {...register("city", {
                         onChange: () => trigger("city"),
@@ -1619,20 +1622,20 @@ export function CreditApplicationForm({
                       )}
                     />
                     {isFieldValid("city") && !errors.city && (
-                      <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                      <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                     )}
                   </div>
                   {errors.city && (
-                    <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                    <p id="city-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                       <X className="w-3 h-3" /> {errors.city.message}
                     </p>
                   )}
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-sm font-medium flex items-center gap-1.5">
+                  <Label htmlFor="state" className="text-sm font-medium flex items-center gap-1.5">
                     State <span className="text-destructive">*</span>
                     {isFieldValid("state") && (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                     )}
                   </Label>
                   <Select
@@ -1645,7 +1648,7 @@ export function CreditApplicationForm({
                       await trigger("state");
                     }}
                   >
-                    <SelectTrigger
+                    <SelectTrigger id="state" aria-required aria-invalid={!!errors.state} aria-describedby={errors.state ? "state-error" : undefined}
                       className={cn(
                         errors.state
                           ? "border-destructive"
@@ -1665,7 +1668,7 @@ export function CreditApplicationForm({
                     </SelectContent>
                   </Select>
                   {errors.state && (
-                    <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                    <p id="state-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                       <X className="w-3 h-3" /> {errors.state.message}
                     </p>
                   )}
@@ -1677,11 +1680,11 @@ export function CreditApplicationForm({
                   >
                     ZIP Code <span className="text-destructive">*</span>
                     {isFieldValid("zip") && (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                     )}
                   </Label>
                   <div className="relative">
-                    <Input
+                    <Input aria-required aria-invalid={!!errors.zip} aria-describedby={errors.zip ? "zip-error" : undefined} autoComplete="postal-code"
                       id="zip"
                       {...register("zip", {
                         onChange: () => trigger("zip"),
@@ -1697,11 +1700,11 @@ export function CreditApplicationForm({
                       )}
                     />
                     {isFieldValid("zip") && !errors.zip && (
-                      <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                      <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                     )}
                   </div>
                   {errors.zip && (
-                    <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                    <p id="zip-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                       <X className="w-3 h-3" /> {errors.zip.message}
                     </p>
                   )}
@@ -1714,11 +1717,11 @@ export function CreditApplicationForm({
                     Years at This Address{" "}
                     <span className="text-destructive">*</span>
                     {isFieldValid("yearsAtResidence") && (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                     )}
                   </Label>
                   <div className="relative">
-                    <Input
+                    <Input aria-required aria-invalid={!!errors.yearsAtResidence} aria-describedby={errors.yearsAtResidence ? "yearsAtResidence-error" : undefined}
                       id="yearsAtResidence"
                       {...register("yearsAtResidence", {
                         onChange: () => trigger("yearsAtResidence"),
@@ -1735,14 +1738,14 @@ export function CreditApplicationForm({
                     />
                     {isFieldValid("yearsAtResidence") &&
                       !errors.yearsAtResidence && (
-                        <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                        <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                       )}
                   </div>
                   <p className="text-xs text-muted-foreground dark:text-white/60">
                     How long have you lived here?
                   </p>
                   {errors.yearsAtResidence && (
-                    <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                    <p id="yearsAtResidence-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                       <X className="w-3 h-3" />{" "}
                       {errors.yearsAtResidence.message}
                     </p>
@@ -1757,11 +1760,11 @@ export function CreditApplicationForm({
                     Monthly Housing Payment{" "}
                     <span className="text-destructive">*</span>
                     {isFieldValid("monthlyPayment") && (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                     )}
                   </Label>
                   <div className="relative">
-                    <Input
+                    <Input aria-required aria-invalid={!!errors.monthlyPayment} aria-describedby={errors.monthlyPayment ? "monthlyPayment-error" : undefined}
                       id="monthlyPayment"
                       {...register("monthlyPayment", {
                         onChange: () => trigger("monthlyPayment"),
@@ -1778,14 +1781,14 @@ export function CreditApplicationForm({
                     />
                     {isFieldValid("monthlyPayment") &&
                       !errors.monthlyPayment && (
-                        <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                        <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                       )}
                   </div>
                   <p className="text-xs text-muted-foreground dark:text-white/60">
                     Rent or mortgage payment amount
                   </p>
                   {errors.monthlyPayment && (
-                    <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                    <p id="monthlyPayment-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                       <X className="w-3 h-3" /> {errors.monthlyPayment.message}
                     </p>
                   )}
@@ -1798,7 +1801,7 @@ export function CreditApplicationForm({
                     <Home className="w-3.5 h-3.5 text-muted-foreground" />
                     Payment Type <span className="text-destructive">*</span>
                     {isFieldValid("housingPaymentType") && (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                     )}
                   </Label>
                   <div className="relative">
@@ -1810,7 +1813,7 @@ export function CreditApplicationForm({
                         trigger("housingPaymentType");
                       }}
                     >
-                      <SelectTrigger
+                      <SelectTrigger id="housingPaymentType" aria-required aria-invalid={!!errors.housingPaymentType} aria-describedby={errors.housingPaymentType ? "housingPaymentType-error" : undefined}
                         className={cn(
                           errors.housingPaymentType
                             ? "border-destructive pr-10"
@@ -1830,7 +1833,7 @@ export function CreditApplicationForm({
                       </SelectContent>
                     </Select>
                     {errors.housingPaymentType && (
-                      <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                      <p id="housingPaymentType-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                         <X className="w-3 h-3" />{" "}
                         {errors.housingPaymentType.message}
                       </p>
@@ -1857,10 +1860,10 @@ export function CreditApplicationForm({
             className="space-y-6"
           >
             <div>
-              <h3 className="text-lg font-semibold text-foreground dark:text-white mb-2 flex items-center gap-2">
+              <h2 className="text-lg font-semibold text-foreground dark:text-white mb-2 flex items-center gap-2">
                 <Briefcase className="w-5 h-5 text-accent" />
                 Employment Information
-              </h3>
+              </h2>
               <p className="text-sm text-muted-foreground dark:text-white/70">
                 Tell us about your current employment
               </p>
@@ -1873,11 +1876,11 @@ export function CreditApplicationForm({
                 >
                   Company Name <span className="text-destructive">*</span>
                   {isFieldValid("employer") && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                   )}
                 </Label>
                 <div className="relative">
-                  <Input
+                  <Input aria-required aria-invalid={!!errors.employer} aria-describedby={errors.employer ? "employer-error" : undefined} autoComplete="organization"
                     id="employer"
                     {...register("employer", {
                       onChange: () => trigger("employer"),
@@ -1893,11 +1896,11 @@ export function CreditApplicationForm({
                     )}
                   />
                   {isFieldValid("employer") && !errors.employer && (
-                    <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                    <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                   )}
                 </div>
                 {errors.employer && (
-                  <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                  <p id="employer-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                     <X className="w-3 h-3" /> {errors.employer.message}
                   </p>
                 )}
@@ -1912,11 +1915,11 @@ export function CreditApplicationForm({
                   Employment Street Address{" "}
                   <span className="text-destructive">*</span>
                   {isFieldValid("employmentStreet") && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                   )}
                 </Label>
                 <div className="relative">
-                  <Input
+                  <Input aria-required aria-invalid={!!errors.employmentStreet} aria-describedby={errors.employmentStreet ? "employmentStreet-error" : undefined}
                     id="employmentStreet"
                     {...register("employmentStreet", {
                       onChange: () => trigger("employmentStreet"),
@@ -1933,11 +1936,11 @@ export function CreditApplicationForm({
                   />
                   {isFieldValid("employmentStreet") &&
                     !errors.employmentStreet && (
-                      <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                      <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                     )}
                 </div>
                 {errors.employmentStreet && (
-                  <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                  <p id="employmentStreet-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                     <X className="w-3 h-3" /> {errors.employmentStreet.message}
                   </p>
                 )}
@@ -1949,11 +1952,11 @@ export function CreditApplicationForm({
                 >
                   Employment City <span className="text-destructive">*</span>
                   {isFieldValid("employmentCity") && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                   )}
                 </Label>
                 <div className="relative">
-                  <Input
+                  <Input aria-required aria-invalid={!!errors.employmentCity} aria-describedby={errors.employmentCity ? "employmentCity-error" : undefined}
                     id="employmentCity"
                     {...register("employmentCity", {
                       onChange: () => trigger("employmentCity"),
@@ -1969,11 +1972,11 @@ export function CreditApplicationForm({
                     )}
                   />
                   {isFieldValid("employmentCity") && !errors.employmentCity && (
-                    <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                    <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                   )}
                 </div>
                 {errors.employmentCity && (
-                  <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                  <p id="employmentCity-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                     <X className="w-3 h-3" /> {errors.employmentCity.message}
                   </p>
                 )}
@@ -1985,7 +1988,7 @@ export function CreditApplicationForm({
                 >
                   Employment State <span className="text-destructive">*</span>
                   {isFieldValid("employmentState") && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                   )}
                 </Label>
                 <Select
@@ -1994,7 +1997,7 @@ export function CreditApplicationForm({
                     trigger("employmentState");
                   }}
                 >
-                  <SelectTrigger
+                  <SelectTrigger id="employmentState" aria-required aria-invalid={!!errors.employmentState} aria-describedby={errors.employmentState ? "employmentState-error" : undefined}
                     className={cn(
                       errors.employmentState
                         ? "border-destructive pr-10"
@@ -2014,7 +2017,7 @@ export function CreditApplicationForm({
                   </SelectContent>
                 </Select>
                 {errors.employmentState && (
-                  <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                  <p id="employmentState-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                     <X className="w-3 h-3" /> {errors.employmentState.message}
                   </p>
                 )}
@@ -2026,11 +2029,11 @@ export function CreditApplicationForm({
                 >
                   Employment ZIP <span className="text-destructive">*</span>
                   {isFieldValid("employmentZip") && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                   )}
                 </Label>
                 <div className="relative">
-                  <Input
+                  <Input aria-required aria-invalid={!!errors.employmentZip} aria-describedby={errors.employmentZip ? "employmentZip-error" : undefined}
                     id="employmentZip"
                     {...register("employmentZip", {
                       onChange: () => trigger("employmentZip"),
@@ -2046,11 +2049,11 @@ export function CreditApplicationForm({
                     )}
                   />
                   {isFieldValid("employmentZip") && !errors.employmentZip && (
-                    <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                    <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                   )}
                 </div>
                 {errors.employmentZip && (
-                  <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                  <p id="employmentZip-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                     <X className="w-3 h-3" /> {errors.employmentZip.message}
                   </p>
                 )}
@@ -2063,11 +2066,11 @@ export function CreditApplicationForm({
                   <Clock className="w-3.5 h-3.5 text-muted-foreground" />
                   Years at Job <span className="text-destructive">*</span>
                   {isFieldValid("yearsAtJob") && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                   )}
                 </Label>
                 <div className="relative">
-                  <Input
+                  <Input aria-required aria-invalid={!!errors.yearsAtJob} aria-describedby={errors.yearsAtJob ? "yearsAtJob-error" : undefined}
                     id="yearsAtJob"
                     type="number"
                     min="0"
@@ -2087,14 +2090,14 @@ export function CreditApplicationForm({
                     )}
                   />
                   {isFieldValid("yearsAtJob") && !errors.yearsAtJob && (
-                    <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                    <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                   )}
                 </div>
                 <p className="text-xs text-muted-foreground dark:text-white/60">
                   How long you've worked at your current job
                 </p>
                 {errors.yearsAtJob && (
-                  <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                  <p id="yearsAtJob-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                     <X className="w-3 h-3" /> {errors.yearsAtJob.message}
                   </p>
                 )}
@@ -2107,11 +2110,11 @@ export function CreditApplicationForm({
                   Job Title / Position{" "}
                   <span className="text-destructive">*</span>
                   {isFieldValid("position") && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                   )}
                 </Label>
                 <div className="relative">
-                  <Input
+                  <Input aria-required aria-invalid={!!errors.position} aria-describedby={errors.position ? "position-error" : undefined} autoComplete="organization-title"
                     id="position"
                     {...register("position", {
                       onChange: () => trigger("position"),
@@ -2127,11 +2130,11 @@ export function CreditApplicationForm({
                     )}
                   />
                   {isFieldValid("position") && !errors.position && (
-                    <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                    <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                   )}
                 </div>
                 {errors.position && (
-                  <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                  <p id="position-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                     <X className="w-3 h-3" /> {errors.position.message}
                   </p>
                 )}
@@ -2144,11 +2147,11 @@ export function CreditApplicationForm({
                   <Phone className="w-3.5 h-3.5 text-muted-foreground" />
                   Employment Phone <span className="text-destructive">*</span>
                   {isFieldValid("employmentPhone") && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                   )}
                 </Label>
                 <div className="relative">
-                  <Input
+                  <Input aria-required aria-invalid={!!errors.employmentPhone} aria-describedby={errors.employmentPhone ? "employmentPhone-error" : undefined}
                     id="employmentPhone"
                     type="tel"
                     {...register("employmentPhone", {
@@ -2170,10 +2173,10 @@ export function CreditApplicationForm({
                   />
                   {isFieldValid("employmentPhone") &&
                     !errors.employmentPhone && (
-                      <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                      <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                     )}
                   {errors.employmentPhone && (
-                    <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                    <p id="employmentPhone-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                       <X className="w-3 h-3" /> {errors.employmentPhone.message}
                     </p>
                   )}
@@ -2188,11 +2191,11 @@ export function CreditApplicationForm({
                   Gross Annual Income{" "}
                   <span className="text-destructive">*</span>
                   {isFieldValid("grossAnnualIncome") && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                   )}
                 </Label>
                 <div className="relative">
-                  <Input
+                  <Input aria-required aria-invalid={!!errors.grossAnnualIncome} aria-describedby={errors.grossAnnualIncome ? "grossAnnualIncome-error" : undefined}
                     id="grossAnnualIncome"
                     {...register("grossAnnualIncome", {
                       onChange: () => trigger("grossAnnualIncome"),
@@ -2209,14 +2212,14 @@ export function CreditApplicationForm({
                   />
                   {isFieldValid("grossAnnualIncome") &&
                     !errors.grossAnnualIncome && (
-                      <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                      <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                     )}
                 </div>
                 <p className="text-xs text-muted-foreground dark:text-white/60">
                   Your total income before taxes
                 </p>
                 {errors.grossAnnualIncome && (
-                  <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                  <p id="grossAnnualIncome-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                     <X className="w-3 h-3" /> {errors.grossAnnualIncome.message}
                   </p>
                 )}
@@ -2271,16 +2274,16 @@ export function CreditApplicationForm({
             className="space-y-6"
           >
             <div>
-              <h3 className="text-lg font-semibold text-foreground dark:text-white mb-2 flex items-center gap-2">
+              <h2 className="text-lg font-semibold text-foreground dark:text-white mb-2 flex items-center gap-2">
                 <UserPlus className="w-5 h-5 text-accent" />
                 Co-Applicant Information
-              </h3>
+              </h2>
               <p className="text-sm text-muted-foreground dark:text-white/70">
                 Add a co-applicant to strengthen your application (optional)
               </p>
             </div>
             <div className="flex items-start gap-3 p-4 rounded-xl border-2 border-border dark:border-white/10 bg-muted/30 dark:bg-white/[0.02]">
-              <Checkbox
+              <Checkbox aria-invalid={!!errors.coApplicantEnabled} aria-describedby={errors.coApplicantEnabled ? "coApplicantEnabled-error" : undefined}
                 id="coApplicantEnabled"
                 checked={coApplicantEnabled}
                 onCheckedChange={(checked) =>
@@ -2301,7 +2304,7 @@ export function CreditApplicationForm({
               </div>
             </div>
             {errors.coApplicantEnabled && (
-              <p className="text-xs text-destructive">
+              <p id="coApplicantEnabled-error" role="alert" className="text-xs text-destructive">
                 {errors.coApplicantEnabled.message}
               </p>
             )}
@@ -2313,20 +2316,20 @@ export function CreditApplicationForm({
                 </p>
                 <div className="space-y-6">
                   <div>
-                    <h4 className="text-base font-semibold text-foreground dark:text-white mb-4 flex items-center gap-2">
+                    <h3 className="text-base font-semibold text-foreground dark:text-white mb-4 flex items-center gap-2">
                       <User className="w-4 h-4 text-accent" />
                       Co-Applicant Personal Information
-                    </h4>
+                    </h3>
                     <div className="grid md:grid-cols-2 gap-5">
                       <div className="space-y-1.5">
-                        <Label className="text-sm font-medium flex items-center gap-1.5">
+                        <Label htmlFor="coFirstName" className="text-sm font-medium flex items-center gap-1.5">
                           First Name <span className="text-destructive">*</span>
                           {isFieldValid("coFirstName") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <div className="relative">
-                          <Input
+                          <Input aria-required aria-invalid={!!errors.coFirstName} aria-describedby={errors.coFirstName ? "coFirstName-error" : undefined}
                             id="coFirstName"
                             {...register("coFirstName", {
                               onChange: () => trigger("coFirstName"),
@@ -2343,25 +2346,25 @@ export function CreditApplicationForm({
                           />
                           {isFieldValid("coFirstName") &&
                             !errors.coFirstName && (
-                              <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                              <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                             )}
                         </div>
                         {errors.coFirstName && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coFirstName-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" />{" "}
                             {errors.coFirstName.message}
                           </p>
                         )}
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-sm font-medium flex items-center gap-1.5">
+                        <Label htmlFor="coLastName" className="text-sm font-medium flex items-center gap-1.5">
                           Last Name <span className="text-destructive">*</span>
                           {isFieldValid("coLastName") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <div className="relative">
-                          <Input
+                          <Input id="coLastName" aria-required aria-invalid={!!errors.coLastName} aria-describedby={errors.coLastName ? "coLastName-error" : undefined}
                             {...register("coLastName", {
                               onChange: () => trigger("coLastName"),
                               onBlur: () => trigger("coLastName"),
@@ -2376,27 +2379,27 @@ export function CreditApplicationForm({
                             )}
                           />
                           {isFieldValid("coLastName") && !errors.coLastName && (
-                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                           )}
                         </div>
                         {errors.coLastName && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coLastName-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" />{" "}
                             {errors.coLastName.message}
                           </p>
                         )}
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-sm font-medium flex items-center gap-1.5">
+                        <Label htmlFor="coSsn" className="text-sm font-medium flex items-center gap-1.5">
                           <Lock className="w-3.5 h-3.5 text-muted-foreground" />
                           Social Security Number{" "}
                           <span className="text-destructive">*</span>
                           {isFieldValid("coSsn") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <div className="relative">
-                          <Input
+                          <Input aria-required aria-invalid={!!errors.coSsn} aria-describedby={errors.coSsn ? "coSsn-error" : undefined}
                             id="coSsn"
                             type="text"
                             maxLength={9}
@@ -2423,26 +2426,26 @@ export function CreditApplicationForm({
                             )}
                           />
                           {isFieldValid("coSsn") && !errors.coSsn && (
-                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                           )}
                         </div>
                         {errors.coSsn && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coSsn-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" /> {errors.coSsn.message}
                           </p>
                         )}
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-sm font-medium flex items-center gap-1.5">
+                        <Label htmlFor="coDob" className="text-sm font-medium flex items-center gap-1.5">
                           <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
                           Date of Birth{" "}
                           <span className="text-destructive">*</span>
                           {isFieldValid("coDob") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <div className="relative">
-                          <Input
+                          <Input aria-required aria-invalid={!!errors.coDob} aria-describedby={errors.coDob ? "coDob-error" : undefined}
                             id="coDob"
                             type="text"
                             maxLength={10}
@@ -2463,22 +2466,22 @@ export function CreditApplicationForm({
                             )}
                           />
                           {isFieldValid("coDob") && !errors.coDob && (
-                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                           )}
                         </div>
                         {errors.coDob && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coDob-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" /> {errors.coDob.message}
                           </p>
                         )}
                       </div>
                       <div className="space-y-1.5 md:col-span-2">
-                        <Label className="text-sm font-medium flex items-center gap-1.5">
+                        <Label htmlFor="coHousing" className="text-sm font-medium flex items-center gap-1.5">
                           <Home className="w-3.5 h-3.5 text-muted-foreground" />
                           Current Housing Status{" "}
                           <span className="text-destructive">*</span>
                           {isFieldValid("coHousing") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <Select
@@ -2491,7 +2494,7 @@ export function CreditApplicationForm({
                             await trigger("coHousing");
                           }}
                         >
-                          <SelectTrigger
+                          <SelectTrigger id="coHousing" aria-required aria-invalid={!!errors.coHousing} aria-describedby={errors.coHousing ? "coHousing-error" : undefined}
                             className={cn(
                               errors.coHousing
                                 ? "border-destructive"
@@ -2511,21 +2514,21 @@ export function CreditApplicationForm({
                           </SelectContent>
                         </Select>
                         {errors.coHousing && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coHousing-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" /> {errors.coHousing.message}
                           </p>
                         )}
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-sm font-medium flex items-center gap-1.5">
+                        <Label htmlFor="coPhone" className="text-sm font-medium flex items-center gap-1.5">
                           Phone Number{" "}
                           <span className="text-destructive">*</span>
                           {isFieldValid("coPhone") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <div className="relative">
-                          <Input
+                          <Input aria-required aria-invalid={!!errors.coPhone} aria-describedby={errors.coPhone ? "coPhone-error" : undefined}
                             id="coPhone"
                             type="tel"
                             {...register("coPhone", {
@@ -2542,26 +2545,26 @@ export function CreditApplicationForm({
                             )}
                           />
                           {isFieldValid("coPhone") && !errors.coPhone && (
-                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                           )}
                         </div>
                         {errors.coPhone && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coPhone-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" /> {errors.coPhone.message}
                           </p>
                         )}
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-sm font-medium flex items-center gap-1.5">
+                        <Label htmlFor="coEmail" className="text-sm font-medium flex items-center gap-1.5">
                           <Mail className="w-3.5 h-3.5 text-muted-foreground" />
                           Email Address{" "}
                           <span className="text-destructive">*</span>
                           {isFieldValid("coEmail") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <div className="relative">
-                          <Input
+                          <Input aria-required aria-invalid={!!errors.coEmail} aria-describedby={errors.coEmail ? "coEmail-error" : undefined}
                             id="coEmail"
                             type="email"
                             {...register("coEmail", {
@@ -2578,11 +2581,11 @@ export function CreditApplicationForm({
                             )}
                           />
                           {isFieldValid("coEmail") && !errors.coEmail && (
-                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                           )}
                         </div>
                         {errors.coEmail && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coEmail-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" /> {errors.coEmail.message}
                           </p>
                         )}
@@ -2591,21 +2594,21 @@ export function CreditApplicationForm({
                   </div>
 
                   <div className="pt-4 border-t border-border dark:border-white/10">
-                    <h4 className="text-base font-semibold text-foreground dark:text-white mb-4 flex items-center gap-2">
+                    <h3 className="text-base font-semibold text-foreground dark:text-white mb-4 flex items-center gap-2">
                       <MapPin className="w-4 h-4 text-accent" />
                       Co-Applicant Address
-                    </h4>
+                    </h3>
                     <div className="grid md:grid-cols-2 gap-5">
                       <div className="space-y-1.5 md:col-span-2">
-                        <Label className="text-sm font-medium flex items-center gap-1.5">
+                        <Label htmlFor="coStreet" className="text-sm font-medium flex items-center gap-1.5">
                           Street Address{" "}
                           <span className="text-destructive">*</span>
                           {isFieldValid("coStreet") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <div className="relative">
-                          <Input
+                          <Input aria-required aria-invalid={!!errors.coStreet} aria-describedby={errors.coStreet ? "coStreet-error" : undefined}
                             id="coStreet"
                             {...register("coStreet", {
                               onChange: () => trigger("coStreet"),
@@ -2621,24 +2624,24 @@ export function CreditApplicationForm({
                             )}
                           />
                           {isFieldValid("coStreet") && !errors.coStreet && (
-                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                           )}
                         </div>
                         {errors.coStreet && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coStreet-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" /> {errors.coStreet.message}
                           </p>
                         )}
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-sm font-medium flex items-center gap-1.5">
+                        <Label htmlFor="coCity" className="text-sm font-medium flex items-center gap-1.5">
                           City <span className="text-destructive">*</span>
                           {isFieldValid("coCity") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <div className="relative">
-                          <Input
+                          <Input id="coCity" aria-required aria-invalid={!!errors.coCity} aria-describedby={errors.coCity ? "coCity-error" : undefined}
                             {...register("coCity", {
                               onChange: () => trigger("coCity"),
                               onBlur: () => trigger("coCity"),
@@ -2653,20 +2656,20 @@ export function CreditApplicationForm({
                             )}
                           />
                           {isFieldValid("coCity") && !errors.coCity && (
-                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                           )}
                         </div>
                         {errors.coCity && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coCity-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" /> {errors.coCity.message}
                           </p>
                         )}
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-sm font-medium flex items-center gap-1.5">
+                        <Label htmlFor="coState" className="text-sm font-medium flex items-center gap-1.5">
                           State <span className="text-destructive">*</span>
                           {isFieldValid("coState") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <Select
@@ -2679,7 +2682,7 @@ export function CreditApplicationForm({
                             await trigger("coState");
                           }}
                         >
-                          <SelectTrigger
+                          <SelectTrigger id="coState" aria-required aria-invalid={!!errors.coState} aria-describedby={errors.coState ? "coState-error" : undefined}
                             className={cn(
                               errors.coState
                                 ? "border-destructive"
@@ -2699,20 +2702,20 @@ export function CreditApplicationForm({
                           </SelectContent>
                         </Select>
                         {errors.coState && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coState-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" /> {errors.coState.message}
                           </p>
                         )}
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-sm font-medium flex items-center gap-1.5">
+                        <Label htmlFor="coZip" className="text-sm font-medium flex items-center gap-1.5">
                           ZIP Code <span className="text-destructive">*</span>
                           {isFieldValid("coZip") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <div className="relative">
-                          <Input
+                          <Input aria-required aria-invalid={!!errors.coZip} aria-describedby={errors.coZip ? "coZip-error" : undefined}
                             id="coZip"
                             {...register("coZip", {
                               onChange: () => trigger("coZip"),
@@ -2728,25 +2731,25 @@ export function CreditApplicationForm({
                             )}
                           />
                           {isFieldValid("coZip") && !errors.coZip && (
-                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                           )}
                         </div>
                         {errors.coZip && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coZip-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" /> {errors.coZip.message}
                           </p>
                         )}
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-sm font-medium flex items-center gap-1.5">
+                        <Label htmlFor="coYearsAtResidence" className="text-sm font-medium flex items-center gap-1.5">
                           Years at This Address{" "}
                           <span className="text-destructive">*</span>
                           {isFieldValid("coYearsAtResidence") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <div className="relative">
-                          <Input
+                          <Input aria-required aria-invalid={!!errors.coYearsAtResidence} aria-describedby={errors.coYearsAtResidence ? "coYearsAtResidence-error" : undefined}
                             id="coYearsAtResidence"
                             {...register("coYearsAtResidence", {
                               onChange: () => trigger("coYearsAtResidence"),
@@ -2763,27 +2766,27 @@ export function CreditApplicationForm({
                           />
                           {isFieldValid("coYearsAtResidence") &&
                             !errors.coYearsAtResidence && (
-                              <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                              <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                             )}
                         </div>
                         {errors.coYearsAtResidence && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coYearsAtResidence-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" />{" "}
                             {errors.coYearsAtResidence.message}
                           </p>
                         )}
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-sm font-medium flex items-center gap-1.5">
+                        <Label htmlFor="coMonthlyPayment" className="text-sm font-medium flex items-center gap-1.5">
                           <DollarSign className="w-3.5 h-3.5 text-muted-foreground" />
                           Monthly Housing Payment{" "}
                           <span className="text-destructive">*</span>
                           {isFieldValid("coMonthlyPayment") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <div className="relative">
-                          <Input
+                          <Input aria-required aria-invalid={!!errors.coMonthlyPayment} aria-describedby={errors.coMonthlyPayment ? "coMonthlyPayment-error" : undefined}
                             id="coMonthlyPayment"
                             {...register("coMonthlyPayment", {
                               onChange: () => trigger("coMonthlyPayment"),
@@ -2800,11 +2803,11 @@ export function CreditApplicationForm({
                           />
                           {isFieldValid("coMonthlyPayment") &&
                             !errors.coMonthlyPayment && (
-                              <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                              <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                             )}
                         </div>
                         {errors.coMonthlyPayment && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coMonthlyPayment-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" />{" "}
                             {errors.coMonthlyPayment.message}
                           </p>
@@ -2814,21 +2817,21 @@ export function CreditApplicationForm({
                   </div>
 
                   <div className="pt-4 border-t border-border dark:border-white/10">
-                    <h4 className="text-base font-semibold text-foreground dark:text-white mb-4 flex items-center gap-2">
+                    <h3 className="text-base font-semibold text-foreground dark:text-white mb-4 flex items-center gap-2">
                       <Briefcase className="w-4 h-4 text-accent" />
                       Co-Applicant Employment
-                    </h4>
+                    </h3>
                     <div className="grid md:grid-cols-2 gap-5">
                       <div className="space-y-1.5 md:col-span-2">
-                        <Label className="text-sm font-medium flex items-center gap-1.5">
+                        <Label htmlFor="coEmployer" className="text-sm font-medium flex items-center gap-1.5">
                           Company Name{" "}
                           <span className="text-destructive">*</span>
                           {isFieldValid("coEmployer") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <div className="relative">
-                          <Input
+                          <Input id="coEmployer" aria-required aria-invalid={!!errors.coEmployer} aria-describedby={errors.coEmployer ? "coEmployer-error" : undefined}
                             {...register("coEmployer", {
                               onChange: () => trigger("coEmployer"),
                               onBlur: () => trigger("coEmployer"),
@@ -2843,11 +2846,11 @@ export function CreditApplicationForm({
                             )}
                           />
                           {isFieldValid("coEmployer") && !errors.coEmployer && (
-                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                           )}
                         </div>
                         {errors.coEmployer && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coEmployer-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" />{" "}
                             {errors.coEmployer.message}
                           </p>
@@ -2862,11 +2865,11 @@ export function CreditApplicationForm({
                           Employment Street Address{" "}
                           <span className="text-destructive">*</span>
                           {isFieldValid("coEmploymentStreet") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <div className="relative">
-                          <Input
+                          <Input aria-required aria-invalid={!!errors.coEmploymentStreet} aria-describedby={errors.coEmploymentStreet ? "coEmploymentStreet-error" : undefined}
                             id="coEmploymentStreet"
                             {...register("coEmploymentStreet", {
                               onChange: () => trigger("coEmploymentStreet"),
@@ -2883,11 +2886,11 @@ export function CreditApplicationForm({
                           />
                           {isFieldValid("coEmploymentStreet") &&
                             !errors.coEmploymentStreet && (
-                              <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                              <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                             )}
                         </div>
                         {errors.coEmploymentStreet && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coEmploymentStreet-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" />{" "}
                             {errors.coEmploymentStreet.message}
                           </p>
@@ -2901,11 +2904,11 @@ export function CreditApplicationForm({
                           Employment City{" "}
                           <span className="text-destructive">*</span>
                           {isFieldValid("coEmploymentCity") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <div className="relative">
-                          <Input
+                          <Input aria-required aria-invalid={!!errors.coEmploymentCity} aria-describedby={errors.coEmploymentCity ? "coEmploymentCity-error" : undefined}
                             id="coEmploymentCity"
                             {...register("coEmploymentCity", {
                               onChange: () => trigger("coEmploymentCity"),
@@ -2922,11 +2925,11 @@ export function CreditApplicationForm({
                           />
                           {isFieldValid("coEmploymentCity") &&
                             !errors.coEmploymentCity && (
-                              <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                              <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                             )}
                         </div>
                         {errors.coEmploymentCity && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coEmploymentCity-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" />{" "}
                             {errors.coEmploymentCity.message}
                           </p>
@@ -2940,7 +2943,7 @@ export function CreditApplicationForm({
                           Employment State{" "}
                           <span className="text-destructive">*</span>
                           {isFieldValid("coEmploymentState") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <Select
@@ -2949,7 +2952,7 @@ export function CreditApplicationForm({
                             trigger("coEmploymentState");
                           }}
                         >
-                          <SelectTrigger
+                          <SelectTrigger id="coEmploymentState" aria-required aria-invalid={!!errors.coEmploymentState} aria-describedby={errors.coEmploymentState ? "coEmploymentState-error" : undefined}
                             className={cn(
                               errors.coEmploymentState
                                 ? "border-destructive pr-10"
@@ -2969,7 +2972,7 @@ export function CreditApplicationForm({
                           </SelectContent>
                         </Select>
                         {errors.coEmploymentState && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coEmploymentState-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" />{" "}
                             {errors.coEmploymentState.message}
                           </p>
@@ -2983,11 +2986,11 @@ export function CreditApplicationForm({
                           Employment ZIP{" "}
                           <span className="text-destructive">*</span>
                           {isFieldValid("coEmploymentZip") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <div className="relative">
-                          <Input
+                          <Input aria-required aria-invalid={!!errors.coEmploymentZip} aria-describedby={errors.coEmploymentZip ? "coEmploymentZip-error" : undefined}
                             id="coEmploymentZip"
                             {...register("coEmploymentZip", {
                               onChange: () => trigger("coEmploymentZip"),
@@ -3004,11 +3007,11 @@ export function CreditApplicationForm({
                           />
                           {isFieldValid("coEmploymentZip") &&
                             !errors.coEmploymentZip && (
-                              <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                              <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                             )}
                         </div>
                         {errors.coEmploymentZip && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coEmploymentZip-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" />{" "}
                             {errors.coEmploymentZip.message}
                           </p>
@@ -3023,11 +3026,11 @@ export function CreditApplicationForm({
                           Employment Phone{" "}
                           <span className="text-destructive">*</span>
                           {isFieldValid("coEmploymentPhone") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <div className="relative">
-                          <Input
+                          <Input aria-required aria-invalid={!!errors.coEmploymentPhone} aria-describedby={errors.coEmploymentPhone ? "coEmploymentPhone-error" : undefined}
                             id="coEmploymentPhone"
                             type="tel"
                             {...register("coEmploymentPhone", {
@@ -3051,26 +3054,26 @@ export function CreditApplicationForm({
                           />
                           {isFieldValid("coEmploymentPhone") &&
                             !errors.coEmploymentPhone && (
-                              <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                              <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                             )}
                         </div>
                         {errors.coEmploymentPhone && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coEmploymentPhone-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" />{" "}
                             {errors.coEmploymentPhone.message}
                           </p>
                         )}
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-sm font-medium flex items-center gap-1.5">
+                        <Label htmlFor="coPosition" className="text-sm font-medium flex items-center gap-1.5">
                           Job Title / Position{" "}
                           <span className="text-destructive">*</span>
                           {isFieldValid("coPosition") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <div className="relative">
-                          <Input
+                          <Input aria-required aria-invalid={!!errors.coPosition} aria-describedby={errors.coPosition ? "coPosition-error" : undefined}
                             id="coPosition"
                             {...register("coPosition", {
                               onChange: () => trigger("coPosition"),
@@ -3086,27 +3089,27 @@ export function CreditApplicationForm({
                             )}
                           />
                           {isFieldValid("coPosition") && !errors.coPosition && (
-                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                            <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                           )}
                         </div>
                         {errors.coPosition && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coPosition-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" />{" "}
                             {errors.coPosition.message}
                           </p>
                         )}
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-sm font-medium flex items-center gap-1.5">
+                        <Label htmlFor="coGrossAnnualIncome" className="text-sm font-medium flex items-center gap-1.5">
                           <DollarSign className="w-3.5 h-3.5 text-muted-foreground" />
                           Gross Annual Income{" "}
                           <span className="text-destructive">*</span>
                           {isFieldValid("coGrossAnnualIncome") && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                           )}
                         </Label>
                         <div className="relative">
-                          <Input
+                          <Input aria-required aria-invalid={!!errors.coGrossAnnualIncome} aria-describedby={errors.coGrossAnnualIncome ? "coGrossAnnualIncome-error" : undefined}
                             id="coGrossAnnualIncome"
                             {...register("coGrossAnnualIncome", {
                               onChange: () => trigger("coGrossAnnualIncome"),
@@ -3123,31 +3126,31 @@ export function CreditApplicationForm({
                           />
                           {isFieldValid("coGrossAnnualIncome") &&
                             !errors.coGrossAnnualIncome && (
-                              <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                              <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                             )}
                         </div>
                         {errors.coGrossAnnualIncome && (
-                          <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                          <p id="coGrossAnnualIncome-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                             <X className="w-3 h-3" />{" "}
                             {errors.coGrossAnnualIncome.message}
                           </p>
                         )}
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-sm font-medium flex items-center gap-1.5">
+                        <Label htmlFor="coOtherAnnualIncome" className="text-sm font-medium flex items-center gap-1.5">
                           <DollarSign className="w-3.5 h-3.5 text-muted-foreground" />
                           Other Annual Income
                         </Label>
-                        <Input
+                        <Input id="coOtherAnnualIncome"
                           {...register("coOtherAnnualIncome")}
                           placeholder="e.g. 5000"
                         />
                       </div>
                       <div className="space-y-1.5 md:col-span-2">
-                        <Label className="text-sm font-medium">
+                        <Label htmlFor="coOrganizationAffiliation" className="text-sm font-medium">
                           Organization Affiliation
                         </Label>
-                        <Input
+                        <Input id="coOrganizationAffiliation"
                           {...register("coOrganizationAffiliation")}
                           placeholder="e.g. Professional Association, Union, etc."
                         />
@@ -3172,10 +3175,10 @@ export function CreditApplicationForm({
             className="space-y-6"
           >
             <div>
-              <h3 className="text-lg font-semibold text-foreground dark:text-white mb-2 flex items-center gap-2">
+              <h2 className="text-lg font-semibold text-foreground dark:text-white mb-2 flex items-center gap-2">
                 <Upload className="w-5 h-5 text-accent" />
                 Supporting Documents
-              </h3>
+              </h2>
               <p className="text-sm text-muted-foreground dark:text-white/70">
                 Upload any supporting documents to help us process your
                 application faster (optional)
@@ -3195,7 +3198,7 @@ export function CreditApplicationForm({
                     id="doc1"
                     type="file"
                     accept=".pdf,image/*"
-                    className="hidden"
+                    className="peer sr-only"
                     onChange={(e) =>
                       selectFile(1, e.target.files?.[0] ?? null, file2)
                     }
@@ -3203,7 +3206,7 @@ export function CreditApplicationForm({
                   <label
                     htmlFor="doc1"
                     className={cn(
-                      "flex items-center justify-center gap-2 h-11 w-full rounded-lg border-2 border-dashed transition-all cursor-pointer px-4",
+                      "peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 flex items-center justify-center gap-2 h-11 w-full rounded-lg border-2 border-dashed transition-all cursor-pointer px-4",
                       file1
                         ? "border-accent bg-accent/10 dark:bg-accent/5"
                         : "border-border dark:border-white/20 bg-muted/50 dark:bg-white/5 hover:border-accent/50 hover:bg-accent/5 dark:hover:bg-accent/10",
@@ -3217,6 +3220,7 @@ export function CreditApplicationForm({
                         </span>
                         <button
                           type="button"
+                          aria-label={`Remove ${file1.name}`}
                           onClick={(e) => {
                             e.preventDefault();
                             e.stopPropagation();
@@ -3227,7 +3231,7 @@ export function CreditApplicationForm({
                             ) as HTMLInputElement;
                             if (input) input.value = "";
                           }}
-                          className="ml-2 p-1 hover:bg-destructive/10 rounded transition-colors flex-shrink-0"
+                          className="ml-2 p-1 min-w-6 min-h-6 hover:bg-destructive/10 rounded transition-colors flex-shrink-0"
                         >
                           <X className="w-4 h-4 text-destructive" />
                         </button>
@@ -3259,7 +3263,7 @@ export function CreditApplicationForm({
                     id="doc2"
                     type="file"
                     accept=".pdf,image/*"
-                    className="hidden"
+                    className="peer sr-only"
                     onChange={(e) =>
                       selectFile(2, e.target.files?.[0] ?? null, file1)
                     }
@@ -3267,7 +3271,7 @@ export function CreditApplicationForm({
                   <label
                     htmlFor="doc2"
                     className={cn(
-                      "flex items-center justify-center gap-2 h-11 w-full rounded-lg border-2 border-dashed transition-all cursor-pointer px-4",
+                      "peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 flex items-center justify-center gap-2 h-11 w-full rounded-lg border-2 border-dashed transition-all cursor-pointer px-4",
                       file2
                         ? "border-accent bg-accent/10 dark:bg-accent/5"
                         : "border-border dark:border-white/20 bg-muted/50 dark:bg-white/5 hover:border-accent/50 hover:bg-accent/5 dark:hover:bg-accent/10",
@@ -3281,6 +3285,7 @@ export function CreditApplicationForm({
                         </span>
                         <button
                           type="button"
+                          aria-label={`Remove ${file2.name}`}
                           onClick={(e) => {
                             e.preventDefault();
                             e.stopPropagation();
@@ -3291,7 +3296,7 @@ export function CreditApplicationForm({
                             ) as HTMLInputElement;
                             if (input) input.value = "";
                           }}
-                          className="ml-2 p-1 hover:bg-destructive/10 rounded transition-colors flex-shrink-0"
+                          className="ml-2 p-1 min-w-6 min-h-6 hover:bg-destructive/10 rounded transition-colors flex-shrink-0"
                         >
                           <X className="w-4 h-4 text-destructive" />
                         </button>
@@ -3342,20 +3347,20 @@ export function CreditApplicationForm({
             className="space-y-6"
           >
             <div>
-              <h3 className="text-lg font-semibold text-foreground dark:text-white mb-2 flex items-center gap-2">
+              <h2 className="text-lg font-semibold text-foreground dark:text-white mb-2 flex items-center gap-2">
                 <Shield className="w-5 h-5 text-accent" />
                 Final Review & Authorization
-              </h3>
+              </h2>
               <p className="text-sm text-muted-foreground dark:text-white/70">
                 Review your information and complete the authorization
               </p>
             </div>
             <div className="space-y-1.5">
-              <Label className="text-sm font-medium flex items-center gap-1.5">
+              <Label htmlFor="consultant" className="text-sm font-medium flex items-center gap-1.5">
                 <User className="w-3.5 h-3.5 text-muted-foreground" />
                 Preferred Consultant <span className="text-destructive">*</span>
                 {isFieldValid("consultant") && (
-                  <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                 )}
               </Label>
               <Select
@@ -3368,7 +3373,7 @@ export function CreditApplicationForm({
                   await trigger("consultant");
                 }}
               >
-                <SelectTrigger
+                <SelectTrigger id="consultant" aria-required aria-invalid={!!errors.consultant} aria-describedby={errors.consultant ? "consultant-error" : undefined}
                   className={cn(
                     errors.consultant
                       ? "border-destructive "
@@ -3391,7 +3396,7 @@ export function CreditApplicationForm({
                 Who would you like to work with?
               </p>
               {errors.consultant && (
-                <p className="text-xs text-destructive mt-1">
+                <p id="consultant-error" role="alert" className="text-xs text-destructive mt-1">
                   {errors.consultant.message}
                 </p>
               )}
@@ -3411,7 +3416,7 @@ export function CreditApplicationForm({
               </p>
             </div>
             <div className="flex items-start gap-3 p-4 rounded-xl border-2 border-border dark:border-white/10 bg-muted/30 dark:bg-white/[0.02]">
-              <Checkbox
+              <Checkbox aria-required aria-invalid={!!errors.legalAgree} aria-describedby={errors.legalAgree ? "legalAgree-error" : undefined}
                 id="legalAgree"
                 checked={watch("legalAgree")}
                 onCheckedChange={(checked) =>
@@ -3430,7 +3435,7 @@ export function CreditApplicationForm({
               </div>
             </div>
             {errors.legalAgree && (
-              <p className="text-xs text-destructive">
+              <p id="legalAgree-error" role="alert" className="text-xs text-destructive">
                 {errors.legalAgree.message}
               </p>
             )}
@@ -3442,11 +3447,11 @@ export function CreditApplicationForm({
                 <Lock className="w-3.5 h-3.5 text-muted-foreground" />
                 Electronic Signature <span className="text-destructive">*</span>
                 {isFieldValid("signature") && (
-                  <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
                 )}
               </Label>
               <div className="relative">
-                <Input
+                <Input aria-required aria-invalid={!!errors.signature} aria-describedby={errors.signature ? "signature-error" : undefined} autoComplete="name"
                   id="signature"
                   {...register("signature", {
                     onChange: () => trigger("signature"),
@@ -3462,14 +3467,14 @@ export function CreditApplicationForm({
                   )}
                 />
                 {isFieldValid("signature") && !errors.signature && (
-                  <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500 pointer-events-none" />
+                  <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-700 dark:text-green-400 pointer-events-none" />
                 )}
               </div>
               <p className="text-xs text-muted-foreground dark:text-white/60">
                 This serves as your electronic signature
               </p>
               {errors.signature && (
-                <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                <p id="signature-error" role="alert" className="text-xs text-destructive mt-1 flex items-center gap-1">
                   <X className="w-3 h-3" /> {errors.signature.message}
                 </p>
               )}
@@ -3516,7 +3521,7 @@ export function CreditApplicationForm({
         {currentStep < 5 ? (
           <Button
             type="button"
-            className="min-h-[44px] bg-accent hover:bg-accent/90 text-accent-foreground"
+            className="min-h-[44px] bg-accent hover:bg-accent-hover text-accent-foreground"
             onClick={goNext}
           >
             Next <ChevronRight className="w-4 h-4 ml-1" />
@@ -3525,7 +3530,7 @@ export function CreditApplicationForm({
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="min-h-[44px] bg-accent hover:bg-accent/90 text-accent-foreground"
+            className="min-h-[44px] bg-accent hover:bg-accent-hover text-accent-foreground"
           >
             {isSubmitting ? (
               <>

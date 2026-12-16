@@ -147,7 +147,6 @@ export function PeopleSection({ homePageOnly = false, padding }: PeopleSectionPr
               <motion.button
                 type="button"
                 className={cn(cardClass, 'group flex flex-col items-center p-4 text-center w-full max-w-[315px]')}
-                aria-label="A note from our founder"
                 initial={{ opacity: 0, y: 20 }}
                 animate={isRevealed ? { opacity: 1, y: 0, transition: { ...cardTransition, delay: 0.30 } } : { opacity: 0, y: 20 }}
                 transition={hoverTransition}
@@ -173,7 +172,7 @@ export function PeopleSection({ homePageOnly = false, padding }: PeopleSectionPr
                   transition={dialogFadeTransition}
                 />
               </Dialog.Overlay>
-              <Dialog.Content asChild>
+              <Dialog.Content asChild aria-describedby={undefined}>
                 <motion.div
                   className="fixed inset-0 z-50 flex items-center justify-center p-4"
                   initial={{ opacity: 0, y: 24 }}
@@ -186,7 +185,7 @@ export function PeopleSection({ homePageOnly = false, padding }: PeopleSectionPr
                       <img src={founder.image} alt={`${founder.name} - ${founder.role}`} loading="lazy" decoding="async" className="h-20 w-20 md:h-24 md:w-24 shrink-0 rounded-full object-cover ring-2 ring-border" />
                       <div className="min-w-0 flex-1">
                         <p className="text-xs md:text-sm font-medium text-muted-foreground uppercase tracking-wider">A Note from Our Founder</p>
-                        <h3 className="text-xl md:text-2xl font-semibold text-foreground">{founder.name}</h3>
+                        <Dialog.Title asChild><h3 className="text-xl md:text-2xl font-semibold text-foreground">{founder.name}</h3></Dialog.Title>
                         <p className="text-sm md:text-base text-muted-foreground">{founder.role}</p>
                       </div>
                       <Dialog.Close asChild>
@@ -228,7 +227,6 @@ export function PeopleSection({ homePageOnly = false, padding }: PeopleSectionPr
                       <motion.button
                         type="button"
                         className={cn(cardClass, 'group flex flex-col items-center p-4 md:p-5 text-center')}
-                        aria-label={`View ${person.name}`}
                         initial={{ opacity: 0, y: 20 }}
                         animate={isRevealed ? { opacity: 1, y: 0, transition: { ...cardTransition, delay: 0.30 + i * 0.06 } } : { opacity: 0, y: 20 }}
                         transition={hoverTransition}
@@ -259,7 +257,7 @@ export function PeopleSection({ homePageOnly = false, padding }: PeopleSectionPr
                           transition={dialogFadeTransition}
                         />
                       </Dialog.Overlay>
-                      <Dialog.Content asChild>
+                      <Dialog.Content asChild aria-describedby={undefined}>
                         <motion.div
                           className="fixed inset-0 z-50 flex items-center justify-center p-4"
                           initial={{ opacity: 0, y: 24 }}
@@ -277,7 +275,7 @@ export function PeopleSection({ homePageOnly = false, padding }: PeopleSectionPr
                                 </div>
                               )}
                               <div className="min-w-0 flex-1">
-                                <h3 className="text-xl md:text-2xl font-semibold text-foreground">{person.name}</h3>
+                                <Dialog.Title asChild><h3 className="text-xl md:text-2xl font-semibold text-foreground">{person.name}</h3></Dialog.Title>
                                 <p className="text-sm md:text-base text-muted-foreground">{person.role}</p>
                               </div>
                               <Dialog.Close asChild>
@@ -320,7 +318,6 @@ export function PeopleSection({ homePageOnly = false, padding }: PeopleSectionPr
                     <motion.button
                       type="button"
                       className={cn(cardClass, 'group flex flex-col items-center p-4 md:p-5 text-center')}
-                      aria-label={`View ${person.name}`}
                       initial={{ opacity: 0, y: 20 }}
                       animate={isRevealed ? { opacity: 1, y: 0, transition: { ...cardTransition, delay: 0.30 + i * 0.06 } } : { opacity: 0, y: 20 }}
                       transition={hoverTransition}
@@ -351,7 +348,7 @@ export function PeopleSection({ homePageOnly = false, padding }: PeopleSectionPr
                         transition={dialogFadeTransition}
                       />
                     </Dialog.Overlay>
-                    <Dialog.Content asChild>
+                    <Dialog.Content asChild aria-describedby={undefined}>
                       <motion.div
                         className="fixed inset-0 z-50 flex items-center justify-center p-4"
                         initial={{ opacity: 0, y: 24 }}
@@ -369,7 +366,7 @@ export function PeopleSection({ homePageOnly = false, padding }: PeopleSectionPr
                               </div>
                             )}
                             <div className="min-w-0 flex-1">
-                              <h3 className="text-xl md:text-2xl font-semibold text-foreground">{person.name}</h3>
+                              <Dialog.Title asChild><h3 className="text-xl md:text-2xl font-semibold text-foreground">{person.name}</h3></Dialog.Title>
                               <p className="text-sm md:text-base text-muted-foreground">{person.role}</p>
                             </div>
                             <Dialog.Close asChild>

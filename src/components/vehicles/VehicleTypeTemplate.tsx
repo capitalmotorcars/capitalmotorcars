@@ -1,3 +1,4 @@
+import { useReturnFocus } from '@/components/ui/dialog';
 import * as React from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Link, useSearchParams, useNavigate, useParams } from 'react-router-dom';
@@ -156,15 +157,15 @@ function TestimonialCard({
             'backdrop-blur-sm transition-all duration-300 hover:shadow-md hover:border-accent/30',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2'
           )}
-          aria-label={`Read full review by ${author}`}
         >
-          <div className="flex gap-0.5 mb-3 text-amber-500" aria-label={`${stars} out of 5 stars`}>
+          <div className="flex gap-0.5 mb-3 text-amber-500" role="img" aria-label={`${stars} out of 5 stars`}>
             {Array.from({ length: stars }).map((_, i) => (
               <Star key={i} className="h-4 w-4 fill-current" aria-hidden />
             ))}
           </div>
           <p className="text-sm text-muted-foreground leading-relaxed line-clamp-4 flex-1">{quote}</p>
           <p className="mt-4 text-xs font-semibold text-foreground">{author}</p>
+          <span className="sr-only">Read full review</span>
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>
@@ -176,7 +177,7 @@ function TestimonialCard({
             transition={dialogFadeTransition}
           />
         </Dialog.Overlay>
-        <Dialog.Content asChild>
+        <Dialog.Content asChild aria-describedby={undefined}>
           <motion.div
             className="fixed inset-0 z-50 flex items-center justify-center p-4"
             initial={{ opacity: 0, y: 24 }}
@@ -187,12 +188,12 @@ function TestimonialCard({
             <div className={cn(dialogPanelClass, 'w-full max-w-lg p-6 md:p-8 max-h-[85vh] overflow-y-auto')}>
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0 flex-1">
-                  <div className="flex gap-0.5 mb-3 text-amber-500" aria-label={`${stars} out of 5 stars`}>
+                  <div className="flex gap-0.5 mb-3 text-amber-500" role="img" aria-label={`${stars} out of 5 stars`}>
                     {Array.from({ length: stars }).map((_, i) => (
                       <Star key={i} className="h-4 w-4 fill-current" aria-hidden />
                     ))}
                   </div>
-                  <p className="text-xl font-semibold text-foreground">{author}</p>
+                  <Dialog.Title className="text-xl font-semibold text-foreground">{author}</Dialog.Title>
                 </div>
                 <Dialog.Close asChild>
                   <button type="button" className="shrink-0 rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground" aria-label="Close">
@@ -223,6 +224,7 @@ export function VehicleTypeTemplate({ vehicle }: VehicleTypeTemplateProps) {
   // Store the last clicked brand and vehicle index to cycle through vehicles
   const [lastBrandClick, setLastBrandClick] = React.useState<{brand: string, index: number} | null>(null);
   const { ref: faqRef, isRevealed: faqRevealed } = useScrollReveal();
+  const returnFocus = useReturnFocus();
   const [isContactDialogOpen, setIsContactDialogOpen] = React.useState(false);
   const [selectedBrand, setSelectedBrand] = React.useState<string | null>(null);
   const dealsRef = React.useRef<HTMLDivElement>(null);
@@ -344,7 +346,7 @@ export function VehicleTypeTemplate({ vehicle }: VehicleTypeTemplateProps) {
                       </span>
                     )}
                     {vehicle.year && (
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[10px] font-bold uppercase tracking-widest backdrop-blur-md">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-800 dark:text-blue-400 text-[10px] font-bold uppercase tracking-widest backdrop-blur-md">
                         {vehicle.year}
                       </div>
                     )}
@@ -426,7 +428,7 @@ export function VehicleTypeTemplate({ vehicle }: VehicleTypeTemplateProps) {
                 {/* 4. CTA Button */}
                 <Button
                   onClick={() => setIsContactDialogOpen(true)}
-                  className="col-span-2 p-6 md:p-6 md:col-span-1 h-full rounded-[2rem] bg-accent hover:bg-accent/90 text-accent-foreground text-xl font-black transition-all shadow-xl shadow-accent/20 hover:scale-[1.02] active:scale-[0.98]"
+                  className="col-span-2 p-6 md:p-6 md:col-span-1 h-full rounded-[2rem] bg-accent hover:bg-accent-hover text-accent-foreground text-xl font-black transition-all shadow-xl shadow-accent/20 hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <span className="flex items-center justify-center gap-3 w-full cursor-pointer">
                     {vehicle.ctaText || 'Get Started'}
@@ -441,7 +443,7 @@ export function VehicleTypeTemplate({ vehicle }: VehicleTypeTemplateProps) {
                   <span className="text-[10px] font-black uppercase tracking-[0.4em] text-accent leading-none">
                     Top
                   </span>
-                  <span className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/40 leading-none mt-1">
+                  <span className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground leading-none mt-1">
                     Tier
                   </span>
                 </div>
@@ -524,7 +526,7 @@ export function VehicleTypeTemplate({ vehicle }: VehicleTypeTemplateProps) {
                       }}
                       className={cn(
                         "text-[12px] font-black transition-all tracking-[0.2em] uppercase hover:text-accent",
-                        selectedBrand === brand ? "text-accent" : "text-muted-foreground/40"
+                        selectedBrand === brand ? "text-accent" : "text-muted-foreground"
                       )}
                     >
                       {brand}
@@ -624,7 +626,7 @@ export function VehicleTypeTemplate({ vehicle }: VehicleTypeTemplateProps) {
                       <spec.icon className="w-10 h-10" />
                     </div>
                     <div>
-                      <p className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground/60 mb-1 group-hover:text-accent transition-colors">{spec.label}</p>
+                      <p className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground mb-1 group-hover:text-accent transition-colors">{spec.label}</p>
                       <p className="text-md md:text-xl font-medium text-black dark:text-white tracking-tighter leading-none">
                         {spec.val}
                         {spec.unit && <span className="text-xs font-bold text-accent ml-1 uppercase">{spec.unit}</span>}
@@ -881,7 +883,7 @@ export function VehicleTypeTemplate({ vehicle }: VehicleTypeTemplateProps) {
                   <Button
                     onClick={() => setIsContactDialogOpen(true)}
                     size="lg"
-                    className="h-16 px-10 rounded-2xl bg-accent hover:bg-accent/90 text-accent-foreground text-xl font-black shadow-xl shadow-accent/20 transition-all hover:scale-105 active:scale-95 w-full sm:w-auto"
+                    className="h-16 px-10 rounded-2xl bg-accent hover:bg-accent-hover text-accent-foreground text-xl font-black shadow-xl shadow-accent/20 transition-all hover:scale-105 active:scale-95 w-full sm:w-auto"
                   >
                     Get Started
                     <ArrowRight className="ml-2 w-6 h-6" />
@@ -895,7 +897,7 @@ export function VehicleTypeTemplate({ vehicle }: VehicleTypeTemplateProps) {
                     <Link to="/contact">Contact Support</Link>
                   </Button>
                 </div>
-                <div className="pt-8 flex items-center justify-center gap-6 text-muted-foreground/60">
+                <div className="pt-8 flex items-center justify-center gap-6 text-muted-foreground">
                   <div className="flex items-center gap-2"><Check className="w-5 h-5 text-accent" /> No Hidden Fees</div>
                   <div className="flex items-center gap-2"><Check className="w-5 h-5 text-accent" /> Expert Advice</div>
                 </div>
@@ -926,7 +928,7 @@ export function VehicleTypeTemplate({ vehicle }: VehicleTypeTemplateProps) {
                     <h3 className="font-medium text-xl uppercase tracking-tighter mb-3 text-black dark:text-white group-hover:text-accent transition-colors">
                       {step.title}
                     </h3>
-                    <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 leading-relaxed group-hover:text-muted-foreground transition-colors">
+                    <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground leading-relaxed group-hover:text-muted-foreground transition-colors">
                       {step.description}
                     </p>
                   </div>
@@ -952,7 +954,7 @@ export function VehicleTypeTemplate({ vehicle }: VehicleTypeTemplateProps) {
               transition={dialogFadeTransition}
             />
           </Dialog.Overlay>
-          <Dialog.Content asChild>
+          <Dialog.Content asChild {...returnFocus}>
             <motion.div
               className="fixed inset-0 z-[101] flex items-center justify-center p-4"
               initial={{ opacity: 0, y: 24 }}

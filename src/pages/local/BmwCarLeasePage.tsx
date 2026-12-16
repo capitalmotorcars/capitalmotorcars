@@ -115,7 +115,7 @@ export default function BmwCarLeasePage() {
       <JsonLd data={schemas} />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[hsl(var(--hero-bg))] text-white">
+      <section className="relative overflow-hidden on-dark bg-[hsl(var(--hero-bg))] text-white">
         <BackgroundEffects />
         <div
           className="absolute inset-0 pointer-events-none"
@@ -145,7 +145,7 @@ export default function BmwCarLeasePage() {
 
               <div className="mt-10 flex flex-col sm:flex-row gap-4">
                 <MagneticButton strength={0.35} className="w-full sm:w-auto">
-                  <Button asChild size="lg" className="h-14 px-8 w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-lg glow-blue rounded-full">
+                  <Button asChild size="lg" className="h-14 px-8 w-full sm:w-auto bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-lg glow-blue rounded-full">
                     <Link to="/contact" className="inline-flex items-center gap-2">
                       Request a Custom Quote
                       <ArrowRight className="h-5 w-5" />
@@ -190,7 +190,7 @@ export default function BmwCarLeasePage() {
                     <div className="inline-flex items-center gap-2 rounded-full bg-accent/20 border border-accent/30 backdrop-blur-md px-3 py-1.5 text-xs font-black uppercase tracking-widest text-white mb-3">
                       <Sparkles className="h-3 w-3 text-accent" /> Featured Build
                     </div>
-                    <h3 className="text-3xl font-bold text-white">{featuredBmwVehicles[0].name}</h3>
+                    <h2 className="text-3xl font-bold text-white">{featuredBmwVehicles[0].name}</h2>
                   </div>
                 </div>
               </div>
@@ -233,7 +233,7 @@ export default function BmwCarLeasePage() {
               },
             ].map((feature, i) => (
               <div key={i} className="group relative rounded-[2rem] border border-border dark:border-white/10 bg-card dark:bg-white/[0.02] p-8 md:p-10 shadow-sm transition-all duration-500 hover:border-accent/40 hover:bg-accent/[0.02]">
-                <div className="absolute top-0 right-0 p-8 opacity-5 text-8xl font-black text-accent pointer-events-none transition-transform duration-500 group-hover:scale-110 group-hover:-translate-y-2 group-hover:translate-x-2">
+                <div aria-hidden className="absolute top-0 right-0 p-8 opacity-5 text-8xl font-black text-accent pointer-events-none transition-transform duration-500 group-hover:scale-110 group-hover:-translate-y-2 group-hover:translate-x-2">
                   0{i + 1}
                 </div>
                 <div className="mb-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-accent/10 text-accent transition-transform duration-500 group-hover:scale-110">
@@ -365,7 +365,7 @@ export default function BmwCarLeasePage() {
                       <CheckCircle2 className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="text-xl font-bold text-section mb-1">{item.title}</h4>
+                      <h3 className="text-xl font-bold text-section mb-1">{item.title}</h3>
                       <p className="text-section-muted">{item.desc}</p>
                     </div>
                   </li>
@@ -454,7 +454,7 @@ export default function BmwCarLeasePage() {
               
               <div className="flex flex-col sm:flex-row justify-center gap-5">
                 <MagneticButton strength={0.4}>
-                  <Button asChild size="lg" className="h-16 px-10 bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-lg glow-blue rounded-full w-full sm:w-auto">
+                  <Button asChild size="lg" className="h-16 px-10 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-lg glow-blue rounded-full w-full sm:w-auto">
                     <Link to="/contact">Build Your Quote</Link>
                   </Button>
                 </MagneticButton>

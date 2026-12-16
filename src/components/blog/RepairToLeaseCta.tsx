@@ -58,7 +58,7 @@ export function RepairToLeaseCta({ vehicleModel, className = '' }: RepairToLease
 
       {/* Action Buttons */}
       <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-        <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-black px-6 py-6 rounded-xl shadow-lg hover:shadow-accent/20 transition-all text-base">
+        <Button asChild size="lg" className="bg-accent hover:bg-accent-hover text-accent-foreground font-black px-6 py-6 rounded-xl shadow-lg hover:shadow-accent/20 transition-all text-base">
           <Link to="/trade-in-value" className="inline-flex items-center justify-center gap-2">
             Value Your Trade-In &amp; Get Lease Quote
             <ArrowRight className="w-5 h-5" />

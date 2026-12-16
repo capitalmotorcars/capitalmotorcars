@@ -84,7 +84,7 @@ function ServiceColumn({ service, index, isRevealed }: ServiceColumnProps) {
         {/* Top visual: gradient + icon */}
         <div className="relative  w-full h-[150px] md:h-[150px] lg:h-[200px] overflow-hidden bg-muted/50 dark:bg-white/5">
           <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-accent/10 to-accent/5 dark:from-accent/15 dark:to-accent/10">
-            <Icon className="w-16 h-16 lg:w-20 lg:h-20 text-accent/60 dark:text-accent/70" strokeWidth={1.25} />
+            <Icon className="w-16 h-16 lg:w-20 lg:h-20 text-accent dark:text-accent/70" strokeWidth={1.25} />
           </div>
         </div>
 
@@ -100,7 +100,7 @@ function ServiceColumn({ service, index, isRevealed }: ServiceColumnProps) {
           <Button
             asChild
             size="sm"
-            className="bg-accent hover:bg-accent/90 text-accent-foreground glow-blue w-full text-sm sm:text-sm"
+            className="bg-accent hover:bg-accent-hover text-accent-foreground glow-blue w-full text-sm sm:text-sm"
           >
             <Link to={service.href}>{service.ctaText}</Link>
           </Button>

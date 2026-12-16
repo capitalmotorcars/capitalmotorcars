@@ -248,7 +248,7 @@ export function ContactForm({
   vehicleName,
   serviceTitle,
   onSubmitSuccess,
-  autoCloseAfterMs = 3000,
+  autoCloseAfterMs = 20000,
   onAutoClose,
 }: ContactFormProps) {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -306,6 +306,9 @@ export function ContactForm({
   const selectedService = watch('service');
   const { ref: messageRef, ...messageRegister } = register('message');
 
+  // Focus-on-error follows registration order, so register the fields shown above phone first.
+  register('fullName');
+  register('email');
   const { ref: phoneRef, onChange: onPhoneChange, ...phoneRegister } = register('phone');
 
   useEffect(() => {
@@ -526,7 +529,7 @@ export function ContactForm({
       <div id="contact-form-main" ref={formContentRef} className={cn(compact ? 'space-y-4' : 'grid md:grid-cols-2 gap-5', 'scroll-mt-28')}>
         <div className="space-y-1.5">
           <Label htmlFor="fullName" className="text-sm font-medium">Full Name *</Label>
-          <Input
+          <Input aria-required aria-invalid={!!errors.fullName} aria-describedby={errors.fullName ? "fullName-error" : undefined} autoComplete="name"
             id="fullName"
             {...register('fullName')}
             placeholder="John Smith"
@@ -535,13 +538,13 @@ export function ContactForm({
             )}
           />
           {errors.fullName && (
-            <p className="text-xs text-destructive mt-1">{errors.fullName.message}</p>
+            <p id="fullName-error" role="alert" className="text-xs text-destructive mt-1">{errors.fullName.message}</p>
           )}
         </div>
 
         <div className="space-y-1.5">
           <Label htmlFor="email" className="text-sm font-medium">Email *</Label>
-          <Input
+          <Input aria-required aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} autoComplete="email"
             id="email"
             type="email"
             {...register('email')}
@@ -551,13 +554,13 @@ export function ContactForm({
             )}
           />
           {errors.email && (
-            <p className="text-xs text-destructive mt-1">{errors.email.message}</p>
+            <p id="email-error" role="alert" className="text-xs text-destructive mt-1">{errors.email.message}</p>
           )}
         </div>
 
         <div className="space-y-1.5">
           <Label htmlFor="phone" className="text-sm font-medium">Phone *</Label>
-          <Input
+          <Input aria-required aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-error" : undefined} autoComplete="tel"
             id="phone"
             type="tel"
             {...phoneRegister}
@@ -573,7 +576,7 @@ export function ContactForm({
             )}
           />
           {errors.phone && (
-            <p className="text-xs text-destructive mt-1">{errors.phone.message}</p>
+            <p id="phone-error" role="alert" className="text-xs text-destructive mt-1">{errors.phone.message}</p>
           )}
         </div>
 
@@ -586,7 +589,7 @@ export function ContactForm({
                 setValue('service', value);
               }}
             >
-              <SelectTrigger className="h-11 border-input/60 focus:border-accent focus:ring-2 focus:ring-accent/20">
+              <SelectTrigger id="service" className="h-11 focus:border-accent focus:ring-2 focus:ring-accent/60">
                 <SelectValue placeholder="Select a service" />
               </SelectTrigger>
               <SelectContent>
@@ -603,8 +606,8 @@ export function ContactForm({
 
       <div className="space-y-3">
         <div className="flex flex-col gap-2">
-          <Label className="text-sm font-medium">Quick options</Label>
-          <div className="flex flex-wrap gap-2">
+          <p id="quick-options-label" className="text-sm font-medium leading-none text-foreground dark:text-white">Quick options</p>
+          <div role="group" aria-labelledby="quick-options-label" className="flex flex-wrap gap-2">
             {messageSuggestions.map((suggestion) => {
               const isSelected =
                 suggestion.value === 'trade-in'
@@ -615,11 +618,12 @@ export function ContactForm({
                   key={suggestion.value}
                   type="button"
                   data-quick-action
+                  aria-pressed={isSelected}
                   onClick={() => handleSuggestionSelect(suggestion.value)}
                   className={cn(
                     'px-3 py-1.5 rounded-full text-xs font-semibold border-2 transition-all bg-background/50 backdrop-blur-sm',
                     isSelected
-                      ? 'border-blue-500 bg-blue-500/10 text-blue-600 dark:text-blue-400'
+                      ? 'border-blue-500 bg-blue-500/10 text-blue-700 dark:text-blue-300'
                       : 'border-border/60 hover:border-accent hover:bg-accent/5 text-muted-foreground hover:text-accent'
                   )}
                 >
@@ -634,38 +638,38 @@ export function ContactForm({
       {selectedService === 'trade-in' ? (
         <div className="space-y-5 pt-1">
           <div>
-            <h4 className="text-sm font-semibold text-foreground dark:text-white mb-3">Vehicle Details</h4>
+            <h3 className="text-sm font-semibold text-foreground dark:text-white mb-3">Vehicle Details</h3>
             <div className={compact ? 'space-y-4' : 'grid md:grid-cols-2 lg:grid-cols-3 gap-4'}>
               <div className="space-y-1.5">
                 <Label htmlFor="vin" className="text-sm font-medium">VIN *</Label>
-                <Input id="vin" {...register('vin')} placeholder="e.g. 1HGBH41JXMN109186" className={cn(errors.vin && 'border-destructive')} />
-                {errors.vin && <p className="text-xs text-destructive">{errors.vin.message}</p>}
+                <Input aria-required aria-invalid={!!errors.vin} aria-describedby={errors.vin ? "vin-error" : undefined} id="vin" {...register('vin')} placeholder="e.g. 1HGBH41JXMN109186" className={cn(errors.vin && 'border-destructive')} />
+                {errors.vin && <p id="vin-error" role="alert" className="text-xs text-destructive">{errors.vin.message}</p>}
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="make" className="text-sm font-medium">Make *</Label>
-                <Input id="make" {...register('make')} placeholder="e.g. Toyota" className={cn(errors.make && 'border-destructive')} />
-                {errors.make && <p className="text-xs text-destructive">{errors.make.message}</p>}
+                <Input aria-required aria-invalid={!!errors.make} aria-describedby={errors.make ? "make-error" : undefined} id="make" {...register('make')} placeholder="e.g. Toyota" className={cn(errors.make && 'border-destructive')} />
+                {errors.make && <p id="make-error" role="alert" className="text-xs text-destructive">{errors.make.message}</p>}
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="model" className="text-sm font-medium">Model *</Label>
-                <Input id="model" {...register('model')} placeholder="e.g. Camry" className={cn(errors.model && 'border-destructive')} />
-                {errors.model && <p className="text-xs text-destructive">{errors.model.message}</p>}
+                <Input aria-required aria-invalid={!!errors.model} aria-describedby={errors.model ? "model-error" : undefined} id="model" {...register('model')} placeholder="e.g. Camry" className={cn(errors.model && 'border-destructive')} />
+                {errors.model && <p id="model-error" role="alert" className="text-xs text-destructive">{errors.model.message}</p>}
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="color" className="text-sm font-medium">Color</Label>
-                <Input id="color" {...register('color')} placeholder="e.g. Silver, Black" className={cn(errors.color && 'border-destructive')} />
-                {errors.color && <p className="text-xs text-destructive">{errors.color.message}</p>}
+                <Input aria-invalid={!!errors.color} aria-describedby={errors.color ? "color-error" : undefined} id="color" {...register('color')} placeholder="e.g. Silver, Black" className={cn(errors.color && 'border-destructive')} />
+                {errors.color && <p id="color-error" role="alert" className="text-xs text-destructive">{errors.color.message}</p>}
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="mileage" className="text-sm font-medium">Mileage</Label>
-                <Input id="mileage" {...register('mileage')} type="text" inputMode="numeric" placeholder="e.g. 45,000" className={cn(errors.mileage && 'border-destructive')} />
-                {errors.mileage && <p className="text-xs text-destructive">{errors.mileage.message}</p>}
+                <Input aria-invalid={!!errors.mileage} aria-describedby={errors.mileage ? "mileage-error" : undefined} id="mileage" {...register('mileage')} type="text" inputMode="numeric" placeholder="e.g. 45,000" className={cn(errors.mileage && 'border-destructive')} />
+                {errors.mileage && <p id="mileage-error" role="alert" className="text-xs text-destructive">{errors.mileage.message}</p>}
               </div>
             </div>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-foreground dark:text-white mb-3">Vehicle Condition (check any that apply)</h4>
+            <h3 className="text-sm font-semibold text-foreground dark:text-white mb-3">Vehicle Condition (check any that apply)</h3>
             <div className="flex flex-wrap gap-6">
               {[
                 { key: 'brakes' as const, label: 'Brakes' },
@@ -684,19 +688,19 @@ export function ContactForm({
 
           <div className="grid md:grid-cols-2 gap-6">
             <div>
-              <h4 className="text-sm font-semibold text-foreground dark:text-white mb-2">Exterior Photos (up to {MAX_EXTERIOR})</h4>
+              <h3 className="text-sm font-semibold text-foreground dark:text-white mb-2">Exterior Photos (up to {MAX_EXTERIOR})</h3>
               <input
                 type="file"
                 accept="image/*"
                 multiple
-                className="hidden"
+                className="peer sr-only"
                 id="exterior-photos"
                 onChange={(e) => addFiles(exteriorFiles, setExteriorFiles, e.target.files, MAX_EXTERIOR)}
               />
               <label
                 htmlFor="exterior-photos"
                 className={cn(
-                  'flex flex-col items-center justify-center gap-2 min-h-[100px] rounded-xl border-2 border-dashed cursor-pointer transition-colors',
+                  'peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 flex flex-col items-center justify-center gap-2 min-h-[100px] rounded-xl border-2 border-dashed cursor-pointer transition-colors',
                   'border-border dark:border-white/20 hover:border-accent hover:bg-accent/5'
                 )}
               >
@@ -710,11 +714,12 @@ export function ContactForm({
                     <div key={i} className="relative group">
                       <img src={URL.createObjectURL(f)} alt={`Vehicle exterior upload photo ${i + 1}`} loading="lazy" decoding="async" className="w-14 h-14 object-cover rounded-lg border" />
                       <button
+                        aria-label={`Remove exterior photo ${i + 1}`}
                         type="button"
                         onClick={() => setExteriorFiles((prev) => prev.filter((_, idx) => idx !== i))}
-                        className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center"
                       >
-                        <X className="w-3 h-3" />
+                        <X className="w-3 h-3" aria-hidden />
                       </button>
                     </div>
                   ))}
@@ -722,19 +727,19 @@ export function ContactForm({
               )}
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-foreground dark:text-white mb-2">Interior Photos (up to {MAX_INTERIOR})</h4>
+              <h3 className="text-sm font-semibold text-foreground dark:text-white mb-2">Interior Photos (up to {MAX_INTERIOR})</h3>
               <input
                 type="file"
                 accept="image/*"
                 multiple
-                className="hidden"
+                className="peer sr-only"
                 id="interior-photos"
                 onChange={(e) => addFiles(interiorFiles, setInteriorFiles, e.target.files, MAX_INTERIOR)}
               />
               <label
                 htmlFor="interior-photos"
                 className={cn(
-                  'flex flex-col items-center justify-center gap-2 min-h-[100px] rounded-xl border-2 border-dashed cursor-pointer transition-colors',
+                  'peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 flex flex-col items-center justify-center gap-2 min-h-[100px] rounded-xl border-2 border-dashed cursor-pointer transition-colors',
                   'border-border dark:border-white/20 hover:border-accent hover:bg-accent/5'
                 )}
               >
@@ -748,11 +753,12 @@ export function ContactForm({
                     <div key={i} className="relative group">
                       <img src={URL.createObjectURL(f)} alt={`Vehicle interior upload photo ${i + 1}`} loading="lazy" decoding="async" className="w-14 h-14 object-cover rounded-lg border" />
                       <button
+                        aria-label={`Remove interior photo ${i + 1}`}
                         type="button"
                         onClick={() => setInteriorFiles((prev) => prev.filter((_, idx) => idx !== i))}
-                        className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center"
                       >
-                        <X className="w-3 h-3" />
+                        <X className="w-3 h-3" aria-hidden />
                       </button>
                     </div>
                   ))}
@@ -764,7 +770,7 @@ export function ContactForm({
           <div>
             <Label htmlFor="salesAgent" className="text-sm font-medium">Sales Agent *</Label>
             <Select value={watch('salesAgent')} onValueChange={(v) => setValue('salesAgent', v)}>
-              <SelectTrigger className={cn(errors.salesAgent && 'border-destructive', 'mt-1.5')}>
+              <SelectTrigger aria-required aria-invalid={!!errors.salesAgent} aria-describedby={errors.salesAgent ? "salesAgent-error" : undefined} id="salesAgent" className={cn(errors.salesAgent && 'border-destructive', 'mt-1.5')}>
                 <SelectValue placeholder="Select your sales agent" />
               </SelectTrigger>
               <SelectContent>
@@ -775,13 +781,13 @@ export function ContactForm({
                 ))}
               </SelectContent>
             </Select>
-            {errors.salesAgent && <p className="text-xs text-destructive mt-1">{errors.salesAgent.message}</p>}
+            {errors.salesAgent && <p id="salesAgent-error" role="alert" className="text-xs text-destructive mt-1">{errors.salesAgent.message}</p>}
           </div>
         </div>
       ) : (
         <div className="space-y-3">
           <Label htmlFor="message" className="text-sm font-medium">Message</Label>
-          <Textarea
+          <Textarea aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined}
             id="message"
             {...messageRegister}
             ref={(e) => {
@@ -795,7 +801,7 @@ export function ContactForm({
             )}
           />
           {errors.message && (
-            <p className="text-xs text-destructive mt-1">{errors.message.message}</p>
+            <p id="message-error" role="alert" className="text-xs text-destructive mt-1">{errors.message.message}</p>
           )}
         </div>
       )}
@@ -809,7 +815,7 @@ export function ContactForm({
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="w-full min-h-[44px] h-11 bg-accent hover:bg-accent/90 text-accent-foreground font-medium md:hover:scale-[1.01] transition-all duration-150"
+        className="w-full min-h-[44px] h-11 bg-accent hover:bg-accent-hover text-accent-foreground font-medium md:hover:scale-[1.01] transition-all duration-150"
       >
         {isSubmitting ? (
           <>

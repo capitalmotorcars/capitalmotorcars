@@ -124,9 +124,18 @@ export default function BrandsPage() {
 
       <section className="pt-16 lg:pt-20  ">
         <div id="brands" className="relative h-full flex flex-col ">
-          {/* Top half: Blurred background */}
-          <div className="absolute top-0 left-0 right-0 h-[30vh] md:h-[45vh] overflow-hidden">
-            <motion.img
+          <div className="absolute inset-0 bg-white dark:bg-[hsl(0,0%,4%)]" aria-hidden />
+
+          {/* Content */}
+          <div
+            ref={ref}
+            className={cn('relative z-10 flex-1 flex flex-col dark:bg-white/[0.02]', 'scroll-reveal', isRevealed && 'revealed')}
+          >
+            {/* Title and Filters */}
+            <div className="relative z-50 w-full min-h-[30vh] md:min-h-[45vh] pt-24 md:pt-32 pb-8 px-4 lg:px-8 flex flex-col items-center justify-center">
+              {/* Photo band: sized by the text it sits behind, so white text never runs past it */}
+              <div className="absolute inset-0 -z-10 overflow-hidden bg-black" aria-hidden>
+                <motion.img
               initial={{ scale: 1.1, opacity: 0 }}
               animate={{ scale: 1.05, opacity: 1 }}
               transition={{ duration: 1.2, ease: "easeOut" }}
@@ -135,35 +144,10 @@ export default function BrandsPage() {
               className="w-full h-full object-cover object-center blur-[1.5px]"
               aria-hidden
             />
-          </div>
-          {/* Dark overlay on top half for text readability */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            className="absolute top-0 left-0 right-0 h-[30vh] md:h-[45vh] bg-gradient-to-b from-black/40 via-black/20 to-transparent"
-            aria-hidden
-          />
-
-          {/* Gradient fade to bottom content */}
-          <div
-            className="absolute top-[17vh] md:top-[22.5vh] left-0 right-0 h-[17vh] md:h-[22.5vh] bg-gradient-to-b from-transparent via-white/20 to-white dark:to-[hsl(0,0%,4%)]"
-            aria-hidden
-          />
-
-          {/* Bottom half: White background */}
-          <div
-            className="absolute top-[30vh] md:top-[45vh] left-0 right-0 bottom-0 bg-white dark:bg-[hsl(0,0%,4%)]"
-            aria-hidden
-          />
-
-          {/* Content */}
-          <div
-            ref={ref}
-            className={cn('relative z-10 flex-1 flex flex-col dark:bg-white/[0.02]', 'scroll-reveal', isRevealed && 'revealed')}
-          >
-            {/* Title and Filters */}
-            <div className="relative z-50 mx-auto min-h-[30vh] md:min-h-[45vh] pt-24 md:pt-32 pb-8 px-4 lg:px-8 flex flex-col items-center justify-center">
+                <div className="absolute inset-0 bg-black/50" />
+                {/* Soft fade, kept inside the bottom padding so it never sits behind text */}
+                <div className="absolute inset-x-0 bottom-0 h-7 bg-gradient-to-b from-transparent to-white dark:to-[hsl(0,0%,4%)]" />
+              </div>
               <motion.h1
                 {...fadeInUp}
                 transition={{ ...fadeInUp.transition, delay: 0.1 }}
@@ -228,12 +212,14 @@ export default function BrandsPage() {
                     return (
                       <button
                         key={category.id}
+                        type="button"
+                        aria-pressed={isActive}
                         onClick={() => setActiveCategory(category.id)}
                         className={cn(
                           'relative px-2 py-1.5 sm:px-4 sm:py-2 xl:px-6 xl:py-3 text-xs xl:text-xl font-bold transition-colors',
                           isActive
                             ? 'text-white'
-                            : 'text-white/70 hover:text-white'
+                            : 'text-white/85 hover:text-white'
                         )}
                       >
                         {category.label}
@@ -278,7 +264,7 @@ export default function BrandsPage() {
                         <div className="flex items-center justify-center p-4 sm:p-6 mb-3 sm:mb-4 rounded-lg bg-muted dark:bg-white/90 w-full max-w-[160px] sm:max-w-[180px] md:max-w-[200px] xl:max-w-[220px] min-h-[100px] sm:min-h-[120px] md:min-h-[140px] xl:min-h-[160px] group-hover:bg-accent/10 dark:group-hover:bg-white transition-colors">
                           <img
                             src={brand.logo}
-                            alt={brand.name}
+                            alt=""
                             loading="lazy"
                             decoding="async"
                             className="h-12 sm:h-16 md:h-20 xl:h-24 w-auto object-contain transition-transform group-hover:scale-110"
@@ -296,7 +282,7 @@ export default function BrandsPage() {
                     <Button
                       asChild
                       size="lg"
-                      className="h-12 sm:h-14 xl:h-16 rounded-lg xl:rounded-xl border border-accent/40 bg-accent hover:bg-accent/90 hover:border-accent text-accent-foreground font-semibold xl:font-bold px-8 sm:px-10 xl:px-12 text-sm sm:text-base xl:text-lg glow-blue shadow-[0_2px_12px_hsl(214_77%_50%_/_0.25)] hover:shadow-[0_4px_18px_hsl(214_77%_55%_/_0.45)]"
+                      className="h-12 sm:h-14 xl:h-16 rounded-lg xl:rounded-xl border border-accent/40 bg-accent hover:bg-accent-hover hover:border-accent text-accent-foreground font-semibold xl:font-bold px-8 sm:px-10 xl:px-12 text-sm sm:text-base xl:text-lg glow-blue shadow-[0_2px_12px_hsl(214_77%_50%_/_0.25)] hover:shadow-[0_4px_18px_hsl(214_77%_55%_/_0.45)]"
                     >
                       <Link to="/contact" className="flex items-center justify-center gap-2 xl:gap-3">
                         Contact Us
