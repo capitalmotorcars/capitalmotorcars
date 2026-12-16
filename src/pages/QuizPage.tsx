@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
@@ -63,12 +63,12 @@ function QuizResults({ result, answers, setIsCompleted, setCurrentQuestionIndex 
               <span className="text-accent font-black tracking-[0.4em] uppercase text-[10px] mb-3 block">
                 Vehicle Details
               </span>
-              <h2 className="text-2xl md:text-4xl font-black tracking-tighter text-foreground uppercase mb-6">
+              <h1 className="text-2xl md:text-4xl font-black tracking-tighter text-foreground uppercase mb-6">
                 {selectedVehicle.year} {selectedVehicle.brand} <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-blue-600">
                   {selectedVehicle.name}
                 </span>
-              </h2>
+              </h1>
             </motion.div>
           </div>
 
@@ -96,7 +96,7 @@ function QuizResults({ result, answers, setIsCompleted, setCurrentQuestionIndex 
               className="space-y-8"
             >
               <div>
-                <h3 className="text-xl font-black text-foreground uppercase mb-4">Overview</h3>
+                <h2 className="text-xl font-black text-foreground uppercase mb-4">Overview</h2>
                 <p className="text-muted-foreground leading-relaxed italic">
                   "{selectedVehicle.whyFits}"
                 </p>
@@ -104,7 +104,7 @@ function QuizResults({ result, answers, setIsCompleted, setCurrentQuestionIndex 
 
               {selectedVehicle.startingPrice && (
                 <div>
-                  <h3 className="text-xl font-black text-foreground uppercase mb-4">Pricing</h3>
+                  <h2 className="text-xl font-black text-foreground uppercase mb-4">Pricing</h2>
                   <div className="flex items-baseline gap-2">
                     <span className="text-3xl font-bold text-accent">${selectedVehicle.startingPrice}</span>
                     <span className="text-lg text-muted-foreground font-medium">/month</span>
@@ -114,7 +114,7 @@ function QuizResults({ result, answers, setIsCompleted, setCurrentQuestionIndex 
 
               {selectedVehicle.highlights && selectedVehicle.highlights.length > 0 && (
                 <div>
-                  <h3 className="text-xl font-black text-foreground uppercase mb-4">Key Features</h3>
+                  <h2 className="text-xl font-black text-foreground uppercase mb-4">Key Features</h2>
                   <div className="space-y-3">
                     {selectedVehicle.highlights.map((highlight: string, index: number) => (
                       <div key={index} className="flex items-center gap-3">
@@ -129,7 +129,7 @@ function QuizResults({ result, answers, setIsCompleted, setCurrentQuestionIndex 
               <div className="flex gap-4 pt-6">
                 <Button
                   onClick={() => navigate(`/vehicles/${selectedVehicle.slug}`)}
-                  className="flex-1 h-12 rounded-xl bg-accent hover:bg-accent/90 text-accent-foreground font-black tracking-wide uppercase text-xs shadow-lg"
+                  className="flex-1 h-12 rounded-xl bg-accent hover:bg-accent-hover text-accent-foreground font-black tracking-wide uppercase text-xs shadow-lg"
                 >
                   View More Details
                 </Button>
@@ -155,16 +155,16 @@ function QuizResults({ result, answers, setIsCompleted, setCurrentQuestionIndex 
               <div className="w-20 h-20 bg-yellow-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
                 <DollarSign className="w-10 h-10 text-yellow-500" />
               </div>
-              <h3 className="text-2xl font-black text-foreground uppercase mb-4">
-                Budget Too <span className="text-yellow-500">Low</span>
-              </h3>
+              <h1 className="text-2xl font-black text-foreground uppercase mb-4">
+                Budget Too <span className="text-yellow-800 dark:text-yellow-400">Low</span>
+              </h1>
               <p className="text-lg text-muted-foreground leading-relaxed mb-6">
                 We don't have any vehicles available in your selected budget range. 
                 Please consider adjusting your budget to see more options.
               </p>
               {result.suggestedBudgetRange && (
                 <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-6 mb-8">
-                  <p className="text-lg font-bold text-yellow-700 dark:text-yellow-400">
+                  <p className="text-lg font-bold text-yellow-800 dark:text-yellow-400">
                     💡 {result.suggestedBudgetRange.message}
                   </p>
                 </div>
@@ -174,7 +174,7 @@ function QuizResults({ result, answers, setIsCompleted, setCurrentQuestionIndex 
                   setIsCompleted(false);
                   setCurrentQuestionIndex(4); 
                 }}
-                className="h-12 px-8 bg-yellow-500 hover:bg-yellow-600 text-white font-black uppercase tracking-widest text-xs rounded-xl"
+                className="h-12 px-8 bg-yellow-500 hover:bg-yellow-400 text-black font-black uppercase tracking-widest text-xs rounded-xl"
               >
                 Adjust Budget
               </Button>
@@ -191,12 +191,12 @@ function QuizResults({ result, answers, setIsCompleted, setCurrentQuestionIndex 
               <span className="text-accent font-black tracking-[0.4em] uppercase text-[10px] mb-3 block">
                 Your Perfect Match
               </span>
-              <h2 className="text-2xl md:text-4xl font-black tracking-tighter text-foreground uppercase mb-6">
+              <h1 className="text-2xl md:text-4xl font-black tracking-tighter text-foreground uppercase mb-6">
                 Everything points to <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-blue-600">
                   {result.intent}
                 </span>
-              </h2>
+              </h1>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                 Based on your lifestyle and preferences, we've curated the top {result.vehicles.length} models that define {result.intent.toLowerCase()}.
               </p>
@@ -232,9 +232,9 @@ function QuizResults({ result, answers, setIsCompleted, setCurrentQuestionIndex 
                     <div className="w-full md:w-1/2 p-6 md:p-8 flex flex-col h-full bg-background/50 border-t md:border-t-0 md:border-l border-border/20">
                       <div>
                         <span className="text-xs font-bold text-accent uppercase tracking-widest mb-1.5 block">{vehicle.year} {vehicle.brand}</span>
-                        <h3 className="text-2xl md:text-3xl font-black text-foreground tracking-tight leading-none group-hover:text-accent transition-colors duration-300">
+                        <h2 className="text-2xl md:text-3xl font-black text-foreground tracking-tight leading-none group-hover:text-accent transition-colors duration-300">
                           {vehicle.name}
-                        </h3>
+                        </h2>
                         {vehicle.startingPrice && (
                           <div className="flex items-baseline gap-1 mt-3 mb-5">
                             <span className="text-3xl font-black text-accent">${vehicle.startingPrice}</span>
@@ -258,7 +258,7 @@ function QuizResults({ result, answers, setIsCompleted, setCurrentQuestionIndex 
                       <div className="flex flex-col sm:flex-row gap-3 mt-auto">
                         <Button
                           onClick={() => navigate(`/vehicles/${vehicle.slug}`)}
-                          className="flex-1 h-12 rounded-xl bg-accent hover:bg-accent/90 text-accent-foreground font-black tracking-wide uppercase text-xs shadow-lg shadow-accent/20 transition-all"
+                          className="flex-1 h-12 rounded-xl bg-accent hover:bg-accent-hover text-accent-foreground font-black tracking-wide uppercase text-xs shadow-lg shadow-accent/20 transition-all"
                         >
                           View Details <ArrowRight className="ml-2 w-4 h-4" />
                         </Button>
@@ -300,9 +300,9 @@ function QuizResults({ result, answers, setIsCompleted, setCurrentQuestionIndex 
                   <div className="p-8 md:p-10 flex flex-col h-full gap-4">
                     <div>
                       <span className="text-xs font-bold text-accent uppercase tracking-widest mb-2 block">{vehicle.year} {vehicle.brand}</span>
-                      <h3 className="text-2xl font-black text-foreground tracking-tight leading-none group-hover:text-accent transition-colors duration-300">
+                      <h2 className="text-2xl font-black text-foreground tracking-tight leading-none group-hover:text-accent transition-colors duration-300">
                         {vehicle.name}
-                      </h3>
+                      </h2>
                       {vehicle.startingPrice && (
                         <div className="flex items-baseline gap-1 mt-3">
                           <span className="text-2xl font-bold text-accent">${vehicle.startingPrice}</span>
@@ -331,7 +331,7 @@ function QuizResults({ result, answers, setIsCompleted, setCurrentQuestionIndex 
                     <div className="flex flex-col gap-3 pt-6 mt-6 border-t border-border/50">
                       <Button
                         onClick={() => navigate(`/vehicles/${vehicle.slug}`)}
-                        className="w-full h-12 rounded-xl bg-accent hover:bg-accent/90 text-accent-foreground font-black tracking-wide uppercase text-xs shadow-lg shadow-accent/20 transition-all"
+                        className="w-full h-12 rounded-xl bg-accent hover:bg-accent-hover text-accent-foreground font-black tracking-wide uppercase text-xs shadow-lg shadow-accent/20 transition-all"
                       >
                         View Details <ArrowRight className="ml-2 w-4 h-4" />
                       </Button>
@@ -357,9 +357,9 @@ function QuizResults({ result, answers, setIsCompleted, setCurrentQuestionIndex 
                       <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner border border-accent/20">
                         <Lock className="w-7 h-7 text-accent" />
                       </div>
-                      <h3 className="text-2xl font-black tracking-tighter text-foreground uppercase mb-3">
+                      <h2 className="text-2xl font-black tracking-tighter text-foreground uppercase mb-3">
                         Unlock More Results
-                      </h3>
+                      </h2>
                       <p className="text-sm text-muted-foreground mb-8 leading-relaxed">
                         Enter your details below to instantly unlock your {result.vehicles.length - 1} runner-up matches and see exclusive unadvertised specials.
                       </p>
@@ -408,7 +408,7 @@ function QuizResults({ result, answers, setIsCompleted, setCurrentQuestionIndex 
                   className="text-center py-10"
                 >
                   <div className="w-20 h-20 bg-green-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <CheckCircle2 className="w-10 h-10 text-green-500" />
+                    <CheckCircle2 className="w-10 h-10 text-green-700 dark:text-green-400" />
                   </div>
                   <h2 className="text-3xl font-black tracking-tighter text-foreground uppercase mb-4">
                     Thank you. <span className="text-accent italic">You're all set.</span>
@@ -424,7 +424,7 @@ function QuizResults({ result, answers, setIsCompleted, setCurrentQuestionIndex 
                         // Reset quiz to start
                         window.location.reload();
                       }}
-                      className="h-12 px-8 rounded-xl bg-accent hover:bg-accent/90 text-accent-foreground font-black tracking-wide uppercase text-xs shadow-lg"
+                      className="h-12 px-8 rounded-xl bg-accent hover:bg-accent-hover text-accent-foreground font-black tracking-wide uppercase text-xs shadow-lg"
                     >
                       Continue
                     </Button>
@@ -474,6 +474,20 @@ function QuizResults({ result, answers, setIsCompleted, setCurrentQuestionIndex 
   );
 }
 
+/** Takes focus when a new question replaces the old one, so it is read out. */
+function QuestionHeading({ focusOnMount, children }: { focusOnMount: boolean; children: React.ReactNode }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  const shouldFocus = useRef(focusOnMount);
+  useEffect(() => {
+    if (shouldFocus.current) ref.current?.focus({ preventScroll: true });
+  }, []);
+  return (
+    <h1 ref={ref} tabIndex={-1} className="outline-none text-2xl md:text-4xl font-black text-foreground mb-8 tracking-tighter uppercase leading-none">
+      {children}
+    </h1>
+  );
+}
+
 export default function QuizPage() {
   const navigate = useNavigate();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -492,6 +506,7 @@ export default function QuizPage() {
     loadVehicles();
   }, []);
 
+  const hasAnswered = Object.keys(answers).length > 0 || currentQuestionIndex > 0;
   const currentQuestion = QUIZ_QUESTIONS[currentQuestionIndex];
   const progress = ((currentQuestionIndex + (isCompleted ? 1 : 0)) / QUIZ_QUESTIONS.length) * 100;
 
@@ -596,14 +611,21 @@ export default function QuizPage() {
         <div className="w-full max-w-2xl">
           <div className="mb-8">
             <div className="flex items-center justify-between py-8">
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
                 Step {currentQuestionIndex + 1} of {QUIZ_QUESTIONS.length}
               </span>
               <span className="text-[10px] font-black uppercase tracking-[0.2em] text-accent">
                 {Math.round(progress)}% Complete
               </span>
             </div>
-            <div className="h-1 bg-border rounded-full overflow-hidden">
+            <div
+              role="progressbar"
+              aria-label="Quiz progress"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(progress)}
+              className="h-1 bg-border rounded-full overflow-hidden"
+            >
               <motion.div
                 className="h-full bg-accent rounded-full"
                 initial={{ width: 0 }}
@@ -622,9 +644,7 @@ export default function QuizPage() {
               transition={{ duration: 0.4, ease: 'backOut' }}
               className="relative"
             >
-              <h2 className="text-2xl md:text-4xl font-black text-foreground mb-8 tracking-tighter uppercase leading-none">
-                {currentQuestion.question}
-              </h2>
+              <QuestionHeading focusOnMount={hasAnswered}>{currentQuestion.question}</QuestionHeading>
               {currentQuestion.multiSelect && (
                 <p className="text-sm text-accent font-bold uppercase tracking-widest mb-10">Select all that apply</p>
               )}
@@ -643,6 +663,8 @@ export default function QuizPage() {
                   return (
                     <motion.button
                       key={answer.id}
+                      type="button"
+                      aria-pressed={isSelected}
                       onClick={() => handleAnswerSelect(answer.id)}
                       className={cn(
                         'w-full p-5 md:p-6 rounded-[1.5rem] border-2 transition-all duration-300 text-left group relative flex items-center gap-5',
@@ -665,14 +687,14 @@ export default function QuizPage() {
                         <Icon className="w-6 h-6" />
                       </div>
                       <div className="flex-1">
-                        <h3
+                        <span
                           className={cn(
-                            'text-lg font-black uppercase tracking-tight transition-colors',
+                            'block text-lg font-black uppercase tracking-tight transition-colors',
                             isSelected ? 'text-accent' : 'text-foreground'
                           )}
                         >
                           {answer.label}
-                        </h3>
+                        </span>
                         {answer.description && (
                           <p className="text-sm text-muted-foreground font-medium">
                             {answer.description}
@@ -716,7 +738,7 @@ export default function QuizPage() {
                   onClick={handleNext}
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="flex items-center gap-2 h-12 px-8 bg-accent hover:bg-accent/90 text-accent-foreground font-black uppercase tracking-widest text-[10px] rounded-xl transition-all shadow-lg shadow-accent/30"
+                  className="flex items-center gap-2 h-12 px-8 bg-accent hover:bg-accent-hover text-accent-foreground font-black uppercase tracking-widest text-[10px] rounded-xl transition-all shadow-lg shadow-accent/30"
                 >
                   <span>{currentQuestionIndex === QUIZ_QUESTIONS.length - 1 ? 'Get Results' : 'Next'}</span>
                   <ChevronRight className="w-4 h-4" />

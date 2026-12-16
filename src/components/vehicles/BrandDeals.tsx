@@ -45,7 +45,7 @@ function DealCard({ deal, index, onClaim }: { deal: any; index: number; onClaim:
                     </div>
                 )}
                 <div className="absolute top-4 right-4 z-20">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white text-[10px] font-bold uppercase tracking-widest shadow-xl">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-white text-[10px] font-bold uppercase tracking-widest shadow-xl">
                         <Star className="w-3 h-3 fill-accent text-accent" />
                         Special Offer
                     </span>
@@ -75,16 +75,16 @@ function DealCard({ deal, index, onClaim }: { deal: any; index: number; onClaim:
 
                     <div className="grid grid-cols-2 gap-4 pt-2 border-t border-border/50">
                         <div className="flex items-center gap-2">
-                            <CreditCard className="w-3 h-3 text-accent/70" />
+                            <CreditCard className="w-3 h-3 text-accent" />
                             <div className="flex flex-col">
-                                <span className="text-[8px] uppercase font-bold text-muted-foreground/70">Down</span>
+                                <span className="text-[8px] uppercase font-bold text-muted-foreground">Down</span>
                                 <span className="text-xs font-bold text-foreground">${deal.down_payment}</span>
                             </div>
                         </div>
                         <div className="flex items-center gap-2">
-                            <Calendar className="w-3 h-3 text-accent/70" />
+                            <Calendar className="w-3 h-3 text-accent" />
                             <div className="flex flex-col">
-                                <span className="text-[8px] uppercase font-bold text-muted-foreground/70">Term</span>
+                                <span className="text-[8px] uppercase font-bold text-muted-foreground">Term</span>
                                 <span className="text-xs font-bold text-foreground">{deal.lease_term} Mos</span>
                             </div>
                         </div>
@@ -93,7 +93,7 @@ function DealCard({ deal, index, onClaim }: { deal: any; index: number; onClaim:
 
                 <Button
                     size="sm"
-                    className="w-full h-10 rounded-lg bg-accent hover:bg-accent/90 text-accent-foreground font-black tracking-wide uppercase text-[10px] shadow-lg shadow-accent/20 hover:shadow-accent/40 transition-all cursor-pointer"
+                    className="w-full h-10 rounded-lg bg-accent hover:bg-accent-hover text-accent-foreground font-black tracking-wide uppercase text-[10px] shadow-lg shadow-accent/20 hover:shadow-accent/40 transition-all cursor-pointer"
                     onClick={() => onClaim(deal)}
                 >
                     Claim Offer <ArrowRight className="ml-2 w-3 h-3" />

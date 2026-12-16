@@ -214,7 +214,7 @@ export default function CarKeyReplacementPage() {
                     <h3 className="font-black text-xl uppercase tracking-tighter mb-3 text-black dark:text-white group-hover:text-accent transition-colors">
                       {step.title}
                     </h3>
-                    <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 leading-relaxed group-hover:text-muted-foreground transition-colors">
+                    <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground leading-relaxed group-hover:text-muted-foreground transition-colors">
                       {step.description}
                     </p>
                   </div>

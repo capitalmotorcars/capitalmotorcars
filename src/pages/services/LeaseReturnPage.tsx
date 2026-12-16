@@ -242,7 +242,7 @@ export default function LeaseReturnPage() {
                   </div>
                   <div>
                     <h3 className="font-black text-xl uppercase tracking-tighter mb-3 text-black dark:text-white group-hover:text-accent transition-colors">{step.title}</h3>
-                    <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 leading-relaxed group-hover:text-muted-foreground transition-colors">{step.description}</p>
+                    <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground leading-relaxed group-hover:text-muted-foreground transition-colors">{step.description}</p>
                   </div>
                 </div>
               </div>
@@ -295,7 +295,7 @@ export default function LeaseReturnPage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="p-8 md:p-12 rounded-[2.5rem] bg-red-500/5 border-2 border-red-500/10 dark:border-red-500/20">
-              <h3 className="text-xl font-black uppercase text-red-500 mb-8 flex items-center gap-3">
+              <h3 className="text-xl font-black uppercase text-red-700 dark:text-red-400 mb-8 flex items-center gap-3">
                 <span className="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center text-sm">X</span>
                 Without Guidance
               </h3>
@@ -307,7 +307,7 @@ export default function LeaseReturnPage() {
                   'Disposition fee paid without knowing it could be waived',
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-4 text-muted-foreground">
-                    <ArrowRight className="w-5 h-5 text-red-500/50 mt-1 shrink-0" />
+                    <ArrowRight className="w-5 h-5 text-red-700 dark:text-red-400/50 mt-1 shrink-0" />
                     <span>{item}</span>
                   </li>
                 ))}

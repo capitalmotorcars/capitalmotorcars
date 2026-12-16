@@ -35,16 +35,18 @@
 
     /* Accent Blue #1F6AE1 - CDK green replacement
        ONLY: CTAs, active states, links, small highlights */
-    --accent: 214 77% 50%;
+    --accent: 214 77% 41%;
+    --accent-solid: 214 77% 47%;
     --accent-foreground: 0 0% 100%;
-    --accent-hover: 214 77% 46%;
+    --accent-hover: 214 77% 41%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 72% 45%;
+    --destructive-text: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
 
     /* Borders - Neutral */
     --border: 220 13% 91%;
-    --input: 220 13% 91%;
+    --input: 215 12% 52%;
     --ring: 214 77% 50%;
 
     --radius: 0.5rem;
@@ -90,17 +92,31 @@
     --muted-foreground: 214 32% 75%;
 
     /* Lightened from 50% to 62% for WCAG AA contrast (4.5:1) on dark backgrounds */
-    --accent: 214 77% 62%;
+    --accent: 214 85% 70%;
+    --accent-solid: 214 77% 46%;
+    --accent-hover: 214 77% 41%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 62% 30%;
+    --destructive: 0 62% 40%;
+    --destructive-text: 0 90% 74%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 210 50% 25%;
-    --input: 210 50% 25%;
+    --input: 210 15% 52%;
     --ring: 214 77% 62%;
     --section-divider-fill: 0 0% 3%;
   }
+}
+
+/* Always-dark bands (heroes): use the dark-theme accent text there in light mode too, but not inside light cards. */
+.on-dark {
+  --accent: 214 85% 70%;
+  --ring: 214 85% 70%;
+}
+
+html:not(.dark) .on-dark :is(.glass-card-theme, .form-card-theme, .bg-card, .bg-white, .bg-background) {
+  --accent: 214 77% 41%;
+  --ring: 214 77% 41%;
 }
 
 /* Theme-aware utilities: use these so light/dark mode works everywhere (outside @layer to avoid circular @apply) */
@@ -146,8 +162,8 @@
 
 .form-card-theme input,
 .form-card-theme textarea {
-  @apply bg-muted border-border text-foreground;
-  @apply dark:bg-white/10 dark:border-white/25 dark:text-white;
+  @apply bg-muted border-input text-foreground;
+  @apply dark:bg-white/10 dark:text-white;
 }
 
 .form-card-theme input::placeholder,
@@ -157,7 +173,7 @@
 
 .dark .form-card-theme input::placeholder,
 .dark .form-card-theme textarea::placeholder {
-  color: hsl(0 0% 100% / 0.6);
+  color: hsl(0 0% 100% / 0.75);
 }
 
 .form-card-theme .text-muted-foreground {
@@ -169,7 +185,7 @@
 }
 
 .form-card-theme button:not([type=submit]):not([data-quick-action]) {
-  @apply bg-muted border-border text-foreground dark:bg-white/10 dark:border-white/25 dark:text-white;
+  @apply bg-muted border-input text-foreground dark:bg-white/10 dark:text-white;
 }
 
 .form-card-theme button[data-placeholder] {
@@ -177,7 +193,7 @@
 }
 
 .dark .form-card-theme button[data-placeholder] {
-  color: hsl(0 0% 100% / 0.6);
+  color: hsl(0 0% 100% / 0.75);
 }
 
 .form-card-theme input:focus-visible,
@@ -223,6 +239,8 @@
 
   html {
     scroll-behavior: smooth;
+    /* Keep focused/anchored content clear of the fixed header */
+    scroll-padding-top: 7rem;
     overflow-x: clip;
     @apply bg-muted dark:bg-[hsl(0_0%_4%)];
   }
@@ -1480,5 +1498,29 @@
 
   .animate-check-draw {
     stroke-dashoffset: 0;
+  }
+}
+/* Accessibility: visible keyboard focus everywhere (components may override with a ring) */
+@layer base {
+  :where(a, button, input, select, textarea, summary, [role='button'], [tabindex]):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+/* Accessibility: honor the visitor's "reduce motion" setting site-wide */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

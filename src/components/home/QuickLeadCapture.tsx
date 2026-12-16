@@ -161,7 +161,7 @@ export function QuickLeadCapture() {
                 </Select>
               </div>
 
-              <Button type="submit" disabled={isSubmitting} className="w-full bg-accent hover:bg-accent/90">
+              <Button type="submit" disabled={isSubmitting} className="w-full bg-accent hover:bg-accent-hover">
                 Request a Call
               </Button>
               <p className="text-xs text-muted-foreground">

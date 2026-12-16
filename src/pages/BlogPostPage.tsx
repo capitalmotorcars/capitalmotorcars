@@ -216,14 +216,14 @@ function BlogCtaBlock({ variant }: { variant: 'mid' | 'end' }) {
     <div className="my-10 overflow-hidden rounded-3xl border border-accent/20 bg-accent/[0.06] shadow-[0_0_40px_-20px_rgba(59,130,246,0.35)]">
       <div className="p-6 sm:p-8 md:p-10">
         <p className="text-[11px] font-black uppercase tracking-[0.28em] text-accent">{eyebrow}</p>
-        <h3 className="mt-3 text-2xl sm:text-3xl font-black tracking-tight text-foreground">
+        <h2 className="mt-3 text-2xl sm:text-3xl font-black tracking-tight text-foreground">
           {title}
-        </h3>
+        </h2>
         <p className="mt-3 text-muted-foreground leading-relaxed">
           {description}
         </p>
         <div className="mt-6 flex flex-col sm:flex-row gap-3">
-          <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 py-6 rounded-xl">
+          <Button asChild className="bg-accent hover:bg-accent-hover text-accent-foreground font-semibold px-8 py-6 rounded-xl">
             <Link to="/contact" className="inline-flex items-center gap-2">
               Schedule a Call
               <Phone className="w-4 h-4" />
@@ -252,7 +252,7 @@ function BlogTableOfContents({ content }: { content: string }) {
 
   return (
     <div className="mb-10 p-8 rounded-3xl border border-accent/10 bg-accent/[0.02] shadow-sm">
-      <h4 className="text-sm font-black uppercase tracking-[0.2em] text-accent mb-6">Table of Contents</h4>
+      <h2 className="text-sm font-black uppercase tracking-[0.2em] text-accent mb-6">Table of Contents</h2>
       <ul className="space-y-3">
         {headings.map((heading, i) => (
           <li key={i} className="flex items-start gap-3 group">
@@ -390,12 +390,12 @@ function BlogContent({ content }: { content: string }) {
       const rows = tableLines.slice(2).map(row => row.split('|').map(cell => cell.trim()).filter(Boolean));
 
       blocks.push(
-        <div key={key++} className="overflow-x-auto my-8 border border-accent/20 rounded-2xl shadow-sm">
+        <div key={key++} tabIndex={0} role="region" aria-label="Comparison table" className="overflow-x-auto my-8 border border-accent/20 rounded-2xl shadow-sm">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-accent/[0.03] border-b border-accent/10">
                 {headers.map((header, idx) => (
-                  <th key={idx} className="p-4 text-sm font-bold tracking-wider text-foreground uppercase">
+                  <th key={idx} scope="col" className="p-4 text-sm font-bold tracking-wider text-foreground uppercase">
                     {header}
                   </th>
                 ))}
@@ -682,7 +682,7 @@ export default function BlogPostPage() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2 self-stretch sm:self-auto justify-between sm:justify-end border-t sm:border-t-0 pt-2 sm:pt-0 border-accent/10">
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-800 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">
                       <CheckCircle2 className="w-3 h-3" />
                       <span>Fact-Checked Active Lease Terms</span>
                     </div>
@@ -762,7 +762,7 @@ export default function BlogPostPage() {
                       </p>
                     </div>
                     <div className="shrink-0 flex flex-col sm:flex-row gap-3 w-full md:w-auto">
-                      <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-white font-bold rounded-2xl shadow-lg px-6 py-6 text-base">
+                      <Button asChild size="lg" className="bg-accent hover:bg-accent-hover text-white font-bold rounded-2xl shadow-lg px-6 py-6 text-base">
                         <Link to="/contact" className="flex items-center gap-2">
                           <span>Get Free Custom Quote</span>
                           <ArrowRight className="w-4 h-4" />
@@ -895,7 +895,7 @@ export default function BlogPostPage() {
                       to={`/${rPost.slug}`}
                       className="group block space-y-2"
                     >
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-accent/70">
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-accent">
                         {formatDate(rPost.published_at)}
                       </span>
                       <h3 className="text-[17px] font-bold text-foreground leading-snug group-hover:text-accent transition-colors">
@@ -934,7 +934,7 @@ export default function BlogPostPage() {
                         Get a custom quote in minutes. We handle the negotiation so you get the best lease deals in NJ &amp; NY.
                       </p>
 
-                      <Button asChild className="w-full bg-white text-accent hover:bg-white/95 font-black text-lg py-8 rounded-2xl shadow-[0_20px_40px_-15px_rgba(0,0,0,0.3)] transition-all hover:scale-[1.03] active:scale-[0.97] group">
+                      <Button asChild className="w-full bg-white text-[hsl(214_77%_41%)] hover:bg-white/95 font-black text-lg py-8 rounded-2xl shadow-[0_20px_40px_-15px_rgba(0,0,0,0.3)] transition-all hover:scale-[1.03] active:scale-[0.97] group">
                         <Link to="/contact" className="flex items-center justify-center gap-3">
                           Schedule a Call
                           <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
@@ -966,7 +966,7 @@ export default function BlogPostPage() {
               <span>Call Broker</span>
             </a>
           </Button>
-          <Button asChild className="flex-1 rounded-xl py-5 bg-accent hover:bg-accent/90 text-white text-xs font-bold shadow-md">
+          <Button asChild className="flex-1 rounded-xl py-5 bg-accent hover:bg-accent-hover text-white text-xs font-bold shadow-md">
             <Link to="/contact" className="flex items-center justify-center gap-1.5">
               <span>Get Wholesale Quote</span>
               <ArrowRight className="w-3.5 h-3.5" />

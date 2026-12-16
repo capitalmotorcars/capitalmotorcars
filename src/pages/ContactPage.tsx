@@ -65,9 +65,15 @@ export default function ContactPage() {
 
       <section className="pt-16 lg:pt-20">
         <div id="contact" className="relative h-full flex flex-col">
-          {/* Top half: Blurred background */}
-          <div className="absolute top-0 left-0 right-0 h-[30vh] md:h-[45vh] overflow-hidden">
-            <motion.img
+          <div className="absolute inset-0 bg-white dark:bg-[hsl(0,0%,4%)]" aria-hidden />
+
+          {/* Content */}
+          <div ref={ref} className={cn('relative z-10 flex-1 flex flex-col dark:bg-white/[0.02]', 'scroll-reveal', isRevealed && 'revealed')}>
+            {/* Title Section */}
+            <div className="relative z-50 w-full min-h-[30vh] md:min-h-[45vh] py-8 px-4 lg:px-8 flex flex-col items-center justify-center">
+              {/* Photo band: sized by the text it sits behind, so white text never runs past it */}
+              <div className="absolute inset-0 -z-10 overflow-hidden bg-black" aria-hidden>
+                <motion.img
               initial={{ scale: 1.1, opacity: 0 }}
               animate={{ scale: 1.05, opacity: 1 }}
               transition={{ duration: 1.2, ease: "easeOut" }}
@@ -76,32 +82,10 @@ export default function ContactPage() {
               className="w-full h-full object-cover object-center blur-[1.5px]"
               aria-hidden
             />
-          </div>
-          {/* Dark overlay on top half for text readability */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            className="absolute top-0 left-0 right-0 h-[30vh] md:h-[45vh] bg-gradient-to-b from-black/40 via-black/20 to-transparent"
-            aria-hidden
-          />
-
-          {/* Gradient fade to bottom content */}
-          <div
-            className="absolute top-[17vh] md:top-[22.5vh] left-0 right-0 h-[17vh] md:h-[22.5vh] bg-gradient-to-b from-transparent via-white/20 to-white dark:to-[hsl(0,0%,4%)]"
-            aria-hidden
-          />
-
-          {/* Bottom half: White background */}
-          <div
-            className="absolute top-[30vh] md:top-[45vh] left-0 right-0 bottom-0 bg-white dark:bg-[hsl(0,0%,4%)]"
-            aria-hidden
-          />
-
-          {/* Content */}
-          <div ref={ref} className={cn('relative z-10 flex-1 flex flex-col dark:bg-white/[0.02]', 'scroll-reveal', isRevealed && 'revealed')}>
-            {/* Title Section */}
-            <div className="relative z-50 mx-auto h-[30vh] md:h-[45vh] px-4 lg:px-8 flex flex-col items-center justify-center">
+                <div className="absolute inset-0 bg-black/60" />
+                {/* Soft fade, kept inside the bottom padding so it never sits behind text */}
+                <div className="absolute inset-x-0 bottom-0 h-7 bg-gradient-to-b from-transparent to-white dark:to-[hsl(0,0%,4%)]" />
+              </div>
               <motion.h1
                 {...fadeInUp}
                 transition={{ ...fadeInUp.transition, delay: 0.1 }}
@@ -129,9 +113,9 @@ export default function ContactPage() {
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-10 xl:gap-12 mb-12 md:mb-16 xl:mb-20 lg:items-start">
                     {/* Contact Methods */}
                     <div className="order-2 lg:order-1 lg:col-span-1 flex flex-col lg:self-start">
-                      <h3 className="text-xl sm:text-2xl md:text-3xl xl:text-5xl  font-semibold text-black dark:text-white mb-6 md:mb-8 xl:mb-10">
+                      <h2 className="text-xl sm:text-2xl md:text-3xl xl:text-5xl  font-semibold text-black dark:text-white mb-6 md:mb-8 xl:mb-10">
                         Get in Touch
-                      </h3>
+                      </h2>
                       <div className="flex flex-col gap-4 sm:gap-6">
                         {contactMethods.map((method) => {
                           const Icon = method.icon;
@@ -145,9 +129,9 @@ export default function ContactPage() {
                                 <Icon className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-accent" />
                               </div>
                               <div className="flex-1 min-w-0 flex flex-col justify-center">
-                                <h4 className="mb-1 font-semibold text-sm sm:text-base md:text-lg xl:text-xl text-black dark:text-white group-hover:text-accent transition-colors">
+                                <h3 className="mb-1 font-semibold text-sm sm:text-base md:text-lg xl:text-xl text-black dark:text-white group-hover:text-accent transition-colors">
                                   {method.title}
-                                </h4>
+                                </h3>
                                 <p className="text-xs sm:text-sm md:text-base text-black dark:text-white mb-1">
                                   {method.description}
                                 </p>
@@ -163,9 +147,9 @@ export default function ContactPage() {
 
                     {/* Contact Form */}
                     <div className="order-1 lg:order-2 lg:col-span-2 flex flex-col h-full">
-                      <h3 className="text-xl sm:text-2xl md:text-3xl xl:text-5xl  font-semibold text-black dark:text-white mb-6 md:mb-8 xl:mb-10">
+                      <h2 className="text-xl sm:text-2xl md:text-3xl xl:text-5xl  font-semibold text-black dark:text-white mb-6 md:mb-8 xl:mb-10">
                         Send us a Message
-                      </h3>
+                      </h2>
                       <div className="glass-card-theme form-card-theme p-6 sm:p-8 md:p-10 xl:p-12 rounded-xl flex-1">
                         <ContactForm source="contact" initialValues={{ fullName, email, phone, service, message }} />
                       </div>
@@ -183,9 +167,9 @@ export default function ContactPage() {
         <div className="container mx-auto px-4 lg:px-8 xl:px-12  border-t mx-auto px-4 lg:px-8 xl:px-12 max-w-7xl xl:max-w-[90rem] mx-auto">
           <div className="mt-16 md:mt-20 pb-6 sm:pb-8 md:pb-10">
             <div className="text-center mb-8 md:mb-12 xl:mb-16">
-              <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl  font-semibold text-black dark:text-white ">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl  font-semibold text-black dark:text-white ">
                 More Ways to Connect
-              </h3>
+              </h2>
               <p className="text-base sm:text-lg md:text-xl xl:text-2xl text-black dark:text-white max-w-3xl mx-auto">
                 Explore other ways to get started with Capital Motor Cars.
               </p>
@@ -206,9 +190,9 @@ export default function ContactPage() {
                         <Icon className="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 xl:w-10 xl:h-10 text-accent" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h4 className="mb-2 xl:mb-3 font-medium text-lg sm:text-xl md:text-2xl  text-foreground group-hover:text-accent transition-colors">
+                        <h3 className="mb-2 xl:mb-3 font-medium text-lg sm:text-xl md:text-2xl  text-foreground group-hover:text-accent transition-colors">
                           {link.title}
-                        </h4>
+                        </h3>
                         <p className="text-sm sm:text-base xl:text-lg text-black dark:text-white">
                           {link.description}
                         </p>

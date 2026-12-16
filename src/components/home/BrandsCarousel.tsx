@@ -82,7 +82,7 @@ export function BrandsCarousel() {
         </div>
 
         <div className="relative flex w-full max-w-[100rem] items-center justify-center overflow-hidden mx-auto px-4 lg:px-8">
-          <Marquee pauseOnHover className="[--duration:30s] [--gap:1.5rem]">
+          <Marquee label="brand logos" pauseOnHover className="[--duration:30s] [--gap:1.5rem]">
             {brands.map((brand) => (
               <BrandCard key={brand.name} name={brand.name} logo={brand.logo} />
             ))}

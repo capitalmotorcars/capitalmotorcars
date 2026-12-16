@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, HelpCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -16,8 +17,12 @@ export function FormSuccessMessage({
   timing = "Usually within a few hours",
   showQuickQuestionsCta = true,
 }: FormSuccessMessageProps) {
+  // The form (and the focused submit button) just unmounted: focus the confirmation so it is announced.
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => ref.current?.focus({ preventScroll: true }), []);
+
   return (
-    <div className="flex flex-col items-center justify-center min-h-full py-8 sm:py-12 text-center">
+    <div ref={ref} tabIndex={-1} className="outline-none flex flex-col items-center justify-center min-h-full py-8 sm:py-12 text-center">
       {/* Animated Success Icon */}
       <div className="relative mb-4 sm:mb-6">
         {/* Outer glow ring */}
@@ -25,7 +30,7 @@ export function FormSuccessMessage({
         
         {/* Main circle with check */}
         <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-accent to-accent/80 flex items-center justify-center shadow-lg">
-          <svg className="w-8 h-8 sm:w-10 sm:h-10 text-accent-foreground" viewBox="0 0 24 24">
+          <svg aria-hidden className="w-8 h-8 sm:w-10 sm:h-10 text-accent-foreground" viewBox="0 0 24 24">
             <path 
               className="animate-check-draw"
               stroke="currentColor" 
@@ -40,9 +45,9 @@ export function FormSuccessMessage({
       </div>
       
       {/* Title */}
-      <h3 className="text-xl sm:text-2xl max-md:text-2xl font-semibold text-foreground dark:text-white mb-2 opacity-0 animate-fade-in-up animation-delay-200">
+      <h2 className="text-xl sm:text-2xl max-md:text-2xl font-semibold text-foreground dark:text-white mb-2 opacity-0 animate-fade-in-up animation-delay-200">
         {title}
-      </h3>
+      </h2>
       
       {/* Subtitle */}
       <p className="text-muted-foreground dark:text-white/90 text-base sm:text-lg mb-4 max-w-sm opacity-0 animate-fade-in-up animation-delay-300">

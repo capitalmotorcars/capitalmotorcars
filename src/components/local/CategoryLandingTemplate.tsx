@@ -129,7 +129,7 @@ export function CategoryLandingTemplate({
                   <div className="p-6 mt-auto">
                     <Button
                       onClick={() => navigate(`/vehicles/${vehicle.slug}`)}
-                      className="w-full h-12 rounded-xl bg-accent text-accent-foreground font-bold tracking-wide uppercase text-xs hover:bg-accent/90"
+                      className="w-full h-12 rounded-xl bg-accent text-accent-foreground font-bold tracking-wide uppercase text-xs hover:bg-accent-hover"
                     >
                       View Specials <ArrowRight className="ml-2 w-4 h-4" />
                     </Button>

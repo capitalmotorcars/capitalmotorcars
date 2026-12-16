@@ -25,7 +25,7 @@ export function HeroBackgroundWrapper({ children }: HeroBackgroundWrapperProps) 
   }, []);
 
   return (
-    <div className="relative min-h-screen md:min-h-[100dvh] bg-black dark:bg-[hsl(0,0%,4%)] " style={{ position: 'relative', transform: 'translateZ(0)' }}>
+    <div className="on-dark relative min-h-screen md:min-h-[100dvh] bg-black dark:bg-[hsl(0,0%,4%)] " style={{ position: 'relative', transform: 'translateZ(0)' }}>
       {/* Mobile background - completely separate, no parallax */}
       {!isDesktop && (
         <div

@@ -29,7 +29,7 @@ export function BlogCard({ post, className, isFeatured }: { post: BlogPost; clas
                             fetchpriority={isFeatured ? "high" : "auto"}
                         />
                     ) : (
-                        <div className="w-full h-full bg-slate-800/10 flex items-center justify-center text-muted-foreground/40">
+                        <div className="w-full h-full bg-slate-800/10 flex items-center justify-center text-muted-foreground">
                             <span className="text-xs font-bold uppercase tracking-widest">Capital Motor Cars</span>
                         </div>
                     )}

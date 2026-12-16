@@ -66,7 +66,7 @@ function VehicleCard({ vehicle, index, currentSlug }: { vehicle: any; index: num
 
   {vehicle.fuelTypes?.length > 0 && (
     <span className="px-2 py-1 text-[10px] font-semibold rounded-full
-                     bg-white text-blue-600 border border-blue-600
+                     bg-white text-blue-700 dark:text-blue-400 border border-blue-600
                      dark:bg-white-600 dark:text-black dark:border-black">
       {vehicle.fuelTypes.join(', ')}
     </span>

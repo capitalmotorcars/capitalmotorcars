@@ -52,7 +52,7 @@ export function HeroSection() {
                   <Button
                     asChild
                     size="lg"
-                    className="w-full sm:w-auto h-11 sm:h-12 xl:h-14 rounded-lg xl:rounded-xl border border-accent/40 bg-accent/70 hover:bg-accent/90 hover:border-accent text-accent-foreground font-semibold xl:font-bold px-6 sm:px-8 xl:px-10 text-sm sm:text-base xl:text-lg glow-blue shadow-[0_2px_12px_hsl(214_77%_50%_/_0.25)] hover:shadow-[0_4px_18px_hsl(214_77%_55%_/_0.45)] backdrop-blur-sm"
+                    className="w-full sm:w-auto h-11 sm:h-12 xl:h-14 rounded-lg xl:rounded-xl border border-accent/40 bg-accent/70 hover:bg-accent-hover hover:border-accent text-accent-foreground font-semibold xl:font-bold px-6 sm:px-8 xl:px-10 text-sm sm:text-base xl:text-lg glow-blue shadow-[0_2px_12px_hsl(214_77%_50%_/_0.25)] hover:shadow-[0_4px_18px_hsl(214_77%_55%_/_0.45)] backdrop-blur-sm"
                   >
                     <Link to="/credit-application" className="flex items-center gap-2 xl:gap-3">
                       Credit Application
@@ -106,7 +106,7 @@ export function HeroSection() {
                     <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
                     <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
                   </svg>
-                  <span className="text-accent">★★★★★</span>
+                  <span className="text-blue-700 dark:text-accent" aria-hidden>★★★★★</span>
                   5/5 on Google
                 </span>
               </a>
@@ -144,6 +144,7 @@ export function HeroSection() {
               <Marquee
                 pauseOnHover={false}
                 allowScroll={true}
+                label="brand logos"
                 className="brands-marquee-wrapper [--duration:60s] [--gap:1rem] select-none"
                 style={{ WebkitOverflowScrolling: 'touch' }}
                 onMouseDown={(e) => {
@@ -214,7 +215,7 @@ export function HeroSection() {
                 <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
                 <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
               </svg>
-              <span className="text-accent">★★★★★</span>
+              <span className="text-blue-700 dark:text-accent" aria-hidden>★★★★★</span>
               5/5 on Google
             </span>
           </a>
@@ -253,7 +254,7 @@ export function HeroSection() {
                 key={isQuoteDialogOpen ? 'open' : 'closed'}
                 source="hero_free_quote_dialog"
                 compact
-                autoCloseAfterMs={3000}
+                autoCloseAfterMs={20000}
                 onAutoClose={() => setIsQuoteDialogOpen(false)}
               />
             )}

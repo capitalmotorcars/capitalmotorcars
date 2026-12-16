@@ -25,7 +25,7 @@ export function FinalCTASection() {
           <Button
             asChild
             size="lg"
-            className="bg-accent hover:bg-accent/90 text-accent-foreground glow-blue w-full sm:w-auto"
+            className="bg-accent hover:bg-accent-hover text-accent-foreground glow-blue w-full sm:w-auto"
           >
             <Link to="/contact">Schedule a Call</Link>
           </Button>

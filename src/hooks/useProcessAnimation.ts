@@ -12,6 +12,9 @@ interface UseProcessAnimationReturn {
   pauseAutoAdvance: () => void;
   resumeAutoAdvance: () => void;
   isPaused: boolean;
+  /** True once the visitor has explicitly stopped the animation. */
+  isStopped: boolean;
+  toggleStopped: () => void;
   prefersReducedMotion: boolean;
 }
 
@@ -22,6 +25,7 @@ export function useProcessAnimation({
 }: UseProcessAnimationOptions): UseProcessAnimationReturn {
   const [activeStep, setActiveStepInternal] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isStopped, setIsStopped] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -55,13 +59,13 @@ export function useProcessAnimation({
 
   // Start auto-advance
   const startAutoAdvance = useCallback(() => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || isStopped) return;
     
     clearTimers();
     intervalRef.current = setInterval(() => {
       setActiveStepInternal((prev) => (prev + 1) % totalSteps);
     }, intervalMs);
-  }, [totalSteps, intervalMs, prefersReducedMotion, clearTimers]);
+  }, [totalSteps, intervalMs, prefersReducedMotion, isStopped, clearTimers]);
 
   // Pause auto-advance
   const pauseAutoAdvance = useCallback(() => {
@@ -71,14 +75,14 @@ export function useProcessAnimation({
 
   // Resume auto-advance after delay
   const resumeAutoAdvance = useCallback(() => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || isStopped) return;
     
     clearTimers();
     resumeTimeoutRef.current = setTimeout(() => {
       setIsPaused(false);
       startAutoAdvance();
     }, resumeDelayMs);
-  }, [prefersReducedMotion, resumeDelayMs, startAutoAdvance, clearTimers]);
+  }, [prefersReducedMotion, isStopped, resumeDelayMs, startAutoAdvance, clearTimers]);
 
   // Set active step manually (pauses auto-advance)
   const setActiveStep = useCallback((step: number) => {
@@ -94,6 +98,8 @@ export function useProcessAnimation({
     }
     return clearTimers;
   }, [prefersReducedMotion, startAutoAdvance, clearTimers]);
+
+  const toggleStopped = useCallback(() => setIsStopped((stopped) => !stopped), []);
 
   // Visibility detection - pause when not visible
   useEffect(() => {
@@ -115,6 +121,8 @@ export function useProcessAnimation({
     pauseAutoAdvance,
     resumeAutoAdvance,
     isPaused,
+    isStopped,
+    toggleStopped,
     prefersReducedMotion,
   };
 }

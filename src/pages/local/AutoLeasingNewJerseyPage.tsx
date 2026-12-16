@@ -90,7 +90,7 @@ export default function AutoLeasingNewJerseyPage() {
       />
       <JsonLd data={schemas} />
 
-      <section className="relative overflow-hidden bg-[hsl(var(--hero-bg))] text-white">
+      <section className="relative overflow-hidden on-dark bg-[hsl(var(--hero-bg))] text-white">
         <BackgroundEffects />
         <div
           className="absolute inset-0 pointer-events-none"
@@ -119,7 +119,7 @@ export default function AutoLeasingNewJerseyPage() {
 
               <div className="mt-7 flex flex-col sm:flex-row gap-3">
                 <MagneticButton strength={0.35} className="w-full sm:w-auto">
-                  <Button asChild size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground font-semibold glow-blue">
+                  <Button asChild size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent-hover text-accent-foreground font-semibold glow-blue">
                     <Link to="/contact" className="inline-flex items-center gap-2">
                       Get a Custom Lease Quote
                       <Phone className="h-4 w-4" />
@@ -202,13 +202,13 @@ export default function AutoLeasingNewJerseyPage() {
           />
 
           <div className="mt-10 overflow-hidden rounded-2xl border border-border dark:border-white/10 bg-card dark:bg-white/[0.03] shadow-lg">
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Broker and dealership comparison">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-border dark:border-white/10 bg-muted/50 dark:bg-white/[0.05]">
+                  <tr className="border-b border-border dark:border-white/10 bg-muted/50 dark:bg-white/[0.03]">
                     <th className="p-4 md:p-5 font-bold text-foreground">Leasing Factor</th>
-                    <th className="p-4 md:p-5 font-bold text-destructive">Traditional Dealership</th>
-                    <th className="p-4 md:p-5 font-bold text-accent">Capital Motor Cars (Broker)</th>
+                    <th className="p-4 md:p-5 font-bold text-destructive dark:text-red-300" scope="col">Traditional Dealership</th>
+                    <th scope="col" className="p-4 md:p-5 font-bold text-accent dark:text-blue-300">Capital Motor Cars (Broker)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border dark:divide-white/10">
@@ -448,7 +448,7 @@ export default function AutoLeasingNewJerseyPage() {
             </p>
             <div className="mt-7 flex flex-col sm:flex-row justify-center gap-3">
               <MagneticButton strength={0.3}>
-                <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground glow-blue w-full sm:w-auto">
+                <Button asChild size="lg" className="bg-accent hover:bg-accent-hover text-accent-foreground glow-blue w-full sm:w-auto">
                   <Link to="/contact">Schedule a Call</Link>
                 </Button>
               </MagneticButton>

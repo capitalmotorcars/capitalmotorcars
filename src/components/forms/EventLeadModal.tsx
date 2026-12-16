@@ -203,7 +203,7 @@ export function EventLeadModal({ open, onOpenChange, selectedVehicle, onClearVeh
 
             <form onSubmit={handleSubmit} className="mt-4 space-y-4">
               {errorMessage && (
-                <div className="p-3.5 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-sm font-medium">
+                <div role="alert" className="p-3.5 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-sm font-medium">
                   {errorMessage}
                 </div>
               )}
@@ -309,7 +309,7 @@ export function EventLeadModal({ open, onOpenChange, selectedVehicle, onClearVeh
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full h-14 rounded-2xl bg-accent hover:bg-accent/90 text-white font-bold text-base shadow-lg shadow-accent/25 uppercase tracking-wider flex items-center justify-center gap-2"
+                className="w-full h-14 rounded-2xl bg-accent hover:bg-accent-hover text-white font-bold text-base shadow-lg shadow-accent/25 uppercase tracking-wider flex items-center justify-center gap-2"
               >
                 {isSubmitting ? (
                   <>
@@ -341,12 +341,12 @@ export function EventLeadModal({ open, onOpenChange, selectedVehicle, onClearVeh
         ) : (
           /* Success Screen */
           <div className="py-6 text-center space-y-5 animate-in fade-in-50 duration-300">
-            <div className="w-16 h-16 rounded-full bg-emerald-500/10 border-2 border-emerald-500/30 text-emerald-500 flex items-center justify-center mx-auto">
+            <div className="w-16 h-16 rounded-full bg-emerald-500/10 border-2 border-emerald-500/30 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8" />
             </div>
 
             <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-widest text-emerald-500">
+              <span className="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
                 Voucher Activated Successfully
               </span>
               <h3 className="text-2xl sm:text-3xl font-black uppercase text-foreground">
@@ -379,7 +379,7 @@ export function EventLeadModal({ open, onOpenChange, selectedVehicle, onClearVeh
             <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
               <a
                 href="tel:+12015095555"
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-accent text-white font-bold text-sm shadow-md hover:bg-accent/90 transition-colors"
+                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-accent text-white font-bold text-sm shadow-md hover:bg-accent-hover transition-colors"
               >
                 <Phone className="w-4 h-4" />
                 <span>Call (201) 509-5555</span>

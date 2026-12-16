@@ -150,9 +150,15 @@ export default function ServicesPage() {
 
       <section className="pt-[max(4rem,calc(4rem+env(safe-area-inset-top,0px)))] lg:pt-[max(5rem,calc(5rem+env(safe-area-inset-top,0px)))]">
         <div id="services" className="relative h-full flex flex-col">
-          {/* Top half: Blurred background - vh on mobile to prevent zoom on scroll; dvh on desktop */}
-          <div className="absolute top-0 left-0 right-0 h-[30vh] md:h-[45dvh] overflow-hidden">
-            <motion.img
+          <div className="absolute inset-0 bg-white dark:bg-[hsl(0,0%,4%)]" aria-hidden />
+
+          {/* Content */}
+          <div ref={ref} className={cn('relative z-10 flex-1 flex flex-col  dark:bg-white/[0.02]', 'scroll-reveal', isRevealed && 'revealed')}>
+            {/* Title and Filters - vh on mobile for stable height (no zoom on scroll) */}
+            <div className="relative z-50 w-full min-h-[30vh] md:min-h-[45dvh] pt-24 md:pt-32 pb-8 px-4 lg:px-8 flex flex-col items-center justify-center">
+              {/* Photo band: sized by the text it sits behind, so white text never runs past it */}
+              <div className="absolute inset-0 -z-10 overflow-hidden bg-black" aria-hidden>
+                <motion.img
               initial={{ scale: 1.1, opacity: 0 }}
               animate={{ scale: 1.05, opacity: 1 }}
               transition={{ duration: 1.2, ease: "easeOut" }}
@@ -161,32 +167,10 @@ export default function ServicesPage() {
               className="w-full h-full object-cover object-center blur-[1.5px]"
               aria-hidden
             />
-          </div>
-          {/* Dark overlay on top half for text readability */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            className="absolute top-0 left-0 right-0 h-[30vh] md:h-[45dvh] bg-gradient-to-b from-black/40 via-black/20 to-transparent"
-            aria-hidden
-          />
-
-          {/* Gradient fade to bottom content */}
-          <div
-            className="absolute top-[17vh] md:top-[22.5dvh] left-0 right-0 h-[17vh] md:h-[22.5dvh] bg-gradient-to-b from-transparent via-white/20 to-white dark:to-[hsl(0,0%,4%)]"
-            aria-hidden
-          />
-
-          {/* Bottom half: White background */}
-          <div
-            className="absolute top-[30vh] md:top-[45dvh] left-0 right-0 bottom-0 bg-white dark:bg-[hsl(0,0%,4%)]"
-            aria-hidden
-          />
-
-          {/* Content */}
-          <div ref={ref} className={cn('relative z-10 flex-1 flex flex-col  dark:bg-white/[0.02]', 'scroll-reveal', isRevealed && 'revealed')}>
-            {/* Title and Filters - vh on mobile for stable height (no zoom on scroll) */}
-            <div className="relative z-50 mx-auto min-h-[30vh] md:min-h-[45dvh] pt-24 md:pt-32 pb-8 px-4 lg:px-8 flex flex-col items-center justify-center">
+                <div className="absolute inset-0 bg-black/60" />
+                {/* Soft fade, kept inside the bottom padding so it never sits behind text */}
+                <div className="absolute inset-x-0 bottom-0 h-7 bg-gradient-to-b from-transparent to-white dark:to-[hsl(0,0%,4%)]" />
+              </div>
               <motion.h1
                 {...fadeInUp}
                 transition={{ ...fadeInUp.transition, delay: 0.1 }}
@@ -216,6 +200,8 @@ export default function ServicesPage() {
                     return (
                       <button
                         key={category.id}
+                        type="button"
+                        aria-pressed={isActive}
                         onClick={() => setActiveCategory(category.id)}
                         className={cn(
                           'relative px-2 py-1 sm:px-4 sm:py-2 xl:px-6 xl:py-3 text-sm xl:text-xl font-bold transition-colors ',
@@ -259,9 +245,9 @@ export default function ServicesPage() {
                       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase tracking-widest">
                         Featured Service
                       </div>
-                      <h3 className="text-4xl md:text-6xl font-black tracking-tighter text-foreground leading-none">
+                      <h2 className="text-4xl md:text-6xl font-black tracking-tighter text-foreground leading-none">
                         {currentService.title}
-                      </h3>
+                      </h2>
                       <p className="text-lg md:text-2xl text-muted-foreground max-w-3xl leading-relaxed">
                         {currentService.description}
                       </p>
@@ -277,7 +263,7 @@ export default function ServicesPage() {
 
                     {/* 2. Highlights - Horizontal "Value Cards" */}
                     <div className="lg:col-span-4 space-y-6">
-                      <h4 className="text-sm uppercase font-bold tracking-[0.3em] text-muted-foreground/60 mb-6">Service Excellence</h4>
+                      <h3 className="text-sm uppercase font-bold tracking-[0.3em] text-muted-foreground mb-6">Service Excellence</h3>
                       <div className="grid grid-cols-1 gap-4">
                         {[
                           { icon: CheckCircle2, label: "Dealer Free", val: "100%", desc: "Skip the showroom hassle" },
@@ -298,11 +284,11 @@ export default function ServicesPage() {
                                   <span className="text-4xl font-black text-black dark:text-white tracking-tighter leading-none">
                                     {stat.val}  
                                   </span>
-                                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-accent/80 whitespace-nowrap">
+                                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-accent whitespace-nowrap">
                                     {stat.label}
                                   </span>
                                 </div>
-                                <p className="text-sm font-semibold text-muted-foreground/80 leading-tight">
+                                <p className="text-sm font-semibold text-muted-foreground leading-tight">
                                   {stat.desc}
                                 </p>
                               </div>
@@ -320,7 +306,7 @@ export default function ServicesPage() {
                       {/* 3. Other Solutions - High Contrast & Glow */}
                       <div className="lg:col-span-8">
                         <div className="flex items-center gap-4 mb-8">
-                          <span className="text-sm uppercase font-bold tracking-[0.4em] text-muted-foreground/40 whitespace-nowrap">
+                          <span className="text-sm uppercase font-bold tracking-[0.4em] text-muted-foreground whitespace-nowrap">
                             Explore Solutions
                           </span>
                         </div>
@@ -362,19 +348,19 @@ export default function ServicesPage() {
                                   {/* Text Content */}
                                   <div>
                                     {/* Title - Turns Blue on Hover */}
-                                    <h5 className={cn(
+                                    <h4 className={cn(
                                       "font-bold text-xl md:text-xl tracking-tighter uppercase leading-none mb-2 transition-colors duration-300",
                                       "group-hover:text-accent"
                                     )}>
                                       {service.title}
-                                    </h5>
+                                    </h4>
                                     <p className="text-sm font-medium text-muted-foreground leading-relaxed line-clamp-2 group-hover:text-foreground/80 transition-colors">
                                       {service.description}
                                     </p>
                                   </div>
 
                                   {/* Bottom Arrow Indicator - Always Visible */}
-                                  <div className="flex items-center gap-2 text-sm   font-bold uppercase tracking-[0.2em] text-muted-foreground/60 group-hover:text-accent transition-all duration-300">
+                                  <div className="flex items-center gap-2 text-sm   font-bold uppercase tracking-[0.2em] text-muted-foreground group-hover:text-accent transition-all duration-300">
                                     Select Service
                                     <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
                                   </div>
@@ -410,9 +396,9 @@ export default function ServicesPage() {
         <div className="container mx-auto  px-4 lg:px-8 xl:px-12 max-w-7xl xl:max-w-[90rem] mx-auto border-t-2 border-border dark:border-white/20">
           <div className="mt-6 sm:mt-8 md:mt-10 pb-6 sm:pb-8 md:pb-10">
             <div className="text-center mb-6 sm:mb-8 md:mb-10">
-              <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl  font-semibold text-foreground mb-3 md:mb-4">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl  font-semibold text-foreground mb-3 md:mb-4">
                 Next Steps
-              </h3>
+              </h2>
               <p className="text-base sm:text-lg md:text-xl xl:text-2xl text-black dark:text-white max-w-3xl mx-auto">
                 Ready to get started? Choose your next step and let's make it happen.
               </p>
@@ -445,16 +431,16 @@ export default function ServicesPage() {
                       {/* Text Content */}
                       <div className="flex-1">
                         {/* Title - Turns Blue on Hover */}
-                        <h4 className="font-bold text-xl sm:text-2xl tracking-tighter uppercase leading-tight mb-3 transition-colors duration-300 group-hover:text-accent">
+                        <h3 className="font-bold text-xl sm:text-2xl tracking-tighter uppercase leading-tight mb-3 transition-colors duration-300 group-hover:text-accent">
                           {link.title}
-                        </h4>
+                        </h3>
                         <p className="text-sm sm:text-base text-muted-foreground leading-relaxed group-hover:text-foreground/80 transition-colors">
                           {link.description}
                         </p>
                       </div>
 
                       {/* Bottom Indicator - Always Visible & Bold */}
-                      <div className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.2em] text-muted-foreground/60 group-hover:text-accent transition-all duration-300 mt-auto pt-4">
+                      <div className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.2em] text-muted-foreground group-hover:text-accent transition-all duration-300 mt-auto pt-4">
                         <span>Get Started</span>
                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                       </div>

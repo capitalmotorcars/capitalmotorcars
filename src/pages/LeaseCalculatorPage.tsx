@@ -134,7 +134,7 @@ export default function LeaseCalculatorPage() {
       />
 
       {/* Hero */}
-      <section className="relative py-20 md:py-28 overflow-hidden bg-[hsl(var(--hero-bg))]">
+      <section className="relative py-20 md:py-28 overflow-hidden on-dark bg-[hsl(var(--hero-bg))]">
         <div className="absolute inset-0 pointer-events-none opacity-30"
           style={{ background: 'radial-gradient(circle at 15% 50%, hsl(var(--accent) / 0.2), transparent 40%), radial-gradient(circle at 85% 30%, hsl(var(--accent) / 0.1), transparent 35%)' }}
         />

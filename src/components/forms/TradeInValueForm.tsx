@@ -103,6 +103,9 @@ export function TradeInValueForm() {
     },
   });
 
+  // Focus-on-error follows registration order, so register the fields shown above phone first.
+  register('fullName');
+  register('email');
   const { ref: phoneRef, onChange: onPhoneChange, ...phoneRegister } = register('phone');
 
   const addFiles = (
@@ -204,21 +207,21 @@ export function TradeInValueForm() {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       {/* Contact info */}
       <div>
-        <h4 className="text-sm font-semibold text-foreground dark:text-white mb-4">Your Information</h4>
+        <h2 className="text-sm font-semibold text-foreground dark:text-white mb-4">Your Information</h2>
         <div className="grid md:grid-cols-3 gap-4">
           <div className="space-y-1.5">
             <Label htmlFor="fullName">Full Name *</Label>
-            <Input id="fullName" {...register('fullName')} placeholder="John Smith" className={cn(errors.fullName && 'border-destructive')} />
-            {errors.fullName && <p className="text-xs text-destructive">{errors.fullName.message}</p>}
+            <Input aria-required aria-invalid={!!errors.fullName} aria-describedby={errors.fullName ? "fullName-error" : undefined} autoComplete="name" id="fullName" {...register('fullName')} placeholder="John Smith" className={cn(errors.fullName && 'border-destructive')} />
+            {errors.fullName && <p id="fullName-error" role="alert" className="text-xs text-destructive">{errors.fullName.message}</p>}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="email">Email *</Label>
-            <Input id="email" type="email" {...register('email')} placeholder="john@example.com" className={cn(errors.email && 'border-destructive')} />
-            {errors.email && <p className="text-xs text-destructive">{errors.email.message}</p>}
+            <Input aria-required aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} autoComplete="email" id="email" type="email" {...register('email')} placeholder="john@example.com" className={cn(errors.email && 'border-destructive')} />
+            {errors.email && <p id="email-error" role="alert" className="text-xs text-destructive">{errors.email.message}</p>}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="phone">Phone *</Label>
-            <Input
+            <Input aria-required aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-error" : undefined} autoComplete="tel"
               id="phone"
               type="tel"
               {...phoneRegister}
@@ -230,46 +233,46 @@ export function TradeInValueForm() {
               placeholder="201-509-5555"
               className={cn(errors.phone && 'border-destructive')}
             />
-            {errors.phone && <p className="text-xs text-destructive">{errors.phone.message}</p>}
+            {errors.phone && <p id="phone-error" role="alert" className="text-xs text-destructive">{errors.phone.message}</p>}
           </div>
         </div>
       </div>
 
       {/* Vehicle info */}
       <div>
-        <h4 className="text-sm font-semibold text-foreground dark:text-white mb-4">Vehicle Details</h4>
+        <h2 className="text-sm font-semibold text-foreground dark:text-white mb-4">Vehicle Details</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
           <div className="space-y-1.5">
             <Label htmlFor="vin">VIN *</Label>
-            <Input id="vin" {...register('vin')} placeholder="e.g. 1HGBH41JXMN109186" className={cn(errors.vin && 'border-destructive')} />
-            {errors.vin && <p className="text-xs text-destructive">{errors.vin.message}</p>}
+            <Input aria-required aria-invalid={!!errors.vin} aria-describedby={errors.vin ? "vin-error" : undefined} id="vin" {...register('vin')} placeholder="e.g. 1HGBH41JXMN109186" className={cn(errors.vin && 'border-destructive')} />
+            {errors.vin && <p id="vin-error" role="alert" className="text-xs text-destructive">{errors.vin.message}</p>}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="make">Make *</Label>
-            <Input id="make" {...register('make')} placeholder="e.g. Toyota" className={cn(errors.make && 'border-destructive')} />
-            {errors.make && <p className="text-xs text-destructive">{errors.make.message}</p>}
+            <Input aria-required aria-invalid={!!errors.make} aria-describedby={errors.make ? "make-error" : undefined} id="make" {...register('make')} placeholder="e.g. Toyota" className={cn(errors.make && 'border-destructive')} />
+            {errors.make && <p id="make-error" role="alert" className="text-xs text-destructive">{errors.make.message}</p>}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="model">Model *</Label>
-            <Input id="model" {...register('model')} placeholder="e.g. Camry" className={cn(errors.model && 'border-destructive')} />
-            {errors.model && <p className="text-xs text-destructive">{errors.model.message}</p>}
+            <Input aria-required aria-invalid={!!errors.model} aria-describedby={errors.model ? "model-error" : undefined} id="model" {...register('model')} placeholder="e.g. Camry" className={cn(errors.model && 'border-destructive')} />
+            {errors.model && <p id="model-error" role="alert" className="text-xs text-destructive">{errors.model.message}</p>}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="color">Color</Label>
-            <Input id="color" {...register('color')} placeholder="e.g. Silver, Black" className={cn(errors.color && 'border-destructive')} />
-            {errors.color && <p className="text-xs text-destructive">{errors.color.message}</p>}
+            <Input aria-invalid={!!errors.color} aria-describedby={errors.color ? "color-error" : undefined} id="color" {...register('color')} placeholder="e.g. Silver, Black" className={cn(errors.color && 'border-destructive')} />
+            {errors.color && <p id="color-error" role="alert" className="text-xs text-destructive">{errors.color.message}</p>}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="mileage">Mileage</Label>
-            <Input id="mileage" {...register('mileage')} type="text" inputMode="numeric" placeholder="e.g. 45,000" className={cn(errors.mileage && 'border-destructive')} />
-            {errors.mileage && <p className="text-xs text-destructive">{errors.mileage.message}</p>}
+            <Input aria-invalid={!!errors.mileage} aria-describedby={errors.mileage ? "mileage-error" : undefined} id="mileage" {...register('mileage')} type="text" inputMode="numeric" placeholder="e.g. 45,000" className={cn(errors.mileage && 'border-destructive')} />
+            {errors.mileage && <p id="mileage-error" role="alert" className="text-xs text-destructive">{errors.mileage.message}</p>}
           </div>
         </div>
       </div>
 
       {/* Vehicle condition checkboxes */}
       <div>
-        <h4 className="text-sm font-semibold text-foreground dark:text-white mb-3">Vehicle Condition (check any that apply)</h4>
+        <h2 className="text-sm font-semibold text-foreground dark:text-white mb-3">Vehicle Condition (check any that apply)</h2>
         <div className="flex flex-wrap gap-6">
           {[
             { key: 'brakes' as const, label: 'Brakes' },
@@ -289,19 +292,19 @@ export function TradeInValueForm() {
       {/* Photo uploads */}
       <div className="grid md:grid-cols-2 gap-6">
         <div>
-          <h4 className="text-sm font-semibold text-foreground dark:text-white mb-2">Exterior Photos (up to {MAX_EXTERIOR})</h4>
+          <h2 className="text-sm font-semibold text-foreground dark:text-white mb-2">Exterior Photos (up to {MAX_EXTERIOR})</h2>
           <input
             type="file"
             accept="image/*"
             multiple
-            className="hidden"
+            className="peer sr-only"
             id="exterior-photos"
             onChange={(e) => addFiles(exteriorFiles, setExteriorFiles, e.target.files, MAX_EXTERIOR)}
           />
           <label
             htmlFor="exterior-photos"
             className={cn(
-              'flex flex-col items-center justify-center gap-2 min-h-[120px] rounded-xl border-2 border-dashed cursor-pointer transition-colors',
+              'peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 flex flex-col items-center justify-center gap-2 min-h-[120px] rounded-xl border-2 border-dashed cursor-pointer transition-colors',
               'border-border dark:border-white/20 hover:border-accent hover:bg-accent/5'
             )}
           >
@@ -315,9 +318,10 @@ export function TradeInValueForm() {
                 <div key={i} className="relative group">
                   <img src={URL.createObjectURL(f)} alt={`Trade-in exterior photo upload ${i + 1}`} loading="lazy" decoding="async" className="w-16 h-16 object-cover rounded-lg border" />
                   <button
+                    aria-label={`Remove exterior photo ${i + 1}`}
                     type="button"
                     onClick={() => removeFile(exteriorFiles, setExteriorFiles, i)}
-                    className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center"
                   >
                     <X className="w-3 h-3" />
                   </button>
@@ -327,19 +331,19 @@ export function TradeInValueForm() {
           )}
         </div>
         <div>
-          <h4 className="text-sm font-semibold text-foreground dark:text-white mb-2">Interior Photos (up to {MAX_INTERIOR})</h4>
+          <h2 className="text-sm font-semibold text-foreground dark:text-white mb-2">Interior Photos (up to {MAX_INTERIOR})</h2>
           <input
             type="file"
             accept="image/*"
             multiple
-            className="hidden"
+            className="peer sr-only"
             id="interior-photos"
             onChange={(e) => addFiles(interiorFiles, setInteriorFiles, e.target.files, MAX_INTERIOR)}
           />
           <label
             htmlFor="interior-photos"
             className={cn(
-              'flex flex-col items-center justify-center gap-2 min-h-[120px] rounded-xl border-2 border-dashed cursor-pointer transition-colors',
+              'peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 flex flex-col items-center justify-center gap-2 min-h-[120px] rounded-xl border-2 border-dashed cursor-pointer transition-colors',
               'border-border dark:border-white/20 hover:border-accent hover:bg-accent/5'
             )}
           >
@@ -353,9 +357,10 @@ export function TradeInValueForm() {
                 <div key={i} className="relative group">
                   <img src={URL.createObjectURL(f)} alt={`Trade-in interior photo upload ${i + 1}`} loading="lazy" decoding="async" className="w-16 h-16 object-cover rounded-lg border" />
                   <button
+                    aria-label={`Remove interior photo ${i + 1}`}
                     type="button"
                     onClick={() => removeFile(interiorFiles, setInteriorFiles, i)}
-                    className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center"
                   >
                     <X className="w-3 h-3" />
                   </button>
@@ -368,9 +373,9 @@ export function TradeInValueForm() {
 
       {/* Sales agent */}
       <div>
-        <h4 className="text-sm font-semibold text-foreground dark:text-white mb-2">Sales Agent *</h4>
+        <Label htmlFor="salesAgent" className="block text-sm font-semibold text-foreground dark:text-white mb-2">Sales Agent *</Label>
         <Select value={watch('salesAgent')} onValueChange={(v) => setValue('salesAgent', v)}>
-          <SelectTrigger className={cn(errors.salesAgent && 'border-destructive')}>
+          <SelectTrigger aria-required aria-invalid={!!errors.salesAgent} aria-describedby={errors.salesAgent ? "salesAgent-error" : undefined} id="salesAgent" className={cn(errors.salesAgent && 'border-destructive')}>
             <SelectValue placeholder="Select your sales agent" />
           </SelectTrigger>
           <SelectContent>
@@ -381,7 +386,7 @@ export function TradeInValueForm() {
             ))}
           </SelectContent>
         </Select>
-        {errors.salesAgent && <p className="text-xs text-destructive mt-1">{errors.salesAgent.message}</p>}
+        {errors.salesAgent && <p id="salesAgent-error" role="alert" className="text-xs text-destructive mt-1">{errors.salesAgent.message}</p>}
       </div>
 
       {submitError && (
@@ -391,7 +396,7 @@ export function TradeInValueForm() {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="w-full min-h-[48px] bg-accent hover:bg-accent/90 text-accent-foreground font-semibold"
+        className="w-full min-h-[48px] bg-accent hover:bg-accent-hover text-accent-foreground font-semibold"
       >
         {isSubmitting ? (
           <>

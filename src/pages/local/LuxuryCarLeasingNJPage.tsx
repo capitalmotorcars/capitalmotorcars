@@ -79,7 +79,7 @@ export default function LuxuryCarLeasingNJPage() {
       />
       <JsonLd data={schemas} />
 
-      <section className="relative overflow-hidden bg-[hsl(var(--hero-bg))] text-white">
+      <section className="relative overflow-hidden on-dark bg-[hsl(var(--hero-bg))] text-white">
         <BackgroundEffects />
         <div
           className="absolute inset-0 pointer-events-none"
@@ -108,7 +108,7 @@ export default function LuxuryCarLeasingNJPage() {
 
               <div className="mt-7 flex flex-col sm:flex-row gap-3">
                 <MagneticButton strength={0.35} className="w-full sm:w-auto">
-                  <Button asChild size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground font-semibold glow-blue">
+                  <Button asChild size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent-hover text-accent-foreground font-semibold glow-blue">
                     <Link to="/contact" className="inline-flex items-center gap-2">
                       Request Luxury Quote
                       <Phone className="h-4 w-4" />
@@ -348,7 +348,7 @@ export default function LuxuryCarLeasingNJPage() {
             </p>
             <div className="mt-7 flex flex-col sm:flex-row justify-center gap-3">
               <MagneticButton strength={0.3}>
-                <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground glow-blue w-full sm:w-auto">
+                <Button asChild size="lg" className="bg-accent hover:bg-accent-hover text-accent-foreground glow-blue w-full sm:w-auto">
                   <Link to="/contact">Request Luxury Quote</Link>
                 </Button>
               </MagneticButton>

@@ -103,9 +103,9 @@ export function Footer() {
                 />
               </Link>
               <div className="mb-4 space-y-1">
-                <h3 className="text-lg font-black tracking-wider text-section">
+                <p className="text-lg font-black tracking-wider text-section">
                   CAPITAL MOTOR CARS
-                </h3>
+                </p>
                 <p className="text-xs font-semibold tracking-widest text-section-muted">
                   AUTO SALES AND LEASING
                 </p>
@@ -119,14 +119,14 @@ export function Footer() {
               <p className="text-sm font-medium leading-relaxed mb-4 tracking-[0.15em] text-section-muted text-center ">
                 Car leasing, auto leasing, and car lease deals made easy.
               </p>
-              <div className="flex items-center justify-center  gap-3 text-section-muted opacity-85 hover:opacity-100">
+              <div className="flex items-center justify-center gap-1 text-section-muted">
                 {socialLinks.map((social) => (
                   <a
                     key={social.label}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-all duration-300 hover:scale-110"
+                    className="p-2 transition-all duration-300 hover:scale-110"
                     aria-label={social.label}
                   >
                     <social.icon className="h-4 w-4" />
@@ -136,7 +136,7 @@ export function Footer() {
                   href="https://www.yelp.com/biz/capital-motor-cars-springfield"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-all duration-300 hover:scale-110"
+                  className="p-2 transition-all duration-300 hover:scale-110"
                   aria-label="Yelp"
                 >
                   <YelpIcon className="h-4 w-4" />
@@ -146,9 +146,9 @@ export function Footer() {
 
             {/* Locations */}
             <div className="lg:col-span-1">
-              <h3 className="text-sm font-semibold tracking-wide mb-4 text-section">
+              <h2 className="text-sm font-semibold tracking-wide mb-4 text-section">
                 Main Offices
-              </h3>
+              </h2>
               <div className="space-y-6">
                 {locations.map((loc, idx) => (
                   <div
@@ -166,7 +166,7 @@ export function Footer() {
                       <Phone className="h-3.5 w-3.5 shrink-0 text-section-muted" />
                       <a
                         href={`tel:${loc.phone.replace(/\D/g, '')}`}
-                        className="hover:underline underline-offset-4"
+                        className="inline-flex items-center min-h-[24px] hover:underline underline-offset-4"
                       >
                         {loc.phone}
                       </a>
@@ -182,9 +182,9 @@ export function Footer() {
 
             {/* Services */}
             <div>
-              <h3 className="text-sm font-semibold tracking-wide mb-4 text-section">
+              <h2 className="text-sm font-semibold tracking-wide mb-4 text-section">
                 Services
-              </h3>
+              </h2>
               <ul className="space-y-1">
                 {footerLinks.services.map((link) => (
                   <li key={link.href}>
@@ -201,9 +201,9 @@ export function Footer() {
 
             {/* Company */}
             <div>
-              <h3 className="text-sm font-semibold tracking-wide mb-4 text-section">
+              <h2 className="text-sm font-semibold tracking-wide mb-4 text-section">
                 Company
-              </h3>
+              </h2>
               <ul className="space-y-1">
                 {footerLinks.company.map((link) => (
                   <li key={link.href}>
@@ -220,9 +220,9 @@ export function Footer() {
 
             {/* Locations Links */}
             <div>
-              <h3 className="text-sm font-semibold tracking-wide mb-4 text-section">
+              <h2 className="text-sm font-semibold tracking-wide mb-4 text-section">
                 Locations
-              </h3>
+              </h2>
               <ul className="space-y-1">
                 {footerLinks.locations.map((link) => (
                   <li key={link.href}>
@@ -259,7 +259,7 @@ export function Footer() {
                 ['Porsche', '/brand/porsche'], ['Ram', '/brand/ram'], ['Subaru', '/brand/subaru'],
                 ['Toyota', '/brand/toyota'], ['Volkswagen', '/brand/volkswagen'], ['Volvo', '/brand/volvo'],
               ].map(([label, href]) => (
-                <Link key={href} to={href} className="hover:underline underline-offset-4 hover:text-section">
+                <Link key={href} to={href} className="inline-flex items-center min-h-[24px] min-w-[24px] hover:underline underline-offset-4 hover:text-section">
                   {label}
                 </Link>
               ))}
@@ -289,7 +289,7 @@ export function Footer() {
                 ['Connecticut', '/car-leasing-connecticut'],
                 ['Pennsylvania', '/car-leasing-pennsylvania'],
               ].map(([label, href]) => (
-                <Link key={href} to={href} className="hover:underline underline-offset-4 hover:text-section">
+                <Link key={href} to={href} className="inline-flex items-center min-h-[24px] min-w-[24px] hover:underline underline-offset-4 hover:text-section">
                   {label}
                 </Link>
               ))}
@@ -314,7 +314,7 @@ export function Footer() {
                       {link.label}
                     </Link>
                     {idx < footerLinks.legal.length - 1 && (
-                      <span className="text-section-muted opacity-60">|</span>
+                      <span className="text-section-muted opacity-60" aria-hidden>|</span>
                     )}
                   </span>
                 ))}

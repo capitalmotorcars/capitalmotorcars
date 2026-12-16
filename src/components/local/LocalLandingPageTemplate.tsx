@@ -129,7 +129,7 @@ export function LocalLandingPageTemplate({
       />
       <JsonLd data={schemas} />
 
-      <section className="relative overflow-hidden bg-[hsl(var(--hero-bg))] text-white">
+      <section className="relative overflow-hidden on-dark bg-[hsl(var(--hero-bg))] text-white">
         <BackgroundEffects />
         <div
           className="absolute inset-0 pointer-events-none"
@@ -168,7 +168,7 @@ export function LocalLandingPageTemplate({
                   <Button
                     asChild
                     size="lg"
-                    className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground font-semibold glow-blue"
+                    className="w-full sm:w-auto bg-accent hover:bg-accent-hover text-accent-foreground font-semibold glow-blue"
                   >
                     <Link to="/contact" className="inline-flex items-center gap-2">
                       Request a Quote
@@ -265,7 +265,7 @@ export function LocalLandingPageTemplate({
               </div>
 
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold">
+                <Button asChild className="bg-accent hover:bg-accent-hover text-accent-foreground font-semibold">
                   <Link to="/contact">Talk to Our Team</Link>
                 </Button>
                 <Button asChild variant="outline" className="font-semibold">
@@ -455,7 +455,7 @@ export function LocalLandingPageTemplate({
 
             <div className="mt-7 flex flex-col sm:flex-row justify-center gap-3">
               <MagneticButton strength={0.3}>
-                <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground glow-blue w-full sm:w-auto">
+                <Button asChild size="lg" className="bg-accent hover:bg-accent-hover text-accent-foreground glow-blue w-full sm:w-auto">
                   <Link to="/contact">Schedule a Call</Link>
                 </Button>
               </MagneticButton>

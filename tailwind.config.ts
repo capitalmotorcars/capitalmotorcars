@@ -63,6 +63,23 @@ export default {
           600: "hsl(var(--neutral-600))",
         },
       },
+      // Accent/destructive need different shades as text vs. as a fill to pass WCAG AA in both themes.
+      backgroundColor: {
+        accent: {
+          DEFAULT: "hsl(var(--accent-solid))",
+          foreground: "hsl(var(--accent-foreground))",
+          hover: "hsl(var(--accent-hover))",
+        },
+      },
+      textColor: {
+        // `section` is also a background color; without this, `[&_button]:text-section` renders near-white text.
+        section: "hsl(var(--foreground))",
+        "section-muted": "hsl(var(--muted-foreground))",
+        destructive: {
+          DEFAULT: "hsl(var(--destructive-text))",
+          foreground: "hsl(var(--destructive-foreground))",
+        },
+      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",

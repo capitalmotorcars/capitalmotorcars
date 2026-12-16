@@ -114,7 +114,7 @@ export function ServiceTemplate({
         <Button 
           asChild 
           size="lg" 
-          className="bg-accent hover:bg-accent/90 text-accent-foreground"
+          className="bg-accent hover:bg-accent-hover text-accent-foreground"
         >
           <Link to="/contact">Schedule a Call</Link>
         </Button>

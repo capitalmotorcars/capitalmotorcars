@@ -144,7 +144,7 @@ export default function LeaseTransferPage() {
               <thead>
                 <tr className="border-b border-border/40">
                   <th className="text-left p-4 text-xs font-black uppercase tracking-[0.2em] text-muted-foreground">Factor</th>
-                  <th className="text-left p-4 text-xs font-black uppercase tracking-[0.2em] text-red-500">Early Termination</th>
+                  <th className="text-left p-4 text-xs font-black uppercase tracking-[0.2em] text-red-700 dark:text-red-400">Early Termination</th>
                   <th className="text-left p-4 text-xs font-black uppercase tracking-[0.2em] text-accent">Lease Transfer</th>
                 </tr>
               </thead>
@@ -152,7 +152,7 @@ export default function LeaseTransferPage() {
                 {savingsData.map((row, i) => (
                   <tr key={i} className="border-b border-border/20 last:border-0">
                     <td className="p-4 font-bold text-foreground">{row.label}</td>
-                    <td className="p-4 text-red-500/80">{row.withoutUs}</td>
+                    <td className="p-4 text-red-700 dark:text-red-400">{row.withoutUs}</td>
                     <td className="p-4 text-accent font-semibold">{row.withUs}</td>
                   </tr>
                 ))}
@@ -190,7 +190,7 @@ export default function LeaseTransferPage() {
                   </div>
                   <div>
                     <h3 className="font-black text-xl uppercase tracking-tighter mb-3 text-black dark:text-white group-hover:text-accent transition-colors">{step.title}</h3>
-                    <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 leading-relaxed group-hover:text-muted-foreground transition-colors">{step.description}</p>
+                    <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground leading-relaxed group-hover:text-muted-foreground transition-colors">{step.description}</p>
                   </div>
                 </div>
               </motion.div>

@@ -41,9 +41,15 @@ export function ServiceHero({
     return (
         <section className="pt-12 md:pt-20 ">
             <div className="relative h-full flex flex-col">
-                {/* Top half: Blurred background */}
-                <div className="absolute top-0 left-0 right-0 h-[40vh] md:h-[45vh] overflow-hidden">
-                    <motion.img
+                <div className="absolute inset-0 bg-white dark:bg-[hsl(0,0%,4%)]" aria-hidden />
+
+                {/* Content */}
+                <div className="relative z-10 flex-1 flex flex-col dark:bg-white/[0.02] ">
+                    {/* Hero Header */}
+                    <div className="relative z-50 w-full min-h-[45vh] py-8  px-4 gap-1 md:gap-2 lg:px-8 flex flex-col items-center justify-center text-center">
+              {/* Photo band: sized by the text it sits behind, so white text never runs past it */}
+              <div className="absolute inset-0 -z-10 overflow-hidden bg-black" aria-hidden>
+                <motion.img
                         initial={{ scale: 1.1, opacity: 0 }}
                         animate={{ scale: 1.05, opacity: 1 }}
                         transition={{ duration: 1.2, ease: "easeOut" }}
@@ -52,33 +58,10 @@ export function ServiceHero({
                         className="w-full h-full object-cover object-center blur-[2px]"
                         aria-hidden
                     />
-                </div>
-
-                {/* Dark overlay for text readability */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 1 }}
-                    className="absolute top-0 left-0 right-0 h-[40vh] md:h-[45vh] bg-black/40"
-                    aria-hidden
-                />
-
-                {/* Gradient fade to bottom content */}
-                <div
-                    className="absolute top-[20vh] md:top-[22.5vh] left-0 right-0 h-[20vh] md:h-[22.5vh] bg-gradient-to-b from-transparent via-white/20 to-white dark:to-[hsl(0,0%,4%)]"
-                    aria-hidden
-                />
-
-                {/* Bottom half: Solid background */}
-                <div
-                    className="absolute top-[40vh] md:top-[45vh] left-0 right-0 bottom-0 bg-white dark:bg-[hsl(0,0%,4%)]"
-                    aria-hidden
-                />
-
-                {/* Content */}
-                <div className="relative z-10 flex-1 flex flex-col dark:bg-white/[0.02] ">
-                    {/* Hero Header */}
-                    <div className="mx-auto h-[45vh]  px-4 gap-1 md:gap-2 lg:px-8 flex flex-col items-center justify-center text-center">
+                <div className="absolute inset-0 bg-black/60" />
+                {/* Soft fade, kept inside the bottom padding so it never sits behind text */}
+                <div className="absolute inset-x-0 bottom-0 h-7 bg-gradient-to-b from-transparent to-white dark:to-[hsl(0,0%,4%)]" />
+              </div>
                         <motion.span
                             initial={{ opacity: 0, y: -20 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -110,7 +93,7 @@ export function ServiceHero({
                             <Button
                                 asChild
                                 size="default"
-                                className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-sm md:text-lg h-10 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl shadow-xl shadow-accent/20"
+                                className="bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-sm md:text-lg h-10 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl shadow-xl shadow-accent/20"
                             >
                                 <Link to={primaryAction.href}>{primaryAction.label}</Link>
                             </Button>

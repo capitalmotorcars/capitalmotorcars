@@ -41,27 +41,27 @@ export function ComparisonTemplate({ data }: { data: ComparisonData }) {
     createWebPageSchema({
       name: data.title,
       description: data.description,
-      url: `https://www.capitalmotorcars.com/comparisons/\${data.slug}`,
+      url: `https://www.capitalmotorcars.com/comparisons/${data.slug}`,
     }),
     createBreadcrumbSchema([
       { name: 'Home', url: 'https://www.capitalmotorcars.com/' },
       { name: 'Comparisons', url: 'https://www.capitalmotorcars.com/comparisons' },
-      { name: `\${data.vehicle1.make} \${data.vehicle1.model} vs \${data.vehicle2.make} \${data.vehicle2.model}`, url: `https://www.capitalmotorcars.com/comparisons/\${data.slug}` },
+      { name: `${data.vehicle1.make} ${data.vehicle1.model} vs ${data.vehicle2.make} ${data.vehicle2.model}`, url: `https://www.capitalmotorcars.com/comparisons/${data.slug}` },
     ]),
   ];
 
   return (
     <Layout>
       <SEO
-        title={`\${data.title} | Capital Motor Cars`}
+        title={`${data.title} | Capital Motor Cars`}
         description={data.description}
-        canonicalPath={`/comparisons/\${data.slug}`}
+        canonicalPath={`/comparisons/${data.slug}`}
         seoKeywords={data.keywords}
         ogType="website"
       />
       <JsonLd data={schemas} />
 
-      <section className="relative overflow-hidden bg-[hsl(var(--hero-bg))] text-white">
+      <section className="relative overflow-hidden on-dark bg-[hsl(var(--hero-bg))] text-white">
         <BackgroundEffects />
         <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(circle at 14% 18%, hsl(var(--accent) / 0.18), transparent 30%), radial-gradient(circle at 86% 22%, hsl(var(--accent) / 0.1), transparent 28%)' }} />
 
@@ -91,7 +91,7 @@ export function ComparisonTemplate({ data }: { data: ComparisonData }) {
             {/* Vehicle 1 */}
             <div className="bg-card dark:bg-white/[0.02] border border-border/50 dark:border-white/10 rounded-3xl overflow-hidden shadow-2xl">
               <div className="h-64 overflow-hidden relative">
-                <img src={data.vehicle1.image} alt={`\${data.vehicle1.make} \${data.vehicle1.model}`} className="w-full h-full object-cover"  loading="lazy" decoding="async" />
+                <img src={data.vehicle1.image} alt={`${data.vehicle1.make} ${data.vehicle1.model}`} className="w-full h-full object-cover"  loading="lazy" decoding="async" />
                 <div className="absolute bottom-4 left-4">
                   <span className="bg-black/80 backdrop-blur text-white px-4 py-2 rounded-xl font-bold text-xl">
                     {data.vehicle1.make} {data.vehicle1.model}
@@ -101,7 +101,7 @@ export function ComparisonTemplate({ data }: { data: ComparisonData }) {
               <div className="p-8 space-y-6">
                 <div className="flex justify-between items-center border-b border-border/50 pb-4">
                   <span className="text-muted-foreground flex items-center gap-2"><DollarSign className="w-4 h-4 text-accent" /> Est. Lease</span>
-                  <span className="font-bold text-xl">~\${data.vehicle1.price}/mo</span>
+                  <span className="font-bold text-xl">~${data.vehicle1.price}/mo</span>
                 </div>
                 <div className="flex justify-between items-center border-b border-border/50 pb-4">
                   <span className="text-muted-foreground flex items-center gap-2"><Gauge className="w-4 h-4 text-accent" /> Horsepower</span>
@@ -112,7 +112,7 @@ export function ComparisonTemplate({ data }: { data: ComparisonData }) {
                   <span className="font-bold">{data.vehicle1.mpg}</span>
                 </div>
                 <div className="pt-4">
-                  <h4 className="font-bold mb-3">Key Advantages:</h4>
+                  <h2 className="font-bold mb-3">Key Advantages:</h2>
                   <ul className="space-y-2">
                     {data.vehicle1.pros.map(pro => (
                       <li key={pro} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -122,7 +122,7 @@ export function ComparisonTemplate({ data }: { data: ComparisonData }) {
                   </ul>
                 </div>
                 <Button className="w-full mt-4" asChild>
-                  <Link to={`/contact?vehicle=\${data.vehicle1.make} \${data.vehicle1.model}`}>Quote {data.vehicle1.model}</Link>
+                  <Link to={`/contact?vehicle=${data.vehicle1.make} ${data.vehicle1.model}`}>Quote {data.vehicle1.model}</Link>
                 </Button>
               </div>
             </div>
@@ -130,7 +130,7 @@ export function ComparisonTemplate({ data }: { data: ComparisonData }) {
             {/* Vehicle 2 */}
             <div className="bg-card dark:bg-white/[0.02] border border-border/50 dark:border-white/10 rounded-3xl overflow-hidden shadow-2xl">
               <div className="h-64 overflow-hidden relative">
-                <img src={data.vehicle2.image} alt={`\${data.vehicle2.make} \${data.vehicle2.model}`} className="w-full h-full object-cover"  loading="lazy" decoding="async" />
+                <img src={data.vehicle2.image} alt={`${data.vehicle2.make} ${data.vehicle2.model}`} className="w-full h-full object-cover"  loading="lazy" decoding="async" />
                 <div className="absolute bottom-4 left-4">
                   <span className="bg-black/80 backdrop-blur text-white px-4 py-2 rounded-xl font-bold text-xl">
                     {data.vehicle2.make} {data.vehicle2.model}
@@ -140,7 +140,7 @@ export function ComparisonTemplate({ data }: { data: ComparisonData }) {
               <div className="p-8 space-y-6">
                 <div className="flex justify-between items-center border-b border-border/50 pb-4">
                   <span className="text-muted-foreground flex items-center gap-2"><DollarSign className="w-4 h-4 text-accent" /> Est. Lease</span>
-                  <span className="font-bold text-xl">~\${data.vehicle2.price}/mo</span>
+                  <span className="font-bold text-xl">~${data.vehicle2.price}/mo</span>
                 </div>
                 <div className="flex justify-between items-center border-b border-border/50 pb-4">
                   <span className="text-muted-foreground flex items-center gap-2"><Gauge className="w-4 h-4 text-accent" /> Horsepower</span>
@@ -151,7 +151,7 @@ export function ComparisonTemplate({ data }: { data: ComparisonData }) {
                   <span className="font-bold">{data.vehicle2.mpg}</span>
                 </div>
                 <div className="pt-4">
-                  <h4 className="font-bold mb-3">Key Advantages:</h4>
+                  <h2 className="font-bold mb-3">Key Advantages:</h2>
                   <ul className="space-y-2">
                     {data.vehicle2.pros.map(pro => (
                       <li key={pro} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -161,7 +161,7 @@ export function ComparisonTemplate({ data }: { data: ComparisonData }) {
                   </ul>
                 </div>
                 <Button className="w-full mt-4" asChild>
-                  <Link to={`/contact?vehicle=\${data.vehicle2.make} \${data.vehicle2.model}`}>Quote {data.vehicle2.model}</Link>
+                  <Link to={`/contact?vehicle=${data.vehicle2.make} ${data.vehicle2.model}`}>Quote {data.vehicle2.model}</Link>
                 </Button>
               </div>
             </div>
@@ -181,7 +181,7 @@ export function ComparisonTemplate({ data }: { data: ComparisonData }) {
               <p>{data.verdict}</p>
               
               <div className="mt-8 flex justify-center">
-                <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground glow-blue">
+                <Button asChild size="lg" className="bg-accent hover:bg-accent-hover text-accent-foreground glow-blue">
                   <Link to="/contact">Get Lease Quotes for Both</Link>
                 </Button>
               </div>

@@ -117,7 +117,7 @@ export default function CarLeasingHudsonCountyPage() {
       />
 
       {/* Hero */}
-      <section className="relative min-h-[60vh] flex items-center py-20 overflow-hidden">
+      <section className="on-dark relative min-h-[60vh] flex items-center py-20 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-black/90 to-black/70 z-10" />
         <div
           className="absolute inset-0 bg-cover bg-center"

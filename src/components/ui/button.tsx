@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         // Primary: Blue accent background (use sparingly - CTAs only)
-        default: "bg-accent text-accent-foreground hover:bg-accent/90",
+        default: "bg-accent text-accent-foreground hover:bg-accent-hover",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         // Secondary: Navy outline style (no blue background)
         outline: "border border-primary bg-background text-primary hover:bg-muted",
