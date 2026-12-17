@@ -921,10 +921,6 @@ export default function BlogPostPage() {
                     <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-blue-400/20 rounded-full blur-3xl" />
 
                     <div className="relative z-10">
-                      <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mb-8 shadow-xl">
-                        <Phone className="w-7 h-7 text-accent animate-pulse" />
-                      </div>
-
                       <h2 className="text-3xl font-black text-white tracking-tight mb-4 leading-tight">
                         Ready for Your <br />
                         <span className="text-white/70">Next Upgrade?</span>
@@ -940,13 +936,6 @@ export default function BlogPostPage() {
                           <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
                         </Link>
                       </Button>
-
-                      <div className="mt-6 flex items-center justify-center gap-2">
-                        <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-                        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/60">
-                          Now Accepting Inquiries
-                        </p>
-                      </div>
                     </div>
                   </div>
                 </div>

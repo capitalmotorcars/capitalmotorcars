@@ -15,7 +15,7 @@ export default function BMWBrandPage() {
         title="2026 BMW Lease Deals NJ & NY | Zero Down Specials"
         description="Discover aggressive 2026 BMW lease deals in NJ & NY. Experience the Ultimate Driving Machine with zero down specials on the 3 Series, X5, and more."
         seoKeywords={['2026 BMW lease deals NJ', 'BMW lease specials NY', 'zero down BMW lease', 'BMW broker NJ']}
-        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/BMW_M3_Competition_%28G80%29_IMG_4041.jpg/1280px-BMW_M3_Competition_%28G80%29_IMG_4041.jpg"
+        ogImage="/blog-images/bmw-m3-competition-xdrive.jpg"
         canonicalPath="/brand/bmw"
       />
       <JsonLd data={[
@@ -32,7 +32,7 @@ export default function BMWBrandPage() {
         title="2026 BMW Lease Deals"
         highlightedTitle=""
         subtitle="Discover aggressive 2026 BMW lease deals in NJ & NY. Experience the Ultimate Driving Machine with zero down specials on the 3 Series, X5, and more."
-        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/BMW_M3_Competition_%28G80%29_IMG_4041.jpg/1280px-BMW_M3_Competition_%28G80%29_IMG_4041.jpg"
+        heroImage="/blog-images/bmw-m3-competition-xdrive.jpg"
         primaryAction={{ label: "View SUVs", href: "/vehicles/suv" }}
         secondaryAction={{ label: "Call Us", href: "tel:+12015095555", icon: Phone }}
       />
@@ -45,7 +45,7 @@ export default function BMWBrandPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center mb-12">
             <h2 className="text-3xl md:text-5xl font-black uppercase mb-4">Experience The Ultimate Driving Machine</h2>
-            <p className="text-lg text-muted-foreground">BMW seamlessly blends thrilling performance with unmistakable luxury. Whether you're seeking a sporty sedan or a versatile SAV, our brokers negotiate the perfect lease for your lifestyle - with zero dealer markup.</p>
+            <p className="text-lg text-muted-foreground">BMW seamlessly blends thrilling performance with unmistakable luxury. Whether you're seeking a sporty sedan or a versatile SAV, our brokers negotiate the perfect lease for your lifestyle, with zero dealer markup.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             <div className="p-8 rounded-3xl bg-card border border-border/50 text-center flex flex-col items-center hover:border-accent transition-colors">
@@ -73,7 +73,7 @@ export default function BMWBrandPage() {
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
             <div className="md:w-1/2">
               <div className="aspect-video rounded-3xl overflow-hidden bg-muted">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/BMW_M3_Competition_%28G80%29_IMG_4041.jpg/1280px-BMW_M3_Competition_%28G80%29_IMG_4041.jpg" alt="BMW Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
+                <img src="/blog-images/bmw-m3-competition-xdrive.jpg" alt="BMW Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
               </div>
             </div>
             <div className="md:w-1/2">
@@ -129,7 +129,7 @@ export default function BMWBrandPage() {
             </div>
             <h2 className="text-3xl font-black uppercase mb-6 relative z-10">Why Lease a BMW?</h2>
             <p className="text-xl text-muted-foreground relative z-10 leading-relaxed">
-              Leasing a BMW protects you from the steep depreciation typical of German luxury cars - BMWs lose 50-60% of their value in the first 3 years. By leasing, you drive a brand new model with full warranty coverage, BMW Ultimate Care maintenance included, and a predictable monthly payment with no surprise repair bills.
+              Leasing a BMW protects you from the steep depreciation typical of German luxury cars, as BMWs lose 50 to 60% of their value in the first 3 years. By leasing, you drive a brand new model with full warranty coverage, BMW Ultimate Care maintenance included, and a predictable monthly payment with no surprise repair bills.
             </p>
           </div>
         </div>

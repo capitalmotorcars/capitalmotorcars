@@ -15,7 +15,7 @@ export default function MercedesBenzBrandPage() {
         title="2026 Mercedes-Benz Lease Deals NJ & NY | Zero Down Specials"
         description="Get the best 2026 Mercedes-Benz lease deals in New Jersey. Drive a new C-Class, GLE, or S-Class with zero down and low monthly payments."
         seoKeywords={['2026 Mercedes-Benz lease deals NJ', 'Mercedes-Benz lease specials NY', 'zero down Mercedes-Benz lease', 'Mercedes-Benz broker NJ']}
-        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Mercedes-Benz_W223_IMG_6663.jpg/1280px-Mercedes-Benz_W223_IMG_6663.jpg"
+        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Mercedes-Benz_S560_at_the_New_York_International_Auto_Show_NYIAS_%2839516097620%29.jpg/1280px-Mercedes-Benz_S560_at_the_New_York_International_Auto_Show_NYIAS_%2839516097620%29.jpg"
         canonicalPath="/brand/mercedes-benz"
       />
       <JsonLd data={[
@@ -32,7 +32,7 @@ export default function MercedesBenzBrandPage() {
         title="2026 Mercedes-Benz Lease Deals"
         highlightedTitle=""
         subtitle="Get the best 2026 Mercedes-Benz lease deals in New Jersey. Drive a new C-Class, GLE, or S-Class with zero down and low monthly payments."
-        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Mercedes-Benz_W223_IMG_6663.jpg/1280px-Mercedes-Benz_W223_IMG_6663.jpg"
+        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Mercedes-Benz_S560_at_the_New_York_International_Auto_Show_NYIAS_%2839516097620%29.jpg/1280px-Mercedes-Benz_S560_at_the_New_York_International_Auto_Show_NYIAS_%2839516097620%29.jpg"
         primaryAction={{ label: "View SUVs", href: "/vehicles/suv" }}
         secondaryAction={{ label: "Call Us", href: "tel:+12015095555", icon: Phone }}
       />
@@ -73,7 +73,7 @@ export default function MercedesBenzBrandPage() {
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
             <div className="md:w-1/2">
               <div className="aspect-video rounded-3xl overflow-hidden bg-muted">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Mercedes-Benz_W223_IMG_6663.jpg/1280px-Mercedes-Benz_W223_IMG_6663.jpg" alt="Mercedes-Benz Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Mercedes-Benz_S560_at_the_New_York_International_Auto_Show_NYIAS_%2839516097620%29.jpg/1280px-Mercedes-Benz_S560_at_the_New_York_International_Auto_Show_NYIAS_%2839516097620%29.jpg" alt="Mercedes-Benz Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
               </div>
             </div>
             <div className="md:w-1/2">
@@ -81,9 +81,9 @@ export default function MercedesBenzBrandPage() {
                 <Landmark className="w-4 h-4" />
                 Brand Heritage
               </div>
-              <h2 className="text-3xl font-black uppercase mb-6">The <span className="text-accent italic">Mercedes-Benz</span> Legacy</h2>
+              <h2 className="text-3xl font-black uppercase mb-6">The <span className="text-accent italic mr-1.5">Mercedes-Benz</span> Legacy</h2>
               <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-                As the inventor of the modern automobile in 1886, Mercedes-Benz represents the pinnacle of engineering excellence and safety innovation. Karl Benz's Patent Motorcar was the foundation of a legacy that now spans the C-Class, GLE, and S-Class - each a benchmark in their respective segments. Their relentless 'The Best or Nothing' motto drives every design and engineering decision.
+                As the inventor of the modern automobile in 1886, Mercedes-Benz represents the pinnacle of engineering excellence and safety innovation. Karl Benz's Patent Motorcar was the foundation of a legacy that now spans the C-Class, GLE, and S-Class, each a benchmark in their respective segments. Their relentless 'The Best or Nothing' motto drives every design and engineering decision.
               </p>
             </div>
           </div>
@@ -129,7 +129,7 @@ export default function MercedesBenzBrandPage() {
             </div>
             <h2 className="text-3xl font-black uppercase mb-6 relative z-10">Why Lease a Mercedes-Benz?</h2>
             <p className="text-xl text-muted-foreground relative z-10 leading-relaxed">
-              A Mercedes-Benz lease lets you experience top-tier luxury at a significantly lower monthly payment than financing, while keeping you protected under a full manufacturer warranty. You'll always drive the latest MBUX technology, the newest safety features, and avoid the massive depreciation hit that hits Mercedes-Benz owners hardest in years 1-3.
+              A Mercedes-Benz lease lets you experience top-tier luxury at a significantly lower monthly payment than financing, while keeping you protected under a full manufacturer warranty. You'll always drive the latest MBUX technology, the newest safety features, and avoid the massive depreciation hit that hits Mercedes-Benz owners hardest in years 1 to 3.
             </p>
           </div>
         </div>
