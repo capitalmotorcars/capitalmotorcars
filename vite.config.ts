@@ -10,6 +10,12 @@ function rejectServiceRoleKey(mode: string): Plugin {
     buildStart() {
       const env = loadEnv(mode, process.cwd(), "VITE_");
       for (const [key, value] of Object.entries(env)) {
+        if (value?.startsWith("sb_secret_")) {
+          throw new Error(
+            `Security error: ${key} contains a Supabase secret key. ` +
+            `Use the publishable key here and move the secret key to server-only SUPABASE_SERVICE_ROLE_KEY.`
+          );
+        }
         if (!value || !value.startsWith("eyJ")) continue;
         const parts = value.split(".");
         if (parts.length !== 3) continue;

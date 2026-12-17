@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { applyApiCors } from '../../lib/httpCors.mjs';
+import { guardSubmission } from '../../lib/formGuard.mjs';
 import { processLead } from '../../lib/processLead.mjs';
 import { withClientGeo } from '../../lib/clientGeo.mjs';
 import { syncLeadToSheet } from '../../lib/sheetSync.mjs';
@@ -53,8 +54,13 @@ export default async function handler(req: Req, res: Res) {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
   }
 
+  const guard = await guardSubmission('trade-in', req, isSupabaseConfigured ? supabase : null);
+  if (guard.ok === false) {
+    return res.status(guard.status).json({ success: false, error: guard.error });
+  }
+
   // Save to database first so a submission is never lost even if email fails.
-  const lead = withClientGeo(req.body as Record<string, unknown> | undefined, req.headers);
+  const lead = withClientGeo(guard.body, req.headers);
   await saveSubmissionToDb('trade-in', lead);
   await syncLeadToSheet('trade-in', lead);
 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -20,6 +20,7 @@ import { cn } from '@/lib/utils';
 import { FormSuccessMessage } from './FormSuccessMessage';
 import { getSubmitErrorMessage, getSubmitErrorFromException } from './getSubmitErrorMessage';
 import { WEBHOOK_TRADE_IN_PATH } from '@/lib/webhook';
+import { HoneypotField, HONEYPOT_KEY } from './HoneypotField';
 import { CONSULTANT_OPTIONS, getConsultantEmail } from '@/lib/creditConstants';
 
 const MAX_EXTERIOR = 5;
@@ -69,6 +70,7 @@ const formatPhoneNumber = (value: string) => {
 };
 
 export function TradeInValueForm() {
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -167,7 +169,7 @@ export function TradeInValueForm() {
       const res = await fetch(WEBHOOK_TRADE_IN_PATH, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, [HONEYPOT_KEY]: honeypotRef.current?.value ?? '' }),
       });
       const json = await res.json().catch(() => ({}));
       if (res.status < 200 || res.status >= 300) {
@@ -407,6 +409,7 @@ export function TradeInValueForm() {
           'Submit Trade-In Value Request'
         )}
       </Button>
+      <HoneypotField ref={honeypotRef} />
     </form>
   );
 }

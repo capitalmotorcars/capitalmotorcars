@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { applyApiCors } from '../lib/httpCors.mjs';
-import { extractLeadsForSheet, formatDateTime } from '../lib/sheetSync.mjs';
+import { hasValidApiKey } from '../lib/apiAuth.mjs';
+import { csvCell, extractLeadsForSheet, formatDateTime } from '../lib/sheetSync.mjs';
 
 
 declare var process: { env: Record<string, string | undefined> };
@@ -29,12 +30,7 @@ export default async function handler(req: Req, res: Res) {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
   }
 
-  const queryKey = typeof req.query?.key === 'string' ? req.query.key : undefined;
-  const headerKey = req.headers?.['x-cmc-api-key'] as string | undefined;
-  const apiKey = headerKey || queryKey;
-  const expectedKey = process.env.CMC_API_KEY;
-
-  if (!expectedKey || apiKey !== expectedKey) {
+  if (!hasValidApiKey(req)) {
     return res.status(401).json({ success: false, error: 'Unauthorized' });
   }
 
@@ -64,7 +60,8 @@ export default async function handler(req: Req, res: Res) {
 
     const { data, error } = await query;
     if (error) {
-      return res.status(500).json({ success: false, error: error.message });
+      console.error('[ExportLeads] Database error:', error.message);
+      return res.status(500).json({ success: false, error: 'Database error' });
     }
 
     const rows: Array<{ firstName: string; email: string; type: string; date: string }> = [];
@@ -88,11 +85,7 @@ export default async function handler(req: Req, res: Res) {
     const csvHeader = 'First Name,Email,Submission Type,Date Submitted\r\n';
     const csvRows = rows
       .map((r) => {
-        const cleanFirst = `"${(r.firstName || '').replace(/"/g, '""')}"`;
-        const cleanEmail = `"${(r.email || '').replace(/"/g, '""')}"`;
-        const cleanType = `"${(r.type || '').replace(/"/g, '""')}"`;
-        const cleanDate = `"${(r.date || '').replace(/"/g, '""')}"`;
-        return `${cleanFirst},${cleanEmail},${cleanType},${cleanDate}`;
+        return [r.firstName, r.email, r.type, r.date].map(csvCell).join(',');
       })
       .join('\r\n');
 
@@ -102,7 +95,7 @@ export default async function handler(req: Req, res: Res) {
     res.setHeader('Content-Disposition', 'attachment; filename="capital_motor_cars_leads.csv"');
     return res.status(200).send(csvContent);
   } catch (err) {
-    const msg = err instanceof Error ? err.message : 'Internal server error';
-    return res.status(500).json({ success: false, error: msg });
+    console.error('[ExportLeads] Request failed:', err instanceof Error ? err.message : err);
+    return res.status(500).json({ success: false, error: 'Internal server error' });
   }
 }

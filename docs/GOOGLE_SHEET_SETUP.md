@@ -36,6 +36,14 @@ function doPost(e) {
       data = JSON.parse(e.postData.contents);
     }
 
+    // Reject posts that do not come from the website server.
+    var secret = PropertiesService.getScriptProperties().getProperty("WEBHOOK_SECRET");
+    if (!secret || data.secret !== secret) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: "error", message: "Unauthorized" }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
     var firstName = data.firstName || data["First Name"] || "";
     var lastName = data.lastName || data["Last Name"] || "";
     var email = data.email || data["Email"] || "";
@@ -68,6 +76,7 @@ function doGet(e) {
 ```
 
 3. Click the 💾 **Save** icon.
+4. Open ⚙️ **Project Settings** → **Script Properties** → add `WEBHOOK_SECRET` with a long random value (for example from `openssl rand -hex 32`). Use the same value for `GOOGLE_SHEET_WEBHOOK_SECRET` in Step 4.
 
 ---
 
@@ -85,13 +94,14 @@ function doGet(e) {
 ---
 
 ### Step 4: Webhook Configuration
-The webhook URL is pre-configured directly in code (`lib/sheetSync.mjs`), so live leads will automatically sync without needing environment variables.
-
-If you ever deploy a new Apps Script URL, you can optionally override it in `.env` and **Vercel** (`Settings > Environment Variables`):
+Set both values in `.env` (local) and **Vercel** (`Settings > Environment Variables`). Without the URL, leads are not sent to the sheet (they are still saved to the database and emailed). Never commit either value: this repository is public.
 
 ```bash
 GOOGLE_SHEET_WEBHOOK_URL="https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec"
+GOOGLE_SHEET_WEBHOOK_SECRET="the same value as WEBHOOK_SECRET in the Apps Script"
 ```
+
+When you switch to a new deployment, archive the old one (**Deploy** → **Manage deployments** → **Archive**).
 
 From now on, whenever anyone submits:
 - **Personal Credit Application** (captures applicant and co-applicant)
@@ -124,11 +134,11 @@ To also push all historical leads to your Google Sheet:
 node scripts/export-leads.mjs --sync
 ```
 
-### Option C: Download Live Excel Sheet via Browser / API
-You can download the live spreadsheet directly from the server at:
+### Option C: Download Live Excel Sheet via API
+The key must be sent as a header. It is not accepted in the URL, because URLs are kept in logs and browser history.
 
-```
-https://www.capitalmotorcars.com/api/export-leads?key=8d22beab-7e04-45b0-8eb7-9150bb6d934a&format=csv
+```bash
+curl -H "x-cmc-api-key: $CMC_API_KEY" "https://www.capitalmotorcars.com/api/export-leads?format=csv" -o leads.csv
 ```
 
 ---

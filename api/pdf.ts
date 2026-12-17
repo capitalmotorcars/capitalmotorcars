@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { applyApiCors } from '../lib/httpCors.mjs';
+import { hasValidApiKey } from '../lib/apiAuth.mjs';
 import { buildCreditPdf } from '../lib/creditPdfTemplate.mjs';
 import { buildLeadPdf } from '../lib/leadPdfTemplate.mjs';
 
@@ -29,12 +30,7 @@ export default async function handler(req: Req, res: Res) {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
   }
 
-  const queryKey = typeof req.query?.key === 'string' ? req.query.key : undefined;
-  const headerKey = req.headers?.['x-cmc-api-key'] as string | undefined;
-  const apiKey = headerKey || queryKey;
-  const expectedKey = process.env.CMC_API_KEY;
-
-  if (!expectedKey || apiKey !== expectedKey) {
+  if (!hasValidApiKey(req)) {
     return res.status(401).json({ success: false, error: 'Unauthorized' });
   }
 
@@ -108,7 +104,7 @@ export default async function handler(req: Req, res: Res) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     return res.status(200).send(fullHtml);
   } catch (err) {
-    const msg = err instanceof Error ? err.message : 'Internal server error';
-    return res.status(500).json({ success: false, error: msg });
+    console.error('[Pdf] Request failed:', err instanceof Error ? err.message : err);
+    return res.status(500).json({ success: false, error: 'Internal server error' });
   }
 }

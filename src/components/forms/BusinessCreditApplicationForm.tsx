@@ -17,6 +17,7 @@ import { Loader2, Building, User, Landmark, Upload, Shield, ChevronLeft, Chevron
 import { FormSuccessMessage } from './FormSuccessMessage';
 import { getSubmitErrorMessage, getSubmitErrorFromException } from './getSubmitErrorMessage';
 import { WEBHOOK_CREDIT_APPLICATION_PATH } from '@/lib/webhook';
+import { HoneypotField, HONEYPOT_KEY } from './HoneypotField';
 import { Link } from 'react-router-dom';
 import { CONSULTANT_OPTIONS, getConsultantEmail, US_STATES } from '@/lib/creditConstants';
 import { parsePhoneNumberFromString } from 'libphonenumber-js';
@@ -170,6 +171,7 @@ interface BusinessCreditApplicationFormProps {
 export function BusinessCreditApplicationForm({ applicationType, setApplicationType }: BusinessCreditApplicationFormProps = {}) {
   const [currentStep, setCurrentStep] = useState(1);
   const [direction, setDirection] = useState<'forward' | 'backward'>('forward');
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -311,7 +313,7 @@ export function BusinessCreditApplicationForm({ applicationType, setApplicationT
         const res = await fetch(WEBHOOK_CREDIT_APPLICATION_PATH, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
+          body: JSON.stringify({ ...payload, [HONEYPOT_KEY]: honeypotRef.current?.value ?? '' }),
         });
         const json = await res.json().catch(() => ({}));
         if (res.status < 200 || res.status >= 300) {
@@ -426,7 +428,7 @@ export function BusinessCreditApplicationForm({ applicationType, setApplicationT
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" data-clarity-mask="true">
       <div ref={formTopRef} tabIndex={-1} className="sr-only">
         Step {currentStep} of {STEPS.length}: {STEPS[currentStep - 1]?.label}
       </div>
@@ -1680,6 +1682,7 @@ export function BusinessCreditApplicationForm({ applicationType, setApplicationT
           </Button>
         )}
       </div>
+      <HoneypotField ref={honeypotRef} />
     </form>
   );
 }

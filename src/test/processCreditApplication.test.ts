@@ -113,4 +113,18 @@ describe('processCreditApplication local testing', () => {
     expect(sendCallArgs.to).toBe('mdai@capitalmotorcars.com');
     expect(sendCallArgs.subject).toBe('New Business Credit Application - Acme Logistics LLC');
   });
+
+  it('escapes the consultant value in the email and falls back to the default recipient', async () => {
+    process.env.RESEND_API_KEY = 're_test_dummy_key';
+    delete process.env.TEST_EMAIL_OVERRIDE;
+
+    await processCreditApplication({ ...validPersonalPayload, Consultant: '<a href="https://evil.example">x</a>' });
+    await processCreditApplication({ ...validPersonalPayload, Consultant: 'constructor' });
+
+    const { send } = vi.mocked(Resend).mock.results[0].value.emails;
+    expect(send.mock.calls[0][0].html).not.toContain('<a href');
+    expect(send.mock.calls[0][0].html).toContain('&lt;a href');
+    expect(send.mock.calls[0][0].to).toBe('info@capitalmotorcars.com');
+    expect(send.mock.calls[1][0].to).toBe('info@capitalmotorcars.com');
+  });
 });

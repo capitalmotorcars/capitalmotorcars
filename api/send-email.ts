@@ -1,5 +1,6 @@
 import { Resend } from 'resend';
 import { applyApiCors } from '../lib/httpCors.mjs';
+import { guardSubmission } from '../lib/formGuard.mjs';
 import {
   buildHtml,
   labelKey,
@@ -38,7 +39,11 @@ export default async function handler(req: VercelReq, res: VercelRes) {
     return res.status(500).json({ success: false, error: 'Server configuration error' });
   }
 
-  const body = req.body ?? {};
+  const guard = await guardSubmission('email', req);
+  if (guard.ok === false) {
+    return res.status(guard.status).json({ success: false, error: guard.error });
+  }
+  const body = guard.body;
   const type = (body.type as 'contact' | 'credit') ?? 'contact';
   const fromEmail = process.env.FROM_EMAIL ?? 'Capital Motor Cars <onboarding@resend.dev>';
 
@@ -60,11 +65,12 @@ export default async function handler(req: VercelReq, res: VercelRes) {
       html,
     });
     if (error) {
-      return res.status(500).json({ success: false, error: error.message });
+      console.error('[Email] Send failed:', error.message);
+      return res.status(500).json({ success: false, error: 'Failed to send email' });
     }
     return res.status(200).json({ success: true, id: data?.id });
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Failed to send email';
-    return res.status(500).json({ success: false, error: message });
+    console.error('[Email] Send threw:', err instanceof Error ? err.message : err);
+    return res.status(500).json({ success: false, error: 'Failed to send email' });
   }
 }

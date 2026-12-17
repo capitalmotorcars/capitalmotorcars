@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { applyApiCors } from '../lib/httpCors.mjs';
+import { hasValidApiKey } from '../lib/apiAuth.mjs';
 
 declare var process: { env: Record<string, string | undefined> };
 
@@ -27,10 +28,7 @@ export default async function handler(req: Req, res: Res) {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
   }
 
-  const apiKey = req.headers['x-cmc-api-key'] as string | undefined;
-  const expectedKey = process.env.CMC_API_KEY;
-
-  if (!expectedKey || apiKey !== expectedKey) {
+  if (!hasValidApiKey(req)) {
     return res.status(401).json({ success: false, error: 'Unauthorized' });
   }
 
@@ -63,12 +61,13 @@ export default async function handler(req: Req, res: Res) {
       }
       const { error } = await query;
       if (error) {
-        return res.status(500).json({ success: false, error: error.message });
+        console.error('[Submissions] Database error:', error.message);
+        return res.status(500).json({ success: false, error: 'Database error' });
       }
       return res.status(200).json({ success: true });
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Internal server error';
-      return res.status(500).json({ success: false, error: msg });
+      console.error('[Submissions] Delete failed:', err instanceof Error ? err.message : err);
+      return res.status(500).json({ success: false, error: 'Internal server error' });
     }
   }
 
@@ -91,12 +90,13 @@ export default async function handler(req: Req, res: Res) {
     const { data, error } = await query;
 
     if (error) {
-      return res.status(500).json({ success: false, error: error.message });
+      console.error('[Submissions] Database error:', error.message);
+      return res.status(500).json({ success: false, error: 'Database error' });
     }
 
     return res.status(200).json({ success: true, data });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : 'Internal server error';
-    return res.status(500).json({ success: false, error: msg });
+    console.error('[Submissions] Request failed:', err instanceof Error ? err.message : err);
+    return res.status(500).json({ success: false, error: 'Internal server error' });
   }
 }
