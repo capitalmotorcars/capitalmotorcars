@@ -15,7 +15,7 @@ export default function AlfaRomeoBrandPage() {
         title="2026 Alfa Romeo Lease Deals NJ & NY | Zero Down Specials"
         description="Lease a 2026 Alfa Romeo in NJ & NY - Giulia and Stelvio zero down specials. Italian passion meets performance at broker pricing."
         seoKeywords={['2026 Alfa Romeo lease deals NJ', 'Alfa Romeo lease specials NY', 'zero down Alfa Romeo lease', 'Alfa Romeo broker NJ']}
-        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Alfa_952_26.06.19_JM_%281%29_%28cropped%29.jpg/1280px-Alfa_952_26.06.19_JM_%281%29_%28cropped%29.jpg"
+        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Alfa_Romeo_Stelvio_at_2016_LA_Auto_Show.jpg/1280px-Alfa_Romeo_Stelvio_at_2016_LA_Auto_Show.jpg"
         canonicalPath="/brand/alfa-romeo"
       />
       <JsonLd data={[
@@ -32,7 +32,7 @@ export default function AlfaRomeoBrandPage() {
         title="2026 Alfa Romeo Lease Deals"
         highlightedTitle=""
         subtitle="Lease a 2026 Alfa Romeo in NJ & NY - Giulia and Stelvio zero down specials. Italian passion meets performance at broker pricing."
-        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Alfa_952_26.06.19_JM_%281%29_%28cropped%29.jpg/1280px-Alfa_952_26.06.19_JM_%281%29_%28cropped%29.jpg"
+        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Alfa_Romeo_Stelvio_at_2016_LA_Auto_Show.jpg/1280px-Alfa_Romeo_Stelvio_at_2016_LA_Auto_Show.jpg"
         primaryAction={{ label: "View SUVs", href: "/vehicles/suv" }}
         secondaryAction={{ label: "Call Us", href: "tel:+12015095555", icon: Phone }}
       />
@@ -73,7 +73,7 @@ export default function AlfaRomeoBrandPage() {
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
             <div className="md:w-1/2">
               <div className="aspect-video rounded-3xl overflow-hidden bg-muted">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Alfa_952_26.06.19_JM_%281%29_%28cropped%29.jpg/1280px-Alfa_952_26.06.19_JM_%281%29_%28cropped%29.jpg" alt="Alfa Romeo Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Alfa_Romeo_Stelvio_at_2016_LA_Auto_Show.jpg/1280px-Alfa_Romeo_Stelvio_at_2016_LA_Auto_Show.jpg" alt="Alfa Romeo Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
               </div>
             </div>
             <div className="md:w-1/2">

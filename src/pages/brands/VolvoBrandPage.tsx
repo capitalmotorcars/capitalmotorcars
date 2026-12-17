@@ -15,7 +15,7 @@ export default function VolvoBrandPage() {
         title="2026 Volvo Lease Deals NJ & NY | Zero Down Specials"
         description="Lease a 2026 Volvo in NJ & NY - XC90, XC60, and EX90 zero down specials. Swedish safety and luxury at broker pricing."
         seoKeywords={['2026 Volvo lease deals NJ', 'Volvo lease specials NY', 'zero down Volvo lease', 'Volvo broker NJ']}
-        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Volvo_XC90_T8_AWD_Plug-in_Hybrid_Plus_%28II%2C_2._Facelift%29_%E2%80%93_f_03102025.jpg/1280px-Volvo_XC90_T8_AWD_Plug-in_Hybrid_Plus_%28II%2C_2._Facelift%29_%E2%80%93_f_03102025.jpg"
+        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Volvo_V60_at_the_New_York_International_Auto_Show_NYIAS_%2840611957354%29.jpg/1280px-Volvo_V60_at_the_New_York_International_Auto_Show_NYIAS_%2840611957354%29.jpg"
         canonicalPath="/brand/volvo"
       />
       <JsonLd data={[
@@ -32,7 +32,7 @@ export default function VolvoBrandPage() {
         title="2026 Volvo Lease Deals"
         highlightedTitle=""
         subtitle="Lease a 2026 Volvo in NJ & NY - XC90, XC60, and EX90 zero down specials. Swedish safety and luxury at broker pricing."
-        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Volvo_XC90_T8_AWD_Plug-in_Hybrid_Plus_%28II%2C_2._Facelift%29_%E2%80%93_f_03102025.jpg/1280px-Volvo_XC90_T8_AWD_Plug-in_Hybrid_Plus_%28II%2C_2._Facelift%29_%E2%80%93_f_03102025.jpg"
+        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Volvo_V60_at_the_New_York_International_Auto_Show_NYIAS_%2840611957354%29.jpg/1280px-Volvo_V60_at_the_New_York_International_Auto_Show_NYIAS_%2840611957354%29.jpg"
         primaryAction={{ label: "View SUVs", href: "/vehicles/suv" }}
         secondaryAction={{ label: "Call Us", href: "tel:+12015095555", icon: Phone }}
       />
@@ -73,7 +73,7 @@ export default function VolvoBrandPage() {
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
             <div className="md:w-1/2">
               <div className="aspect-video rounded-3xl overflow-hidden bg-muted">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Volvo_XC90_T8_AWD_Plug-in_Hybrid_Plus_%28II%2C_2._Facelift%29_%E2%80%93_f_03102025.jpg/1280px-Volvo_XC90_T8_AWD_Plug-in_Hybrid_Plus_%28II%2C_2._Facelift%29_%E2%80%93_f_03102025.jpg" alt="Volvo Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Volvo_V60_at_the_New_York_International_Auto_Show_NYIAS_%2840611957354%29.jpg/1280px-Volvo_V60_at_the_New_York_International_Auto_Show_NYIAS_%2840611957354%29.jpg" alt="Volvo Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
               </div>
             </div>
             <div className="md:w-1/2">

@@ -15,7 +15,7 @@ export default function DodgeBrandPage() {
         title="2026 Dodge Lease Deals NJ & NY | Zero Down Specials"
         description="Lease a 2026 Dodge in NJ & NY - Charger Daytona EV, Durango, and Hornet zero down specials. American muscle performance at broker pricing."
         seoKeywords={['2026 Dodge lease deals NJ', 'Dodge lease specials NY', 'zero down Dodge lease', 'Dodge broker NJ']}
-        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Dodge_Challenger_SRT8_%282015%29_Hirschaid-20220709-RM-120221_%28cropped%29.jpg/1280px-Dodge_Challenger_SRT8_%282015%29_Hirschaid-20220709-RM-120221_%28cropped%29.jpg"
+        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Dodge_Challenger_at_the_New_York_International_Auto_Show_%288612372494%29.jpg/1280px-Dodge_Challenger_at_the_New_York_International_Auto_Show_%288612372494%29.jpg"
         canonicalPath="/brand/dodge"
       />
       <JsonLd data={[
@@ -32,7 +32,7 @@ export default function DodgeBrandPage() {
         title="2026 Dodge Lease Deals"
         highlightedTitle=""
         subtitle="Lease a 2026 Dodge in NJ & NY - Charger Daytona EV, Durango, and Hornet zero down specials. American muscle performance at broker pricing."
-        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Dodge_Challenger_SRT8_%282015%29_Hirschaid-20220709-RM-120221_%28cropped%29.jpg/1280px-Dodge_Challenger_SRT8_%282015%29_Hirschaid-20220709-RM-120221_%28cropped%29.jpg"
+        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Dodge_Challenger_at_the_New_York_International_Auto_Show_%288612372494%29.jpg/1280px-Dodge_Challenger_at_the_New_York_International_Auto_Show_%288612372494%29.jpg"
         primaryAction={{ label: "View SUVs", href: "/vehicles/suv" }}
         secondaryAction={{ label: "Call Us", href: "tel:+12015095555", icon: Phone }}
       />
@@ -73,7 +73,7 @@ export default function DodgeBrandPage() {
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
             <div className="md:w-1/2">
               <div className="aspect-video rounded-3xl overflow-hidden bg-muted">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Dodge_Challenger_SRT8_%282015%29_Hirschaid-20220709-RM-120221_%28cropped%29.jpg/1280px-Dodge_Challenger_SRT8_%282015%29_Hirschaid-20220709-RM-120221_%28cropped%29.jpg" alt="Dodge Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Dodge_Challenger_at_the_New_York_International_Auto_Show_%288612372494%29.jpg/1280px-Dodge_Challenger_at_the_New_York_International_Auto_Show_%288612372494%29.jpg" alt="Dodge Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
               </div>
             </div>
             <div className="md:w-1/2">

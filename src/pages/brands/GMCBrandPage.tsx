@@ -15,7 +15,7 @@ export default function GMCBrandPage() {
         title="2026 GMC Lease Deals NJ & NY | Zero Down Specials"
         description="Lease a 2026 GMC in NJ & NY - Sierra, Yukon, Terrain, and Hummer EV zero down specials. Professional-grade trucks and SUVs at broker pricing."
         seoKeywords={['2026 GMC lease deals NJ', 'GMC lease specials NY', 'zero down GMC lease', 'GMC broker NJ']}
-        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/2022_Chevrolet_Silverado_2500HD_High_Country%2C_Front_Left%2C_11-21-2021.jpg/1280px-2022_Chevrolet_Silverado_2500HD_High_Country%2C_Front_Left%2C_11-21-2021.jpg"
+        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/GMC_Yukon_Denali.jpg/1280px-GMC_Yukon_Denali.jpg"
         canonicalPath="/brand/gmc"
       />
       <JsonLd data={[
@@ -32,7 +32,7 @@ export default function GMCBrandPage() {
         title="2026 GMC Lease Deals"
         highlightedTitle=""
         subtitle="Lease a 2026 GMC in NJ & NY - Sierra, Yukon, Terrain, and Hummer EV zero down specials. Professional-grade trucks and SUVs at broker pricing."
-        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/2022_Chevrolet_Silverado_2500HD_High_Country%2C_Front_Left%2C_11-21-2021.jpg/1280px-2022_Chevrolet_Silverado_2500HD_High_Country%2C_Front_Left%2C_11-21-2021.jpg"
+        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/GMC_Yukon_Denali.jpg/1280px-GMC_Yukon_Denali.jpg"
         primaryAction={{ label: "View SUVs", href: "/vehicles/suv" }}
         secondaryAction={{ label: "Call Us", href: "tel:+12015095555", icon: Phone }}
       />
@@ -73,7 +73,7 @@ export default function GMCBrandPage() {
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
             <div className="md:w-1/2">
               <div className="aspect-video rounded-3xl overflow-hidden bg-muted">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/2022_Chevrolet_Silverado_2500HD_High_Country%2C_Front_Left%2C_11-21-2021.jpg/1280px-2022_Chevrolet_Silverado_2500HD_High_Country%2C_Front_Left%2C_11-21-2021.jpg" alt="GMC Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/GMC_Yukon_Denali.jpg/1280px-GMC_Yukon_Denali.jpg" alt="GMC Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
               </div>
             </div>
             <div className="md:w-1/2">

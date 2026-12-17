@@ -15,7 +15,7 @@ export default function InfinitiBrandPage() {
         title="2026 Infiniti Lease Deals NJ & NY | Zero Down Specials"
         description="Lease a 2026 Infiniti in NJ & NY - QX50, QX60, and Q50 zero down specials. Japanese luxury performance at broker pricing."
         seoKeywords={['2026 Infiniti lease deals NJ', 'Infiniti lease specials NY', 'zero down Infiniti lease', 'Infiniti broker NJ']}
-        ogImage="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?q=80&w=1600&auto=format&fit=crop"
+        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/2018_Infiniti_QX80_rear_4.2.18.jpg/1280px-2018_Infiniti_QX80_rear_4.2.18.jpg"
         canonicalPath="/brand/infiniti"
       />
       <JsonLd data={[
@@ -32,7 +32,7 @@ export default function InfinitiBrandPage() {
         title="2026 Infiniti Lease Deals"
         highlightedTitle=""
         subtitle="Lease a 2026 Infiniti in NJ & NY - QX50, QX60, and Q50 zero down specials. Japanese luxury performance at broker pricing."
-        heroImage="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?q=80&w=1600&auto=format&fit=crop"
+        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/2018_Infiniti_QX80_rear_4.2.18.jpg/1280px-2018_Infiniti_QX80_rear_4.2.18.jpg"
         primaryAction={{ label: "View SUVs", href: "/vehicles/suv" }}
         secondaryAction={{ label: "Call Us", href: "tel:+12015095555", icon: Phone }}
       />
@@ -73,7 +73,7 @@ export default function InfinitiBrandPage() {
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
             <div className="md:w-1/2">
               <div className="aspect-video rounded-3xl overflow-hidden bg-muted">
-                <img src="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?q=80&w=1600&auto=format&fit=crop" alt="Infiniti Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/2018_Infiniti_QX80_rear_4.2.18.jpg/1280px-2018_Infiniti_QX80_rear_4.2.18.jpg" alt="Infiniti Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
               </div>
             </div>
             <div className="md:w-1/2">

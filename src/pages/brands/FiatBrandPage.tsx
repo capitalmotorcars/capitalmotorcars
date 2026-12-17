@@ -15,7 +15,7 @@ export default function FiatBrandPage() {
         title="2026 Fiat Lease Deals NJ & NY | Zero Down Specials"
         description="Lease a 2026 Fiat in NJ & NY - 500e and 500X zero down specials. Italian city car style at broker pricing."
         seoKeywords={['2026 Fiat lease deals NJ', 'Fiat lease specials NY', 'zero down Fiat lease', 'Fiat broker NJ']}
-        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Fiat_500_%282007%29_02.JPG/1280px-Fiat_500_%282007%29_02.JPG"
+        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Yellow_Fiat_500_NYIAS_2013.jpg/1280px-Yellow_Fiat_500_NYIAS_2013.jpg"
         canonicalPath="/brand/fiat"
       />
       <JsonLd data={[
@@ -32,7 +32,7 @@ export default function FiatBrandPage() {
         title="2026 Fiat Lease Deals"
         highlightedTitle=""
         subtitle="Lease a 2026 Fiat in NJ & NY - 500e and 500X zero down specials. Italian city car style at broker pricing."
-        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Fiat_500_%282007%29_02.JPG/1280px-Fiat_500_%282007%29_02.JPG"
+        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Yellow_Fiat_500_NYIAS_2013.jpg/1280px-Yellow_Fiat_500_NYIAS_2013.jpg"
         primaryAction={{ label: "View SUVs", href: "/vehicles/suv" }}
         secondaryAction={{ label: "Call Us", href: "tel:+12015095555", icon: Phone }}
       />
@@ -73,7 +73,7 @@ export default function FiatBrandPage() {
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
             <div className="md:w-1/2">
               <div className="aspect-video rounded-3xl overflow-hidden bg-muted">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Fiat_500_%282007%29_02.JPG/1280px-Fiat_500_%282007%29_02.JPG" alt="Fiat Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Yellow_Fiat_500_NYIAS_2013.jpg/1280px-Yellow_Fiat_500_NYIAS_2013.jpg" alt="Fiat Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
               </div>
             </div>
             <div className="md:w-1/2">

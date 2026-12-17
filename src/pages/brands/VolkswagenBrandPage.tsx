@@ -15,7 +15,7 @@ export default function VolkswagenBrandPage() {
         title="2026 Volkswagen Lease Deals NJ & NY | Zero Down Specials"
         description="Lease a 2026 Volkswagen in NJ & NY - Tiguan, Atlas, Jetta, and ID.4 zero down specials. German engineering for everyone at broker pricing."
         seoKeywords={['2026 Volkswagen lease deals NJ', 'Volkswagen lease specials NY', 'zero down Volkswagen lease', 'Volkswagen broker NJ']}
-        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/2020_Volkswagen_Golf_Style_1.5_Front.jpg/1280px-2020_Volkswagen_Golf_Style_1.5_Front.jpg"
+        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Blue_VW_Jetta_TDI_Cup_Edition_fr_LA_Auto_Show_2009.jpg/1280px-Blue_VW_Jetta_TDI_Cup_Edition_fr_LA_Auto_Show_2009.jpg"
         canonicalPath="/brand/volkswagen"
       />
       <JsonLd data={[
@@ -32,7 +32,7 @@ export default function VolkswagenBrandPage() {
         title="2026 Volkswagen Lease Deals"
         highlightedTitle=""
         subtitle="Lease a 2026 Volkswagen in NJ & NY - Tiguan, Atlas, Jetta, and ID.4 zero down specials. German engineering for everyone at broker pricing."
-        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/2020_Volkswagen_Golf_Style_1.5_Front.jpg/1280px-2020_Volkswagen_Golf_Style_1.5_Front.jpg"
+        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Blue_VW_Jetta_TDI_Cup_Edition_fr_LA_Auto_Show_2009.jpg/1280px-Blue_VW_Jetta_TDI_Cup_Edition_fr_LA_Auto_Show_2009.jpg"
         primaryAction={{ label: "View SUVs", href: "/vehicles/suv" }}
         secondaryAction={{ label: "Call Us", href: "tel:+12015095555", icon: Phone }}
       />
@@ -73,7 +73,7 @@ export default function VolkswagenBrandPage() {
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
             <div className="md:w-1/2">
               <div className="aspect-video rounded-3xl overflow-hidden bg-muted">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/2020_Volkswagen_Golf_Style_1.5_Front.jpg/1280px-2020_Volkswagen_Golf_Style_1.5_Front.jpg" alt="Volkswagen Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Blue_VW_Jetta_TDI_Cup_Edition_fr_LA_Auto_Show_2009.jpg/1280px-Blue_VW_Jetta_TDI_Cup_Edition_fr_LA_Auto_Show_2009.jpg" alt="Volkswagen Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
               </div>
             </div>
             <div className="md:w-1/2">
