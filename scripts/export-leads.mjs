@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@supabase/supabase-js';
 import * as XLSX from 'xlsx';
-import { extractLeadsForSheet, syncLeadToSheet, GOOGLE_SHEET_WEBHOOK_URL, formatDateTime } from '../lib/sheetSync.mjs';
+import { extractLeadsForSheet, syncLeadToSheet, getSheetWebhookUrl, csvCell, formatDateTime } from '../lib/sheetSync.mjs';
 
 
 
@@ -67,13 +67,11 @@ async function main() {
   // Write CSV file (Excel-compatible with UTF-8 BOM)
   const csvOutputPath = path.join(rootDir, 'credit_applications.csv');
   const header = 'First Name,Email,Submission Type,Date Submitted\r\n';
-  const csvLines = allLeads.map((lead) => {
-    const fName = `"${(lead.firstName || '').replace(/"/g, '""')}"`;
-    const email = `"${(lead.email || '').replace(/"/g, '""')}"`;
-    const type = `"${(lead.submissionType || '').replace(/"/g, '""')}"`;
-    const date = `"${formatDateTime(lead.createdAt || lead.submittedAt).replace(/"/g, '""')}"`;
-    return `${fName},${email},${type},${date}`;
-  });
+  const csvLines = allLeads.map((lead) =>
+    [lead.firstName, lead.email, lead.submissionType, formatDateTime(lead.createdAt || lead.submittedAt)]
+      .map(csvCell)
+      .join(',')
+  );
 
   const fileContent = '\uFEFF' + header + csvLines.join('\r\n');
   fs.writeFileSync(csvOutputPath, fileContent, 'utf-8');
@@ -109,12 +107,7 @@ async function main() {
 
   if (shouldSync) {
     console.log('[Export] Syncing historical leads to Google Sheet webhook...');
-    const webhookUrl =
-      GOOGLE_SHEET_WEBHOOK_URL ||
-      process.env.GOOGLE_SHEET_WEBHOOK_URL ||
-      process.env.EXCEL_WEBHOOK_URL ||
-      process.env.LEAD_SHEET_WEBHOOK_URL;
-
+    const webhookUrl = getSheetWebhookUrl();
 
     if (!webhookUrl) {
       console.warn('[Export] GOOGLE_SHEET_WEBHOOK_URL is not set. Cannot sync to sheet.');

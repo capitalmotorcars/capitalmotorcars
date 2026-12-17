@@ -22,6 +22,7 @@ import { cn } from '@/lib/utils';
 import { FormSuccessMessage } from './FormSuccessMessage';
 import { getSubmitErrorMessage, getSubmitErrorFromException } from './getSubmitErrorMessage';
 import { WEBHOOK_CONTACT_PATH, WEBHOOK_TRADE_IN_PATH } from '@/lib/webhook';
+import { HoneypotField, HONEYPOT_KEY } from './HoneypotField';
 import { CONSULTANT_OPTIONS, getConsultantEmail } from '@/lib/creditConstants';
 
 const MAX_EXTERIOR = 5;
@@ -255,6 +256,7 @@ export function ContactForm({
   const tradeInFromUrl = getTradeInFromUrl(searchParams);
   const initialService = tradeInFromUrl ? 'trade-in' : (initialValues?.service ?? undefined);
 
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -430,7 +432,7 @@ export function ContactForm({
         const res = await fetch(WEBHOOK_TRADE_IN_PATH, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
+          body: JSON.stringify({ ...payload, [HONEYPOT_KEY]: honeypotRef.current?.value ?? '' }),
         });
         const json = await res.json().catch(() => ({}));
         if (res.status < 200 || res.status >= 300) {
@@ -486,7 +488,7 @@ export function ContactForm({
       const res = await fetch(WEBHOOK_CONTACT_PATH, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, [HONEYPOT_KEY]: honeypotRef.current?.value ?? '' }),
       });
       const json = await res.json().catch(() => ({}));
       if (res.status < 200 || res.status >= 300) {
@@ -826,6 +828,7 @@ export function ContactForm({
           'Continue'
         )}
       </Button>
+      <HoneypotField ref={honeypotRef} />
     </form>
   );
 }

@@ -1,6 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 import { applyApiCors } from "../../lib/httpCors.mjs";
-import { processCreditApplication, validateCreditApplication } from "../../lib/processCreditApplication.mjs";
+import { guardSubmission } from "../../lib/formGuard.mjs";
+import { withClientGeo } from "../../lib/clientGeo.mjs";
+import { processCreditApplication } from "../../lib/processCreditApplication.mjs";
 import { syncLeadToSheet } from "../../lib/sheetSync.mjs";
 import { forwardCreditToKora } from "../../lib/forwardCreditToKora.mjs";
 
@@ -58,27 +60,26 @@ export default async function handler(req: Req, res: Res) {
       .json({ success: false, error: "Method not allowed" });
   }
 
-  const body = req.body as Record<string, unknown> | undefined | null;
-
-  // Reject incomplete/forged payloads (bots POST directly to this public
-  // endpoint, bypassing the browser form) BEFORE persisting, so junk never
-  // reaches the database or generates a blank PDF email.
-  const { valid, error } = validateCreditApplication(body ?? {});
-  if (!valid) {
-    return res.status(400).json({ success: false, error });
+  // Reject forged, incomplete or repeated submissions BEFORE persisting, so junk
+  // never reaches the database, the email inbox or a paid API.
+  const guard = await guardSubmission('credit', req, isSupabaseConfigured ? supabase : null);
+  if (guard.ok === false) {
+    return res.status(guard.status).json({ success: false, error: guard.error });
   }
+  const { body } = guard;
 
   // Persist a valid submission first so it is never lost even if email fails.
-  await saveSubmissionToDb('credit', req.body);
+  // The IP is stored with it because the rate limit counts submissions per IP.
+  await saveSubmissionToDb('credit', withClientGeo(body, req.headers));
 
   // Sync first name and email to Google Sheet or Excel
-  await syncLeadToSheet('credit', body ?? {});
+  await syncLeadToSheet('credit', body);
 
 
   // Kora CRM sync runs alongside the email and never throws, so it can neither
   // delay nor break the consultant email or the applicant's response.
-  const koraSync = forwardCreditToKora(body ?? {});
-  const { status, json } = await processCreditApplication(body ?? {});
+  const koraSync = forwardCreditToKora(body);
+  const { status, json } = await processCreditApplication(body);
   await koraSync;
   return res.status(status).json(json);
 }

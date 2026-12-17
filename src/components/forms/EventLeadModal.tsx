@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -19,6 +19,7 @@ import {
 } from '@/components/ui/select';
 import { CheckCircle2, Gift, Loader2, Phone, Sparkles, Tag, Car } from 'lucide-react';
 import { WEBHOOK_CONTACT_PATH } from '@/lib/webhook';
+import { HoneypotField, HONEYPOT_KEY } from './HoneypotField';
 import { useEffect } from 'react';
 
 const formatPhoneNumber = (value: string) => {
@@ -49,6 +50,7 @@ export function EventLeadModal({ open, onOpenChange, selectedVehicle, onClearVeh
   const [intent, setIntent] = useState('');
   const [otherNotes, setOtherNotes] = useState('');
 
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -142,7 +144,7 @@ export function EventLeadModal({ open, onOpenChange, selectedVehicle, onClearVeh
       const res = await fetch(WEBHOOK_CONTACT_PATH, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, [HONEYPOT_KEY]: honeypotRef.current?.value ?? '' }),
       });
 
       if (!res.ok) {
@@ -336,6 +338,7 @@ export function EventLeadModal({ open, onOpenChange, selectedVehicle, onClearVeh
                   </a>
                 </p>
               </div>
+              <HoneypotField ref={honeypotRef} />
             </form>
           </>
         ) : (

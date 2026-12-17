@@ -4,17 +4,19 @@ import rateLimit from 'express-rate-limit';
 import { Resend } from 'resend';
 import { createClient } from '@supabase/supabase-js';
 import { applyApiCors } from '../lib/httpCors.mjs';
+import { hasValidApiKey } from '../lib/apiAuth.mjs';
+import { guardSubmission } from '../lib/formGuard.mjs';
 import {
   buildHtml,
   labelKey,
   resolveConsultantRecipients,
   sanitizeLeadFields,
 } from '../lib/sendEmailSecurity.mjs';
-import { processCreditApplication, validateCreditApplication } from '../lib/processCreditApplication.mjs';
+import { processCreditApplication } from '../lib/processCreditApplication.mjs';
 import { forwardCreditToKora } from '../lib/forwardCreditToKora.mjs';
 import { processLead } from '../lib/processLead.mjs';
 import { withClientGeo, withGeoInMessage } from '../lib/clientGeo.mjs';
-import { syncLeadToSheet, extractLeadsForSheet, formatDateTime } from '../lib/sheetSync.mjs';
+import { csvCell, syncLeadToSheet, extractLeadsForSheet, formatDateTime } from '../lib/sheetSync.mjs';
 
 
 
@@ -97,11 +99,10 @@ async function forwardToKora(body) {
       headers: { 'Content-Type': 'application/json', 'X-CMC-Api-Key': koraApiKey },
       body: JSON.stringify(body),
     });
-    const text = await resp.text();
     if (resp.ok) {
-      console.log(`[Kora] Lead forwarded (status ${resp.status}): ${text}`);
+      console.log(`[Kora] Lead forwarded (status ${resp.status})`);
     } else {
-      console.error(`[Kora] Forward failed (status ${resp.status}): ${text}`);
+      console.error(`[Kora] Forward failed (status ${resp.status})`);
     }
   } catch (err) {
     console.error('[Kora] Forward threw:', err instanceof Error ? err.message : err);
@@ -109,7 +110,11 @@ async function forwardToKora(body) {
 }
 
 app.post('/api/webhooks/contact', async (req, res) => {
-  const lead = withClientGeo(req.body, req.headers);
+  const guard = await guardSubmission('contact', req, supabase);
+  if (!guard.ok) {
+    return res.status(guard.status).json({ success: false, error: guard.error });
+  }
+  const lead = withClientGeo(guard.body, req.headers);
   saveSubmissionToDb('contact', lead);
   await syncLeadToSheet('contact', lead);
   await forwardToKora(withGeoInMessage(lead));
@@ -119,21 +124,25 @@ app.post('/api/webhooks/contact', async (req, res) => {
 });
 
 app.post('/api/webhooks/credit', async (req, res) => {
-  // Reject incomplete/forged payloads before persisting (see api/webhooks/credit.ts).
-  const { valid, error } = validateCreditApplication(req.body ?? {});
-  if (!valid) {
-    return res.status(400).json({ success: false, error });
+  const guard = await guardSubmission('credit', req, supabase);
+  if (!guard.ok) {
+    return res.status(guard.status).json({ success: false, error: guard.error });
   }
-  saveSubmissionToDb('credit', req.body ?? {});
-  await syncLeadToSheet('credit', req.body ?? {});
-  const koraSync = forwardCreditToKora(req.body ?? {});
-  const { status, json } = await processCreditApplication(req.body ?? {});
+  const { body } = guard;
+  saveSubmissionToDb('credit', withClientGeo(body, req.headers));
+  await syncLeadToSheet('credit', body);
+  const koraSync = forwardCreditToKora(body);
+  const { status, json } = await processCreditApplication(body);
   await koraSync;
   return res.status(status).json(json);
 });
 
 app.post('/api/webhooks/trade-in', async (req, res) => {
-  const lead = withClientGeo(req.body, req.headers);
+  const guard = await guardSubmission('trade-in', req, supabase);
+  if (!guard.ok) {
+    return res.status(guard.status).json({ success: false, error: guard.error });
+  }
+  const lead = withClientGeo(guard.body, req.headers);
   saveSubmissionToDb('trade-in', lead);
   await syncLeadToSheet('trade-in', lead);
   const { status, json } = await processLead('trade-in', lead);
@@ -142,10 +151,7 @@ app.post('/api/webhooks/trade-in', async (req, res) => {
 
 
 app.get('/api/submissions', async (req, res) => {
-  const apiKey = req.headers['x-cmc-api-key'];
-  const expectedKey = process.env.CMC_API_KEY;
-
-  if (!expectedKey || apiKey !== expectedKey) {
+  if (!hasValidApiKey(req)) {
     return res.status(401).json({ success: false, error: 'Unauthorized' });
   }
 
@@ -181,10 +187,7 @@ app.get('/api/submissions', async (req, res) => {
 });
 
 app.get('/api/export-leads', async (req, res) => {
-  const apiKey = req.headers['x-cmc-api-key'] || req.query.key;
-  const expectedKey = process.env.CMC_API_KEY;
-
-  if (expectedKey && apiKey !== expectedKey) {
+  if (!hasValidApiKey(req)) {
     return res.status(401).json({ success: false, error: 'Unauthorized' });
   }
 
@@ -227,11 +230,7 @@ app.get('/api/export-leads', async (req, res) => {
     const csvHeader = 'First Name,Email,Submission Type,Date Submitted\r\n';
     const csvRows = rows
       .map((r) => {
-        const cleanFirst = `"${(r.firstName || '').replace(/"/g, '""')}"`;
-        const cleanEmail = `"${(r.email || '').replace(/"/g, '""')}"`;
-        const cleanType = `"${(r.type || '').replace(/"/g, '""')}"`;
-        const cleanDate = `"${(r.date || '').replace(/"/g, '""')}"`;
-        return `${cleanFirst},${cleanEmail},${cleanType},${cleanDate}`;
+        return [r.firstName, r.email, r.type, r.date].map(csvCell).join(',');
       })
       .join('\r\n');
 
@@ -253,7 +252,11 @@ app.post('/api/send-email', async (req, res) => {
     return res.status(500).json({ success: false, error: 'Server configuration error' });
   }
 
-  const body = req.body ?? {};
+  const guard = await guardSubmission('email', req);
+  if (!guard.ok) {
+    return res.status(guard.status).json({ success: false, error: guard.error });
+  }
+  const { body } = guard;
   const type = body.type ?? 'contact';
   const fromEmail = process.env.FROM_EMAIL ?? 'Capital Motor Cars <onboarding@resend.dev>';
 
@@ -285,6 +288,7 @@ app.post('/api/send-email', async (req, res) => {
 });
 
 const PORT = process.env.API_PORT ?? 3001;
-app.listen(PORT, () => {
+// Local development only, so do not expose it to the network.
+app.listen(PORT, 'localhost', () => {
   console.log(`API server running at http://localhost:${PORT}`);
 });

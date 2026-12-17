@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { applyApiCors } from '../../lib/httpCors.mjs';
+import { guardSubmission } from '../../lib/formGuard.mjs';
 import { processLead } from '../../lib/processLead.mjs';
 import { withClientGeo, withGeoInMessage } from '../../lib/clientGeo.mjs';
 import { syncLeadToSheet } from '../../lib/sheetSync.mjs';
@@ -46,11 +47,10 @@ async function forwardToKora(payload: unknown) {
       headers: { 'Content-Type': 'application/json', 'X-CMC-Api-Key': koraApiKey },
       body: JSON.stringify(payload),
     });
-    const text = await resp.text();
     if (resp.ok) {
-      console.log(`[Kora] Lead forwarded (status ${resp.status}): ${text}`);
+      console.log(`[Kora] Lead forwarded (status ${resp.status})`);
     } else {
-      console.error(`[Kora] Forward failed (status ${resp.status}): ${text}`);
+      console.error(`[Kora] Forward failed (status ${resp.status})`);
     }
   } catch (err) {
     console.error('[Kora] Forward threw:', err instanceof Error ? err.message : err);
@@ -81,12 +81,12 @@ export default async function handler(req: Req, res: Res) {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
   }
 
-  const body = req.body as Record<string, unknown> | null | undefined;
-  if (!body || typeof body !== 'object') {
-    return res.status(400).json({ success: false, error: 'Invalid request body' });
+  const guard = await guardSubmission('contact', req, isSupabaseConfigured ? supabase : null);
+  if (guard.ok === false) {
+    return res.status(guard.status).json({ success: false, error: guard.error });
   }
 
-  const lead = withClientGeo(body, req.headers);
+  const lead = withClientGeo(guard.body, req.headers);
 
   await saveSubmissionToDb('contact', lead);
   await syncLeadToSheet('contact', lead);

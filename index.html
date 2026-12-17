@@ -19,6 +19,8 @@
         ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-9435FK96YE';
         document.head.appendChild(ga);
 
+        // Never start session recording on the credit application (SSN, income, documents).
+        if (window.location.pathname.indexOf('/credit-application') === 0) return;
         (function(c,l,a,r,i,t,y){
           c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
           t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
