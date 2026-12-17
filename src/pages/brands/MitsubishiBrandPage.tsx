@@ -15,7 +15,7 @@ export default function MitsubishiBrandPage() {
         title="2026 Mitsubishi Lease Deals NJ & NY | Zero Down Specials"
         description="Lease a 2026 Mitsubishi in NJ & NY - Eclipse Cross, Outlander, and Outlander PHEV zero down specials. AWD innovation at broker pricing."
         seoKeywords={['2026 Mitsubishi lease deals NJ', 'Mitsubishi lease specials NY', 'zero down Mitsubishi lease', 'Mitsubishi broker NJ']}
-        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/2017-04-02_Mitsubishi_Lancer_Evolution_X_MR_SST_14_%282%29.jpg/1280px-2017-04-02_Mitsubishi_Lancer_Evolution_X_MR_SST_14_%282%29.jpg"
+        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/2022_Mitsubishi_Outlander_SE_S-AWC%2C_07-29-2022.jpg/1280px-2022_Mitsubishi_Outlander_SE_S-AWC%2C_07-29-2022.jpg"
         canonicalPath="/brand/mitsubishi"
       />
       <JsonLd data={[
@@ -32,7 +32,7 @@ export default function MitsubishiBrandPage() {
         title="2026 Mitsubishi Lease Deals"
         highlightedTitle=""
         subtitle="Lease a 2026 Mitsubishi in NJ & NY - Eclipse Cross, Outlander, and Outlander PHEV zero down specials. AWD innovation at broker pricing."
-        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/2017-04-02_Mitsubishi_Lancer_Evolution_X_MR_SST_14_%282%29.jpg/1280px-2017-04-02_Mitsubishi_Lancer_Evolution_X_MR_SST_14_%282%29.jpg"
+        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/2022_Mitsubishi_Outlander_SE_S-AWC%2C_07-29-2022.jpg/1280px-2022_Mitsubishi_Outlander_SE_S-AWC%2C_07-29-2022.jpg"
         primaryAction={{ label: "View SUVs", href: "/vehicles/suv" }}
         secondaryAction={{ label: "Call Us", href: "tel:+12015095555", icon: Phone }}
       />
@@ -73,7 +73,7 @@ export default function MitsubishiBrandPage() {
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
             <div className="md:w-1/2">
               <div className="aspect-video rounded-3xl overflow-hidden bg-muted">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/2017-04-02_Mitsubishi_Lancer_Evolution_X_MR_SST_14_%282%29.jpg/1280px-2017-04-02_Mitsubishi_Lancer_Evolution_X_MR_SST_14_%282%29.jpg" alt="Mitsubishi Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/2022_Mitsubishi_Outlander_SE_S-AWC%2C_07-29-2022.jpg/1280px-2022_Mitsubishi_Outlander_SE_S-AWC%2C_07-29-2022.jpg" alt="Mitsubishi Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
               </div>
             </div>
             <div className="md:w-1/2">

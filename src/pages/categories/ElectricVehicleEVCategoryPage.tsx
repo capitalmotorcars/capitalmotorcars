@@ -52,7 +52,7 @@ export default function ElectricVehicleEVCategoryPage() {
       seoDescription="Find the best EV lease deals in NJ and NY. Maximize your federal tax credits and drive the latest electric vehicles with zero down."
       seoKeywords={["EV lease deals NJ", "electric car lease", "zero down EV lease", "Tesla lease NJ"]}
       canonicalPath="/ev-lease-deals"
-      heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Tesla_Model_3_cropped.jpg/1200px-Tesla_Model_3_cropped.jpg"
+      heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Lucid_Air_Sapphire%2C_GIMS_2024%2C_Le_Grand-Saconnex_%28GIMS0024-4%29.jpg/1280px-Lucid_Air_Sapphire%2C_GIMS_2024%2C_Le_Grand-Saconnex_%28GIMS0024-4%29.jpg"
       heroSubtitle="Maximize your tax credits and minimize your carbon footprint. Let us find the absolute best electric vehicle lease for you."
       benefits={benefits}
       faqs={faqs}

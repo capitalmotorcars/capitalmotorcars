@@ -52,7 +52,7 @@ export default function LuxuryCarCategoryPage() {
       seoDescription="Find the best luxury car lease deals in NJ and NY. Lease premium vehicles like Porsche, BMW, Mercedes, and Audi with zero down and white-glove delivery."
       seoKeywords={["luxury car lease deals NJ", "exotic car lease", "zero down luxury lease", "BMW lease specials", "Porsche lease specials"]}
       canonicalPath="/luxury-car-lease-deals"
-      heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Porsche_911_Carrera_4S_992_front_view.jpg/1280px-Porsche_911_Carrera_4S_992_front_view.jpg"
+      heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/2023_Lexus_LC500_in_Atomic_Silver%2C_front_left.jpg/1280px-2023_Lexus_LC500_in_Atomic_Silver%2C_front_left.jpg"
       heroSubtitle="Experience automotive excellence without the depreciation. Let our concierge team secure the best zero down lease on your next luxury vehicle."
       benefits={benefits}
       faqs={faqs}

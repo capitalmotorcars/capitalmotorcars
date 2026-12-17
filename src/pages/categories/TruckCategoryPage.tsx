@@ -52,7 +52,7 @@ export default function TruckCategoryPage() {
       seoDescription="Find aggressive zero down truck lease deals in New Jersey and New York. Lease a Ford F-150, RAM 1500, or Chevy Silverado with flexible terms."
       seoKeywords={["truck lease deals NJ", "pickup truck lease", "zero down truck lease", "commercial truck lease"]}
       canonicalPath="/truck-lease-deals"
-      heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/2019_Ram_1500_Laramie_Crew_Cab_4x4_5.7L_front_4.27.18.jpg/1280px-2019_Ram_1500_Laramie_Crew_Cab_4x4_5.7L_front_4.27.18.jpg"
+      heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/2017_Ram_1500_Express_Crew_Cab%2C_front_left%2C_09-02-2022.jpg/1280px-2017_Ram_1500_Express_Crew_Cab%2C_front_left%2C_09-02-2022.jpg"
       heroSubtitle="From heavy-duty commercial workhorses to luxury daily drivers. Let us negotiate the best zero down truck lease for you."
       benefits={benefits}
       faqs={faqs}

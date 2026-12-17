@@ -52,7 +52,7 @@ export default function SUVCategoryPage() {
       seoDescription="Find aggressive zero down SUV lease deals in New Jersey and New York. Lease a luxury SUV or a family crossover with flexible terms."
       seoKeywords={["SUV lease deals NJ", "SUV lease specials NY", "zero down SUV lease", "luxury SUV lease deals"]}
       canonicalPath="/suv-lease-deals"
-      heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/2019_BMW_X5_M50d_Automatic_3.0.jpg/1280px-2019_BMW_X5_M50d_Automatic_3.0.jpg"
+      heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/2021_Cadillac_Escalade_ESV_4WD_Premium_Luxury_in_Satin_Steel_Metallic%2C_front_right.jpg/1280px-2021_Cadillac_Escalade_ESV_4WD_Premium_Luxury_in_Satin_Steel_Metallic%2C_front_right.jpg"
       heroSubtitle="From spacious 3-row family haulers to ultra-luxury performance crossovers. Let us negotiate the best zero down SUV lease for you."
       benefits={benefits}
       faqs={faqs}

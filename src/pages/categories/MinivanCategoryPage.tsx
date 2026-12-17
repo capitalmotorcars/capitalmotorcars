@@ -52,7 +52,7 @@ export default function MinivanCategoryPage() {
       seoDescription="Find the best zero down minivan lease deals in New Jersey and New York. Lease a Honda Odyssey, Toyota Sienna, or Chrysler Pacifica with flexible terms."
       seoKeywords={["minivan lease deals NJ", "Honda Odyssey lease NJ", "zero down minivan lease", "family car lease specials"]}
       canonicalPath="/minivan-lease-deals"
-      heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/2021_Toyota_Sienna_XLE_Hybrid_AWD%2C_front_12.18.20.jpg/1280px-2021_Toyota_Sienna_XLE_Hybrid_AWD%2C_front_12.18.20.jpg"
+      heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Honda_Odyssey_Touring_2_%2832549762962%29.jpg/1280px-Honda_Odyssey_Touring_2_%2832549762962%29.jpg"
       heroSubtitle="Maximize space, comfort, and safety for your family. Let our expert brokers find the absolute best zero down minivan lease for you."
       benefits={benefits}
       faqs={faqs}

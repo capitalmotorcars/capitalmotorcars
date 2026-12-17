@@ -15,7 +15,7 @@ export default function ChevroletBrandPage() {
         title="2026 Chevrolet Lease Deals NJ & NY | Zero Down Specials"
         description="Lease a 2026 Chevrolet in NJ & NY - Equinox, Silverado, Blazer, and Corvette zero down specials. American performance at broker pricing."
         seoKeywords={['2026 Chevrolet lease deals NJ', 'Chevrolet lease specials NY', 'zero down Chevrolet lease', 'Chevrolet broker NJ']}
-        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/2021_Chevrolet_Corvette_C8.jpg/1280px-2021_Chevrolet_Corvette_C8.jpg"
+        ogImage="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Chevrolet_Corvette_C8_IAA_2021_1X7A0156.jpg/1280px-Chevrolet_Corvette_C8_IAA_2021_1X7A0156.jpg"
         canonicalPath="/brand/chevrolet"
       />
       <JsonLd data={[
@@ -32,7 +32,7 @@ export default function ChevroletBrandPage() {
         title="2026 Chevrolet Lease Deals"
         highlightedTitle=""
         subtitle="Lease a 2026 Chevrolet in NJ & NY - Equinox, Silverado, Blazer, and Corvette zero down specials. American performance at broker pricing."
-        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/2021_Chevrolet_Corvette_C8.jpg/1280px-2021_Chevrolet_Corvette_C8.jpg"
+        heroImage="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Chevrolet_Corvette_C8_IAA_2021_1X7A0156.jpg/1280px-Chevrolet_Corvette_C8_IAA_2021_1X7A0156.jpg"
         primaryAction={{ label: "View SUVs", href: "/vehicles/suv" }}
         secondaryAction={{ label: "Call Us", href: "tel:+12015095555", icon: Phone }}
       />
@@ -73,7 +73,7 @@ export default function ChevroletBrandPage() {
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
             <div className="md:w-1/2">
               <div className="aspect-video rounded-3xl overflow-hidden bg-muted">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/2021_Chevrolet_Corvette_C8.jpg/1280px-2021_Chevrolet_Corvette_C8.jpg" alt="Chevrolet Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Chevrolet_Corvette_C8_IAA_2021_1X7A0156.jpg/1280px-Chevrolet_Corvette_C8_IAA_2021_1X7A0156.jpg" alt="Chevrolet Heritage" className="w-full h-full object-cover"  loading="lazy" decoding="async" />
               </div>
             </div>
             <div className="md:w-1/2">
